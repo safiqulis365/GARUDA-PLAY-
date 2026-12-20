@@ -166,9 +166,19 @@ async function loadAdminSelfies(){
 
 async function loadAdminPlayerList(){
  const box=$('adminPlayerList');
- const {data:rows,error}=await supabase.rpc('admin_list_players');
+ const [playerResult,accountResult,requestResult]=await Promise.all([
+  supabase.rpc('admin_list_players'),
+  supabase.from('personal_accounts').select('user_id,account_holder_name,bank_name,account_number,ifsc_code,upi_id,updated_at'),
+  supabase.from('coin_requests').select('id,user_id,amount,status,note,admin_note,created_at,reviewed_at,attachment_path').order('created_at',{ascending:false}).limit(500)
+ ]);
+ const {data:rows,error}=playerResult;
  if(error){box.textContent='Could not load player list: '+error.message;return}
+ if(accountResult.error){box.textContent='Could not load private player payment details: '+accountResult.error.message;return}
+ if(requestResult.error){box.textContent='Could not load player coin requests: '+requestResult.error.message;return}
  if(!rows?.length){box.innerHTML='<div class="empty">No registered players found.</div>';return}
+ const accountMap=new Map((accountResult.data||[]).map(a=>[a.user_id,a]));
+ const requestMap=new Map();
+ for(const r of requestResult.data||[]){if(!requestMap.has(r.user_id))requestMap.set(r.user_id,[]);requestMap.get(r.user_id).push(r)}
  const cards=await Promise.all(rows.map(async p=>{
   let selfie='';
   if(p.selfie_path){
@@ -180,7 +190,11 @@ async function loadAdminPlayerList(){
    const {data:signed}=await supabase.storage.from('coin-request-attachments').createSignedUrl(u.path,300);
    return signed?.signedUrl?'<a href="'+esc(signed.signedUrl)+'" target="_blank" rel="noopener"><img src="'+esc(signed.signedUrl)+'" alt="Recent player upload" title="'+esc(new Date(u.created_at).toLocaleString())+'"></a>':'';
   }));
-  return '<article class="player-card" data-player-card="'+esc(p.user_id)+'"><div class="row" style="align-items:flex-start"><div style="min-width:0;flex:1"><b>'+esc(p.display_name||'Player')+'</b><p style="margin:4px 0;overflow-wrap:anywhere">'+esc(p.email||'No email')+'</p><small>Joined '+new Date(p.joined_at).toLocaleDateString()+'</small><p style="margin:8px 0 0"><span class="muted">Wallet balance</span> <b style="color:var(--gold)">'+Number(p.wallet_balance||0).toLocaleString('en-IN')+' coins</b></p></div>'+(selfie||'<div class="player-photo" style="display:grid;place-items:center;color:var(--muted);font-size:11px;text-align:center">No selfie</div>')+'</div><div class="muted" style="margin-top:10px">Recent upload photos</div><div class="photo-strip">'+(photoCards.filter(Boolean).join('')||'<small>No recent photos uploaded.</small>')+'</div><label>Coin amount</label><input type="number" min="1" max="1000000" step="1" data-amount placeholder="Enter coins"><label>Reason</label><input type="text" maxlength="120" data-reason placeholder="Reason for coin adjustment"><div class="player-controls"><button class="btn primary" type="button" data-adjust="add">ADD COINS</button><button class="btn" type="button" data-adjust="deduct">DEDUCT COINS</button><button class="btn" type="button" data-refresh-player>REFRESH</button></div><small class="muted" data-player-note aria-live="polite"></small></article>';
+  const account=accountMap.get(p.user_id);
+  const playerRequests=requestMap.get(p.user_id)||[];
+  const requestHtml=playerRequests.length?playerRequests.map(r=>'<div class="request"><div class="row"><b>'+Number(r.amount).toLocaleString('en-IN')+' virtual coins</b><span class="status '+esc(r.status)+'">'+esc(r.status.toUpperCase())+'</span></div><small>'+new Date(r.created_at).toLocaleString()+'</small>'+(r.note?'<p class="muted">'+esc(r.note)+'</p>':'')+(r.admin_note?'<p class="muted">Admin note: '+esc(r.admin_note)+'</p>':'')+(r.attachment_path?'<small>Photo attached — see recent uploads above.</small>':'')+'</div>').join(''):'<div class="empty">No coin requests submitted.</div>';
+  const accountHtml=account?'<details class="request"><summary>View private personal payment details</summary><p>Account holder: '+esc(account.account_holder_name)+'</p>'+(account.bank_name?'<p>Bank: '+esc(account.bank_name)+'</p>':'')+(account.account_number?'<p>Account number: '+esc(account.account_number)+'</p>':'')+(account.ifsc_code?'<p>IFSC: '+esc(account.ifsc_code)+'</p>':'')+(account.upi_id?'<p>UPI ID: '+esc(account.upi_id)+'</p>':'')+'<small>Updated '+new Date(account.updated_at).toLocaleString()+'</small></details>':'<div class="request muted">Player has not added personal payment details.</div>';
+  return '<article class="player-card" data-player-card="'+esc(p.user_id)+'"><div class="row" style="align-items:flex-start"><div style="min-width:0;flex:1"><b>'+esc(p.display_name||'Player')+'</b><p style="margin:4px 0;overflow-wrap:anywhere">'+esc(p.email||'No email')+'</p><small>Joined '+new Date(p.joined_at).toLocaleDateString()+'</small><p style="margin:8px 0 0"><span class="muted">Wallet balance</span> <b style="color:var(--gold)">'+Number(p.wallet_balance||0).toLocaleString('en-IN')+' coins</b></p></div>'+(selfie||'<div class="player-photo" style="display:grid;place-items:center;color:var(--muted);font-size:11px;text-align:center">No selfie</div>')+'</div><div class="muted" style="margin-top:10px">Recent upload photos</div><div class="photo-strip">'+(photoCards.filter(Boolean).join('')||'<small>No recent photos uploaded.</small>')+'</div><h4>Coin request history ('+playerRequests.length+')</h4>'+requestHtml+'<h4>Personal payment details</h4>'+accountHtml+'<label>Coin amount</label><input type="number" min="1" max="1000000" step="1" data-amount placeholder="Enter coins"><label>Reason</label><input type="text" maxlength="120" data-reason placeholder="Reason for coin adjustment"><div class="player-controls"><button class="btn primary" type="button" data-adjust="add">ADD COINS</button><button class="btn" type="button" data-adjust="deduct">DEDUCT COINS</button><button class="btn" type="button" data-refresh-player>REFRESH</button></div><small class="muted" data-player-note aria-live="polite"></small></article>';
  }));
  box.innerHTML=cards.join('');
  box.querySelectorAll('[data-adjust]').forEach(btn=>btn.onclick=async()=>{
