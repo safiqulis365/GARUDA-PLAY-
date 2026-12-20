@@ -27,7 +27,7 @@ main{min-width:0}.hero{min-height:290px;position:relative;overflow:hidden;border
 <div class="head">
 <a class="brand" href="#top" aria-label="Garuda Play home"><span class="logo">G</span><strong>GARUDA<br><span>PLAY</span></strong></a>
 <div class="search"><input id="search" type="search" placeholder="Search games and categories..." aria-label="Search games"></div>
-<div class="head-actions"><div class="demo">DEMO <b>₹0.00</b></div><a class="auth-link" href="/login.html">LOGIN</a><a class="auth-link register" href="/register.html">REGISTER</a><a class="user" href="/profile.html" aria-label="Profile" style="display:grid;place-items:center;text-decoration:none">●</a></div>
+<div class="head-actions"><div class="demo">DEMO <b>VIRTUAL</b></div><a class="auth-link" id="homeLogin" href="/wallet.html">LOGIN</a><details id="walletMenu" style="display:none;position:relative"><summary class="auth-link register" style="list-style:none;cursor:pointer">WALLET ▾</summary><div style="position:absolute;right:0;top:42px;z-index:50;min-width:170px;padding:8px;background:#202634;border:1px solid #51432c;border-radius:8px;box-shadow:0 12px 28px #0009"><a href="/wallet.html#reverse" style="display:block;padding:10px;color:#f7f5ef">Reverse Coins</a><a href="/wallet.html#request" style="display:block;padding:10px;color:#f7f5ef">Request Coins</a></div></details><a class="user" id="homeProfile" href="/profile.html" aria-label="Profile" style="display:none;place-items:center;text-decoration:none">●</a></div>
 </div>
 <nav class="topnav" aria-label="Main navigation"><a class="active" href="#top">⌂ HOME</a><a href="#sports">⚽ SPORTS</a><a href="#casino">♛ CASINO</a><a href="#live">◉ LIVE GAMES</a><a href="#popular">★ POPULAR</a><a href="#rewards">✦ REWARDS</a></nav>
 </div></header>
@@ -66,5 +66,11 @@ document.querySelectorAll('.side-link[data-target]').forEach(b=>b.addEventListen
 document.querySelectorAll('.game').forEach(b=>b.addEventListener('click',()=>{const url='/game.html?game='+encodeURIComponent(b.dataset.game)+'&category='+encodeURIComponent(b.dataset.category||'entertainment');window.location.href=url}));
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('active'));b.classList.add('active');const filter=b.dataset.filter;let shown=0;document.querySelectorAll('.game').forEach(g=>{const ok=filter==='all'||g.dataset.category===filter;g.style.display=ok?'':'none';if(ok)shown++});document.querySelectorAll('.section').forEach(s=>{const has=[...s.querySelectorAll('.game')].some(g=>g.style.display!=='none');s.style.display=has?'':'none'});document.getElementById('empty').style.display=shown?'none':'block'}));
 document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let shown=0;document.querySelectorAll('.game').forEach(g=>{const ok=g.dataset.game.toLowerCase().includes(q);g.style.display=ok?'':'none';if(ok)shown++});document.querySelectorAll('.section').forEach(s=>{s.style.display=[...s.querySelectorAll('.game')].some(g=>g.style.display!=='none')?'':'none'});document.getElementById('empty').style.display=shown?'none':'block'});
+</script>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.89.0';
+const client=createClient('https://zaeicgibrsrpdvvhevxa.supabase.co','sb_publishable_ZQ7SecZwHW7aGEWMMxJrTA_8v-kSjq6');
+const {data:{session}}=await client.auth.getSession();
+if(session){document.getElementById('homeLogin').style.display='none';document.getElementById('walletMenu').style.display='block';document.getElementById('homeProfile').style.display='grid'}
 </script>
 </body></html>
