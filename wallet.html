@@ -64,7 +64,7 @@ async function authAction(kind){
  if(result.error){say('authNote',result.error.message,'danger');return}
  if(kind==='signup'&&!result.data.session){say('authNote','Account created. Check your email to confirm, then log in.');return}
  say('authNote',kind==='signup'?'Account created.':'Login successful.','good');
- if(result.data.session){if(kind==='login'){location.href='/';return}await loadApp(result.data.session)}
+ if(result.data.session){if(kind==='login'){location.href='/wallet.html';return}await loadApp(result.data.session)}
 }
 $('loginBtn').onclick=()=>authAction('login');
 $('resendBtn').onclick=async()=>{const email=$('email').value.trim();if(!email||!/^\\S+@\\S+\\.\\S+$/.test(email)){say('authNote','Enter the same valid email address used when creating your account.','danger');return}const b=$('resendBtn');b.disabled=true;say('authNote','Sending confirmation email…');const {error}=await supabase.auth.resend({type:'signup',email,options:{emailRedirectTo:'https://garuda-play.vercel.app/wallet.html'}});if(error){say('authNote',error.message,'danger')}else{say('authNote','If this email has an unconfirmed account, a new confirmation email has been requested. Check Inbox and Spam.','good')}b.disabled=false};
