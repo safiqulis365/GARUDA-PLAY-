@@ -5,72 +5,123 @@
 <meta name="theme-color" content="#11131d">
 <title>Wallet — GARUDA PLAY</title>
 <style>
-:root{--bg:#11131d;--panel:#1b1f2b;--panel2:#252b39;--line:#394153;--gold:#e9bd58;--purple:#6946b5;--muted:#a4adbf;--white:#f7f5ef}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:14px/1.5 Inter,system-ui,sans-serif}a{color:var(--gold);text-decoration:none}.wrap{max-width:980px;margin:auto;padding:20px}.head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 22px}.brand{font-weight:900;letter-spacing:2px;font-size:18px}.brand span{color:var(--gold)}.pill{font-size:10px;font-weight:900;letter-spacing:1px;color:#f5d98f;border:1px solid #705b35;border-radius:20px;padding:7px 10px}.notice{background:#302819;border:1px solid #806333;color:#f1d69a;padding:13px 15px;border-radius:9px;font-size:12px;margin-bottom:16px}.tabs{display:flex;gap:8px;margin:16px 0}.tabs button,.btn{border:1px solid var(--line);border-radius:7px;padding:11px 15px;background:var(--panel2);color:white;font-weight:800;cursor:pointer}.tabs button.active,.btn.primary{background:var(--gold);border-color:var(--gold);color:#171717}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:12px 0}.balance{font-size:34px;font-weight:950;color:var(--gold)}.muted,small{color:var(--muted)}label{display:block;font-weight:750;font-size:12px;margin:13px 0 6px}input,select,textarea{width:100%;padding:12px;border:1px solid #465064;border-radius:7px;background:#151a25;color:white;font:inherit}input[type=file]{padding:9px}button:disabled{opacity:.45;cursor:not-allowed}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.request{border:1px solid var(--line);border-radius:9px;padding:13px;margin:10px 0;background:#202634}.status{display:inline-block;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:900;background:#393d4a;color:#d6dbe5}.status.approved{background:#183c2d;color:#8de0b1}.status.rejected{background:#48252a;color:#ffabb2}.row{display:flex;justify-content:space-between;gap:10px;align-items:center}.hidden{display:none!important}.preview{max-width:180px;max-height:130px;display:block;margin-top:10px;border-radius:7px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.actions button{font-size:11px;padding:8px 10px}.empty{padding:22px;text-align:center;color:var(--muted)}footer{padding:22px 0;color:var(--muted);font-size:11px}@media(max-width:650px){.grid{grid-template-columns:1fr}.wrap{padding:14px}.card{padding:14px}.head{align-items:flex-start}}
+:root{--bg:#11131d;--panel:#1b1f2b;--panel2:#252b39;--line:#394153;--gold:#e9bd58;--muted:#a4adbf;--white:#f7f5ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:14px/1.5 Inter,system-ui,sans-serif}a{color:var(--gold);text-decoration:none}.wrap{max-width:980px;margin:auto;padding:20px}.head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 22px}.brand{font-weight:900;letter-spacing:2px;font-size:18px}.brand span{color:var(--gold)}.pill{font-size:10px;font-weight:900;letter-spacing:1px;color:#f5d98f;border:1px solid #705b35;border-radius:20px;padding:7px 10px}.notice{background:#302819;border:1px solid #806333;color:#f1d69a;padding:13px 15px;border-radius:9px;font-size:12px;margin-bottom:16px}.tabs{display:flex;gap:8px;margin:16px 0}.tabs button,.btn{border:1px solid var(--line);border-radius:7px;padding:11px 15px;background:var(--panel2);color:white;font-weight:800;cursor:pointer}.tabs button.active,.btn.primary{background:var(--gold);border-color:var(--gold);color:#171717}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:12px 0}.balance{font-size:34px;font-weight:950;color:var(--gold)}.muted,small{color:var(--muted)}label{display:block;font-weight:750;font-size:12px;margin:13px 0 6px}input,select,textarea{width:100%;padding:12px;border:1px solid #465064;border-radius:7px;background:#151a25;color:white;font:inherit}button:disabled{opacity:.45;cursor:not-allowed}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.request{border:1px solid var(--line);border-radius:9px;padding:13px;margin:10px 0;background:#202634}.status{display:inline-block;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:900;background:#393d4a;color:#d6dbe5}.status.approved{background:#183c2d;color:#8de0b1}.status.rejected{background:#48252a;color:#ffabb2}.row{display:flex;justify-content:space-between;gap:10px;align-items:center}.hidden{display:none!important}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.actions button{font-size:11px;padding:8px 10px}.empty{padding:22px;text-align:center;color:var(--muted)}.auth{display:grid;grid-template-columns:1fr 1fr;gap:12px}footer{padding:22px 0;color:var(--muted);font-size:11px}.danger{color:#ffb1a8}.good{color:#8de0b1}@media(max-width:650px){.grid,.auth{grid-template-columns:1fr}.wrap{padding:14px}.card{padding:14px}.head{align-items:flex-start}}
 </style>
 </head>
 <body><div class="wrap">
 <header class="head"><a class="brand" href="/">GARUDA <span>PLAY</span></a><span class="pill">VIRTUAL WALLET · NO CASH VALUE</span></header>
-<div class="notice"><b>VIRTUAL WALLET NOTICE:</b> Is wallet mein real payment, recharge, deposit ya cash balance nahi hai. Coins sirf virtual points hain; inki koi cash value ya withdrawal nahi hai. Uploaded image sirf local preview ke liye hai, payment proof ke roop mein use nahi hoti.</div>
-<div class="tabs"><button class="active" id="playerTab">Player Wallet</button><button id="adminTab">Admin Panel</button></div>
+<div class="notice"><b>VIRTUAL WALLET NOTICE:</b> Coins are virtual points only. They have no cash value and cannot be withdrawn, redeemed, or exchanged. This site does not accept deposits, wagers, or payments.</div>
+<section id="authView" class="card">
+<h2>Player / Admin Login</h2><p class="muted">Use your email and password. Create an account if this is your first visit.</p>
+<div class="auth"><div><label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"></div><div><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters"></div></div>
+<div class="actions"><button class="btn primary" id="loginBtn">LOGIN</button><button class="btn" id="signupBtn">CREATE ACCOUNT</button></div><p id="authNote" class="muted" aria-live="polite"></p>
+</section>
+<section id="appView" class="hidden">
+<div class="row"><p class="muted" id="welcome"></p><button class="btn" id="logoutBtn">LOG OUT</button></div>
+<div class="tabs"><button class="active" id="playerTab">Player Wallet</button><button id="adminTab" class="hidden">Admin Panel</button></div>
 <section id="playerView">
 <div class="card"><div class="muted">Your virtual coin balance</div><div class="balance" id="balance">0</div><small>VIRTUAL COINS · NO CASH VALUE</small></div>
-<div class="card"><h2>Send a virtual coin request</h2><p class="muted">Request review ke baad admin virtual coins add kar sakta hai.</p>
-<form id="requestForm">
-<label for="playerName">Player nickname</label><input id="playerName" maxlength="24" required placeholder="Enter nickname">
-<label for="amount">Virtual coins requested</label><select id="amount"><option value="100">100 coins</option><option value="250">250 coins</option><option value="500">500 coins</option><option value="1000">1,000 coins</option></select>
-<label for="proof">Upload Image</label><input id="proof" type="file" accept="image/*"><img id="preview" class="preview hidden" alt="Local demo image preview">
-<button class="btn primary" type="submit" style="margin-top:16px">SUBMIT REQUEST</button>
-</form></div>
-<div class="card"><h3>Coin Controls</h3><p class="muted">Choose how many of your available virtual coins you want to reverse.</p><label for="reverseAmount">Coins to reverse</label><input id="reverseAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter coin amount"><button class="btn" id="reverseCoins" type="button" style="margin-top:12px">REVERSE SELECTED COINS</button><p id="reverseNote" class="muted" aria-live="polite"></p></div>
-<div class="card"><h3>Personal Reward Account</h3><p class="muted">Add your preferred payout account details. Secure server saving is not connected yet, so do not enter real banking details on this page.</p>
-<label for="accountType">Account type</label><select id="accountType"><option value="bank">Bank Account</option><option value="upi">UPI</option></select>
-<div id="bankFields">
-<label for="accountHolder">Account holder name</label><input id="accountHolder" maxlength="80" autocomplete="off" placeholder="Name as per bank account">
-<label for="bankName">Bank name</label><input id="bankName" maxlength="80" autocomplete="off" placeholder="Enter bank name">
-<label for="accountNumber">Account number</label><input id="accountNumber" inputmode="numeric" maxlength="30" autocomplete="off" placeholder="Enter account number">
-<label for="ifsc">IFSC code</label><input id="ifsc" maxlength="11" autocapitalize="characters" autocomplete="off" placeholder="e.g. ABCD0123456">
-<label for="branch">Branch name</label><input id="branch" maxlength="100" autocomplete="off" placeholder="Enter branch name">
-</div>
-<div id="upiFields" class="hidden"><label for="upiId">UPI ID</label><input id="upiId" maxlength="100" autocomplete="off" placeholder="name@bank"></div>
-<button class="btn primary" id="addAccount" type="button" style="margin-top:14px">SAVE ACCOUNT DETAILS</button><p id="accountNote" class="muted" aria-live="polite"></p></div>
-<div class="card"><h3>Your requests & rewards</h3><div id="playerRequests" class="empty">No requests yet.</div><div id="playerRewards"></div></div>
+<div class="card"><h2>Request virtual coins</h2><p class="muted">Submit a request for admin review. No money is involved.</p>
+<form id="requestForm"><label for="playerName">Player nickname</label><input id="playerName" maxlength="24" required placeholder="Enter nickname"><label for="amount">Virtual coins requested</label><select id="amount"><option value="100">100 coins</option><option value="250">250 coins</option><option value="500">500 coins</option><option value="1000">1,000 coins</option></select><button class="btn primary" type="submit" style="margin-top:16px">SUBMIT REQUEST</button></form><p id="requestNote" class="muted" aria-live="polite"></p></div>
+<div class="card"><h3>Coin Controls</h3><p class="muted">Reverse some or all of your available virtual coins.</p><label for="reverseAmount">Coins to reverse</label><input id="reverseAmount" type="number" min="1" step="1" placeholder="Enter coin amount"><button class="btn" id="reverseCoins" type="button" style="margin-top:12px">REVERSE SELECTED COINS</button><p id="reverseNote" class="muted" aria-live="polite"></p></div>
+<div class="card"><h3>Personal Account Details</h3><p class="muted">Secure account storage is not configured. This form is intentionally disabled; do not enter bank account, IFSC, or UPI information. No payout or withdrawal service is provided.</p><button class="btn" disabled>ACCOUNT STORAGE NOT AVAILABLE</button></div>
+<div class="card"><h3>Your requests & rewards</h3><div id="playerRequests" class="empty">Loading…</div><div id="playerRewards"></div></div>
 </section>
 <section id="adminView" class="hidden">
-<div class="card"><h2>Admin Review</h2><p class="muted">Local preview only. Secure admin authentication or shared server database is not configured.</p><div id="adminRequests" class="empty">No pending requests.</div></div>
-<div class="card"><h3>Admin Coin & Reward Control</h3><p class="muted">Record voluntary rewards from project income. This prototype does not transfer money.</p><label for="rewardPlayer">Player nickname</label><input id="rewardPlayer" maxlength="24" placeholder="Player nickname"><label for="rewardAmount">Reward amount (₹)</label><input id="rewardAmount" type="number" min="1" max="100000" placeholder="Enter amount"><label for="rewardReason">Reason</label><input id="rewardReason" maxlength="100" placeholder="Optional reason"><button class="btn primary" id="recordReward" type="button">RECORD REWARD</button><p id="rewardNote" class="muted" aria-live="polite"></p></div>
-<div class="card"><h3>Virtual wallet ledger</h3><div id="ledger" class="empty">No virtual coin activity.</div></div><div class="card"><h3>Reward Records</h3><div id="rewardLedger" class="empty">No reward records.</div></div>
+<div class="card"><h2>Admin Dashboard</h2><p class="muted">Manage registered players and virtual-only activity. Admin access is granted only by the project owner through Supabase Auth app metadata.</p><div class="grid"><div><div class="muted">Registered players</div><div class="balance" id="playerCount">0</div></div><div><div class="muted">Pending requests</div><div class="balance" id="pendingCount">0</div></div></div></div>
+<div class="card"><h3>Coin Requests</h3><div id="adminRequests" class="empty">Loading…</div></div>
+<div class="card"><h3>Adjust Virtual Coins</h3><label for="targetPlayer">Player</label><select id="targetPlayer"></select><label for="coinAmount">Amount (+ add / − reverse)</label><input id="coinAmount" type="number" step="1" placeholder="e.g. 250 or -50"><label for="coinReason">Reason</label><input id="coinReason" maxlength="120" placeholder="Reason for adjustment"><button class="btn primary" id="adjustCoins">SAVE COIN ADJUSTMENT</button><p id="adminCoinNote" class="muted" aria-live="polite"></p></div>
+<div class="card"><h3>Virtual Reward Points</h3><p class="muted">These are non-cash, non-redeemable appreciation points only.</p><label for="rewardPlayer">Player</label><select id="rewardPlayer"></select><label for="rewardTitle">Reward title</label><input id="rewardTitle" maxlength="80" placeholder="e.g. Community appreciation"><label for="rewardPoints">Bonus points</label><input id="rewardPoints" type="number" min="0" max="100000" value="0"><label for="rewardDescription">Description</label><input id="rewardDescription" maxlength="200" placeholder="Optional"><button class="btn primary" id="recordReward">RECORD VIRTUAL REWARD</button><p id="rewardNote" class="muted" aria-live="polite"></p></div>
+<div class="card"><h3>Virtual Coin Ledger</h3><div id="ledger" class="empty">Loading…</div></div>
 </section>
-<footer><a href="/">← Back to GARUDA PLAY</a><p>Prototype: requests and balances are stored only in this browser's local storage. They will not sync between friends' devices. Do not upload bank receipts or personal/payment information.</p></footer>
+</section>
+<footer><a href="/">← Back to GARUDA PLAY</a><p>Connected to GARUDA PLAY's Supabase database. Account information and payment processing are not enabled. Never share passwords or private banking data.</p></footer>
 </div>
-<script>
-const KEY='garuda_virtual_wallet_v1';
-let db=JSON.parse(localStorage.getItem(KEY)||'{"requests":[],"balances":{},"ledger":[]}');
-db.rewards=db.rewards||[];
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.89.0';
+const supabase = createClient('https://zaeicgibrsrpdvvhevxa.supabase.co','sb_publishable_ZQ7SecZwHW7aGEWMMxJrTA_8v-kSjq6');
 const $=id=>document.getElementById(id);
-function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
-function nickname(){return $('playerName').value.trim()}
-function currentName(){return sessionStorage.getItem('garuda_wallet_nick')||''}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function render(){
- const n=currentName();$('balance').textContent=(db.balances[n]||0).toLocaleString('en-IN');
- $('playerRewards').innerHTML=db.rewards.filter(x=>x.name===n).map(x=>'<div class="request"><b>₹'+esc(x.amount)+'</b> · '+esc(x.reason||'Personal reward')+'<br><small>'+esc(x.date)+' · Record only; payment not processed here.</small></div>').join('')||'<p class="empty">No reward records yet.</p>';
- $('rewardLedger').innerHTML=db.rewards.length?db.rewards.slice().reverse().map(x=>'<div class="request"><b>'+esc(x.name)+'</b> · ₹'+esc(x.amount)+'<br><small>'+esc(x.reason||'Personal reward')+' · '+esc(x.date)+'</small></div>').join(''):'<div class="empty">No reward records.</div>';
- const mine=db.requests.filter(r=>r.name===n);
- $('playerRequests').innerHTML=mine.length?mine.map(r=>'<div class="request"><div class="row"><b>'+esc(r.amount.toLocaleString('en-IN'))+' virtual coins</b><span class="status '+r.status+'">'+r.status.toUpperCase()+'</span></div><small>Request '+esc(r.id)+' · '+esc(r.date)+'</small>'+(r.note?'<p class="muted">'+esc(r.note)+'</p>':'')+'</div>').join(''):'<div class="empty">No requests yet.</div>';
- const pending=db.requests.filter(r=>r.status==='pending');
- $('adminRequests').innerHTML=pending.length?pending.map(r=>'<div class="request"><div class="row"><b>'+esc(r.name)+'</b><b>'+r.amount.toLocaleString('en-IN')+' coins</b></div><small>Request '+esc(r.id)+' · '+esc(r.date)+'</small>'+(r.image?'<p><small>An optional image was selected on the requestor's device; it is not shared in this local preview.</small></p>':'')+'<div class="actions"><button class="btn primary" onclick="approve(\''+r.id+'\')">Approve & add virtual coins</button><button class="btn" onclick="reject(\''+r.id+'\')">Reject</button></div></div>').join(''):'<div class="empty">No pending requests in this browser.</div>';
- $('ledger').innerHTML=db.ledger.length?db.ledger.slice().reverse().map(x=>'<div class="request row"><span>'+esc(x.name)+' · '+esc(x.action)+'</span><b>'+esc(x.amount)+' coins</b></div>').join(''):'<div class="empty">No virtual coin activity.</div>';
+let session=null, profile=null, isAdmin=false, players=[];
+const say=(id,msg,cls='muted')=>{const el=$(id);el.textContent=msg;el.className=cls};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function authAction(kind){
+ const email=$('email').value.trim(),password=$('password').value;
+ if(!email||password.length<8){say('authNote','Enter a valid email and a password of at least 8 characters.','danger');return}
+ say('authNote','Please wait…');
+ const result=kind==='login'?await supabase.auth.signInWithPassword({email,password}):await supabase.auth.signUp({email,password});
+ if(result.error){say('authNote',result.error.message,'danger');return}
+ if(kind==='signup'&&!result.data.session){say('authNote','Account created. Check your email to confirm, then log in.');return}
+ say('authNote',kind==='signup'?'Account created.':'Login successful.','good');
+ if(result.data.session) await loadApp(result.data.session);
 }
-window.approve=id=>{const r=db.requests.find(x=>x.id===id);if(!r||r.status!=='pending')return;r.status='approved';db.balances[r.name]=(db.balances[r.name]||0)+r.amount;db.ledger.push({name:r.name,action:'Virtual coin request approved',amount:'+'+r.amount});save()};
-window.reject=id=>{const r=db.requests.find(x=>x.id===id);if(!r||r.status!=='pending')return;r.status='rejected';save()};
-$('reverseCoins').onclick=()=>{const n=currentName();const balance=db.balances[n]||0;const amount=Number($('reverseAmount').value);if(!n||balance<=0){$('reverseNote').textContent='No available coins to reverse.';return}if(!Number.isSafeInteger(amount)||amount<=0){$('reverseNote').textContent='Enter a valid whole number of coins.';return}if(amount>balance){$('reverseNote').textContent='You can reverse up to '+balance.toLocaleString('en-IN')+' coins.';return}db.balances[n]=balance-amount;db.ledger.push({name:n,action:'Player reversed coins',amount:'-'+amount});$('reverseAmount').value='';$('reverseNote').textContent=amount.toLocaleString('en-IN')+' virtual coins reversed.';save()};
-$('accountType').onchange=()=>{const bank=$('accountType').value==='bank';$('bankFields').classList.toggle('hidden',!bank);$('upiFields').classList.toggle('hidden',bank)};
-$('addAccount').onclick=()=>{$('accountNote').textContent='Account form is ready, but secure saving is not connected. No details were sent or stored. Do not enter real account information until secure account storage is enabled.'};
-$('recordReward').onclick=()=>{const name=$('rewardPlayer').value.trim(),amount=Number($('rewardAmount').value),reason=$('rewardReason').value.trim();if(!name||!Number.isFinite(amount)||amount<=0){$('rewardNote').textContent='Enter a player nickname and valid reward amount.';return}db.rewards.push({name,amount,reason,date:new Date().toLocaleString()});$('rewardNote').textContent='Reward record added locally. No money has been transferred.';$('rewardAmount').value='';$('rewardReason').value='';save()};
-$('playerTab').onclick=()=>{$('playerView').classList.remove('hidden');$('adminView').classList.add('hidden');$('playerTab').classList.add('active');$('adminTab').classList.remove('active')};
-$('adminTab').onclick=()=>{$('adminView').classList.remove('hidden');$('playerView').classList.add('hidden');$('adminTab').classList.add('active');$('playerTab').classList.remove('active');render()};
-$('proof').onchange=e=>{const f=e.target.files[0];if(!f){$('preview').classList.add('hidden');return}if(!f.type.startsWith('image/')){e.target.value='';$('preview').classList.add('hidden');return}const reader=new FileReader();reader.onload=()=>{$('preview').src=reader.result;$('preview').classList.remove('hidden')};reader.readAsDataURL(f)};
-$('requestForm').onsubmit=e=>{e.preventDefault();const name=nickname();sessionStorage.setItem('garuda_wallet_nick',name);const r={id:Date.now().toString(36),name,amount:Number($('amount').value),status:'pending',date:new Date().toLocaleString(),image:Boolean($('proof').files[0])};db.requests.push(r);$('proof').value='';$('preview').classList.add('hidden');save();};
-if(currentName())$('playerName').value=currentName();render();
-</script></body></html>
+$('loginBtn').onclick=()=>authAction('login');
+$('signupBtn').onclick=()=>authAction('signup');
+$('logoutBtn').onclick=async()=>{await supabase.auth.signOut();session=null;$('appView').classList.add('hidden');$('authView').classList.remove('hidden')};
+$('playerTab').onclick=()=>showTab('player');
+$('adminTab').onclick=()=>showTab('admin');
+function showTab(which){$('playerView').classList.toggle('hidden',which!=='player');$('adminView').classList.toggle('hidden',which!=='admin');$('playerTab').classList.toggle('active',which==='player');$('adminTab').classList.toggle('active',which==='admin')}
+async function loadApp(s){
+ session=s;profile=null;isAdmin=s.user.app_metadata?.role==='admin';
+ const {data:p,error}=await supabase.from('profiles').upsert({user_id:s.user.id,display_name:s.user.user_metadata?.display_name||s.user.email.split('@')[0]},{onConflict:'user_id'}).select().single();
+ if(error){say('authNote','Profile setup failed: '+error.message,'danger');return}profile=p;
+ $('authView').classList.add('hidden');$('appView').classList.remove('hidden');
+ $('welcome').textContent='Signed in as '+(profile.display_name||s.user.email)+(isAdmin?' · ADMIN':' · PLAYER');
+ $('playerName').value=profile.display_name||'';
+ $('adminTab').classList.toggle('hidden',!isAdmin);
+ showTab('player');await loadPlayer();
+ if(isAdmin) await loadAdmin();
+}
+async function loadPlayer(){
+ const [ledger,requests,rewards]=await Promise.all([
+  supabase.from('coin_ledger').select('amount').eq('user_id',session.user.id),
+  supabase.from('coin_requests').select('*').eq('user_id',session.user.id).order('created_at',{ascending:false}),
+  supabase.from('virtual_rewards').select('*').eq('user_id',session.user.id).order('created_at',{ascending:false})
+ ]);
+ for(const r of [ledger,requests,rewards])if(r.error){say('playerRequests',r.error.message,'danger');return}
+ const total=(ledger.data||[]).reduce((n,x)=>n+x.amount,0);
+ $('balance').textContent=total.toLocaleString('en-IN');
+ $('playerRequests').innerHTML=requests.data.length?requests.data.map(r=>'<div class="request"><div class="row"><b>'+r.amount.toLocaleString('en-IN')+' virtual coins</b><span class="status '+esc(r.status)+'">'+esc(r.status.toUpperCase())+'</span></div><small>'+new Date(r.created_at).toLocaleString()+'</small>'+(r.admin_note?'<p class="muted">'+esc(r.admin_note)+'</p>':'')+'</div>').join(''):'<div class="empty">No requests yet.</div>';
+ $('playerRewards').innerHTML=rewards.data.length?'<h4>Virtual reward history</h4>'+rewards.data.map(r=>'<div class="request"><b>'+esc(r.title)+'</b> · '+r.points+' points<br><small>'+esc(r.description)+' · '+new Date(r.created_at).toLocaleString()+'</small></div>').join(''):'';
+}
+async function loadAdmin(){
+ const [pr,req,led]=await Promise.all([
+  supabase.from('profiles').select('user_id,display_name,created_at').order('created_at',{ascending:false}),
+  supabase.from('coin_requests').select('*,profiles(display_name)').order('created_at',{ascending:false}).limit(100),
+  supabase.from('coin_ledger').select('*,profiles(display_name)').order('created_at',{ascending:false}).limit(100)
+ ]);
+ const error=[pr,req,led].find(x=>x.error);if(error){say('adminRequests',error.error.message,'danger');return}
+ players=pr.data||[];$('playerCount').textContent=players.length;
+ const pending=req.data.filter(x=>x.status==='pending');$('pendingCount').textContent=pending.length;
+ const opts=players.map(p=>'<option value="'+p.user_id+'">'+esc(p.display_name||p.user_id)+'</option>').join('');
+ $('targetPlayer').innerHTML=opts||'<option value="">No players</option>';$('rewardPlayer').innerHTML=opts||'<option value="">No players</option>';
+ $('adminRequests').innerHTML=req.data.length?req.data.map(r=>'<div class="request"><div class="row"><b>'+esc(r.profiles?.display_name||r.user_id)+'</b><span class="status '+esc(r.status)+'">'+esc(r.status.toUpperCase())+'</span></div><p>'+r.amount+' virtual coins</p><small>'+new Date(r.created_at).toLocaleString()+'</small>'+(r.status==='pending'?'<div class="actions"><button class="btn primary" data-approve="'+r.id+'">APPROVE</button><button class="btn" data-reject="'+r.id+'">REJECT</button></div>':'')+'</div>').join(''):'<div class="empty">No coin requests.</div>';
+ $('ledger').innerHTML=led.data.length?led.data.map(x=>'<div class="request row"><span>'+esc(x.profiles?.display_name||x.user_id)+'<br><small>'+esc(x.reason)+' · '+new Date(x.created_at).toLocaleString()+'</small></span><b>'+ (x.amount>0?'+':'')+x.amount+' coins</b></div>').join(''):'<div class="empty">No virtual coin activity.</div>';
+ $('adminRequests').querySelectorAll('[data-approve]').forEach(b=>b.onclick=async()=>{b.disabled=true;const {error}=await supabase.rpc('approve_coin_request',{p_request_id:b.dataset.approve});if(error)say('adminCoinNote',error.message,'danger');else{say('adminCoinNote','Virtual coin request approved.','good');await loadAdmin();await loadPlayer()}});
+ $('adminRequests').querySelectorAll('[data-reject]').forEach(b=>b.onclick=async()=>{b.disabled=true;const {error}=await supabase.rpc('reject_coin_request',{p_request_id:b.dataset.reject,p_note:''});if(error)say('adminCoinNote',error.message,'danger');else{say('adminCoinNote','Request rejected.','good');await loadAdmin()}});
+}
+$('requestForm').onsubmit=async e=>{e.preventDefault();const name=$('playerName').value.trim();if(!name){say('requestNote','Enter a nickname.','danger');return}
+ const {error:pe}=await supabase.from('profiles').update({display_name:name,updated_at:new Date().toISOString()}).eq('user_id',session.user.id);
+ if(pe){say('requestNote',pe.message,'danger');return}
+ const {error}=await supabase.from('coin_requests').insert({user_id:session.user.id,amount:Number($('amount').value),note:'Player virtual coin request'});
+ if(error)say('requestNote',error.message,'danger');else{say('requestNote','Request submitted for admin review.','good');await loadPlayer();if(isAdmin)await loadAdmin()}
+};
+$('reverseCoins').onclick=async()=>{const amount=Number($('reverseAmount').value);if(!Number.isSafeInteger(amount)||amount<=0){say('reverseNote','Enter a valid whole number.','danger');return}
+ const {data,error}=await supabase.from('coin_ledger').select('amount').eq('user_id',session.user.id);
+ if(error){say('reverseNote',error.message,'danger');return}
+ const balance=data.reduce((n,x)=>n+x.amount,0);if(amount>balance){say('reverseNote,'+'You can reverse up to '+balance+' coins.','danger');return}
+ const {error:rpcError}=await supabase.rpc('adjust_virtual_coins',{p_user_id:session.user.id,p_amount:-amount,p_reason:'Player reversed virtual coins'});
+ if(rpcError)say('reverseNote',rpcError.message,'danger');else{say('reverseNote',amount+' virtual coins reversed.','good');$('reverseAmount').value='';await loadPlayer()}
+};
+$('adjustCoins').onclick=async()=>{const user=$('targetPlayer').value,amount=Number($('coinAmount').value),reason=$('coinReason').value.trim();if(!user||!Number.isSafeInteger(amount)||amount===0||!reason){say('adminCoinNote','Select a player, enter a non-zero amount and reason.','danger');return}
+ const {error}=await supabase.rpc('adjust_virtual_coins',{p_user_id:user,p_amount:amount,p_reason:reason});
+ if(error)say('adminCoinNote',error.message,'danger');else{say('adminCoinNote','Virtual coin ledger updated.','good');$('coinAmount').value='';$('coinReason').value='';await loadAdmin();if(user===session.user.id)await loadPlayer()}
+};
+$('recordReward').onclick=async()=>{const user=$('rewardPlayer').value,title=$('rewardTitle').value.trim(),points=Number($('rewardPoints').value),description=$('rewardDescription').value.trim();if(!user||!title||!Number.isSafeInteger(points)||points<0){say('rewardNote','Select a player, add a title and valid points.','danger');return}
+ const {error}=await supabase.rpc('record_virtual_reward',{p_user_id:user,p_title:title,p_description:description,p_points:points});
+ if(error)say('rewardNote',error.message,'danger');else{say('rewardNote','Virtual reward recorded. No money is involved.','good');$('rewardTitle').value='';$('rewardDescription').value='';await loadAdmin();if(user===session.user.id)await loadPlayer()}
+};
+supabase.auth.onAuthStateChange((_event,s)=>{if(s&&!session)loadApp(s)});
+const {data:{session:existing}}=await supabase.auth.getSession();if(existing)await loadApp(existing);
+</script>
+</body></html>
