@@ -30,7 +30,8 @@
 </section>
 <section id="adminView" class="hidden">
 <div class="card"><h2>Admin Dashboard</h2><p class="muted">Manage registered players and virtual-only activity. Admin access is granted only by the project owner through Supabase Auth app metadata.</p><div class="grid"><div><div class="muted">Registered players</div><div class="balance" id="playerCount">0</div></div><div><div class="muted">Pending requests</div><div class="balance" id="pendingCount">0</div></div></div></div>
-<div class="card"><h3>Registration Selfies</h3><p class="muted">Private live selfies submitted during registration. Only Admins can view or delete them.</p><div id="adminSelfies" class="empty">Loading…</div></div>\n<div class="card"><h3>Coin Requests</h3><div id="adminRequests" class="empty">Loading…</div></div>
+<div class="card"><h3>Registration Selfies</h3><p class="muted">Private live selfies submitted during registration. Only Admins can view or delete them.</p><div id="adminSelfies" class="empty">Loading…</div></div>
+<div class="card"><h3>Coin Requests</h3><div id="adminRequests" class="empty">Loading…</div></div>
 <div class="card"><h3>Adjust Virtual Coins</h3><label for="targetPlayer">Player</label><select id="targetPlayer"></select><label for="coinAmount">Amount (+ add / − reverse)</label><input id="coinAmount" type="number" step="1" placeholder="e.g. 250 or -50"><label for="coinReason">Reason</label><input id="coinReason" maxlength="120" placeholder="Reason for adjustment"><button class="btn primary" id="adjustCoins">SAVE COIN ADJUSTMENT</button><p id="adminCoinNote" class="muted" aria-live="polite"></p></div>
 <div class="card"><h3>Virtual Reward Points</h3><p class="muted">These are non-cash, non-redeemable appreciation points only.</p><label for="rewardPlayer">Player</label><select id="rewardPlayer"></select><label for="rewardTitle">Reward title</label><input id="rewardTitle" maxlength="80" placeholder="e.g. Community appreciation"><label for="rewardPoints">Bonus points</label><input id="rewardPoints" type="number" min="0" max="100000" value="0"><label for="rewardDescription">Description</label><input id="rewardDescription" maxlength="200" placeholder="Optional"><button class="btn primary" id="recordReward">RECORD VIRTUAL REWARD</button><p id="rewardNote" class="muted" aria-live="polite"></p></div>
 <div class="card"><h3>Virtual Coin Ledger</h3><div id="ledger" class="empty">Loading…</div></div>
@@ -103,7 +104,8 @@ async function loadAdminSelfies(){
  box.querySelectorAll('[data-selfie-reviewed]').forEach(btn=>btn.onclick=async()=>{btn.disabled=true;const {error}=await supabase.from('selfie_submissions').update({status:'reviewed'}).eq('user_id',btn.dataset.selfieReviewed);if(error){btn.disabled=false;alert(error.message)}else await loadAdminSelfies()});
  box.querySelectorAll('[data-selfie-delete]').forEach(btn=>btn.onclick=async()=>{if(!confirm('Permanently delete this registration selfie?'))return;btn.disabled=true;const path=btn.dataset.selfiePath;const {error:storageError}=await supabase.storage.from('registration-selfies').remove([path]);if(storageError){btn.disabled=false;alert(storageError.message);return}const {error:rowError}=await supabase.from('selfie_submissions').delete().eq('user_id',btn.dataset.selfieDelete);if(rowError){btn.disabled=false;alert(rowError.message);return}await loadAdminSelfies()});
 }
-\nasync function loadAdmin(){
+
+async function loadAdmin(){
  const [pr,req,led]=await Promise.all([
   supabase.from('profiles').select('user_id,display_name,created_at').order('created_at',{ascending:false}),
   supabase.from('coin_requests').select('*,profiles(display_name)').order('created_at',{ascending:false}).limit(100),
