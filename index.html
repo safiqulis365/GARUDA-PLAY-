@@ -303,6 +303,64 @@ footer{border-color:#1c355e}
  .quicklinks{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 }
 
+
+/* Reference artwork polish: rich gold eagle, neon arena, illustrated game tiles */
+.hero{overflow:hidden;background:radial-gradient(ellipse at 12% 60%,#006ecb88,transparent 35%),radial-gradient(ellipse at 55% 45%,#1635a8aa,transparent 42%),radial-gradient(ellipse at 92% 8%,#861cff99,transparent 32%),linear-gradient(110deg,#031943,#07559d 52%,#180b49)!important}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(128deg,transparent 0 42px,#67e5ff18 43px 45px),linear-gradient(90deg,transparent,#19b9ff12,transparent);pointer-events:none}
+.hero:after{content:"";position:absolute;width:350px;height:350px;right:17%;top:-120px;border:1px solid #6de7ff44;border-radius:50%;box-shadow:0 0 0 24px #1a9bff16,0 0 0 52px #9d47ff18,0 0 0 83px #178fff10;pointer-events:none}
+.hero-copy{position:relative;z-index:3;width:47%;margin-left:37%;text-align:center}
+.hero-copy .kicker{white-space:nowrap;font-size:9px;letter-spacing:1.4px}
+.hero-copy h1{font-size:clamp(43px,4.3vw,62px);line-height:.92;margin:12px 0 8px;text-shadow:0 5px 15px #000b}
+.hero-copy p{font-size:13px;font-weight:800;text-shadow:0 2px 8px #000;max-width:420px;margin:0 auto}
+.hero-actions{justify-content:center}
+.hero-art{left:-1%;right:auto;bottom:-10px;width:43%;height:100%;display:flex;align-items:end;transform:none;opacity:1;z-index:2;filter:drop-shadow(0 0 18px #ffba3c88)}
+.hero-art svg{width:100%;height:100%;overflow:visible}
+.hero-bonus{position:absolute;z-index:4;right:2%;top:13%;width:24%;text-align:center;transform:skew(-5deg);padding:10px 8px;border:1px solid #ffe36a;border-radius:12px;background:linear-gradient(145deg,#101a38dd,#070e22ee);box-shadow:0 0 20px #ffb21f55}
+.hero-bonus small{display:block;font-size:clamp(8px,.9vw,12px);font-weight:1000;color:#fff;letter-spacing:1px}
+.hero-bonus b{display:block;font-size:clamp(23px,3vw,43px);line-height:1.05;color:#ffcf39;text-shadow:0 3px 0 #8b3d00,0 0 14px #ffb11f88}
+.hero-bonus strong{display:block;color:#fff;font-size:clamp(9px,1.2vw,15px)}
+.hero-bonus span{display:inline-block;margin-top:6px;padding:4px 9px;border-radius:20px;background:#ffca30;color:#251400;font-size:8px;font-weight:1000}
+.brandmark{border-radius:50%!important;background:radial-gradient(circle,#ffe9a5,#d99b27 62%,#713b0b)!important;border:2px solid #ffdc73;box-shadow:0 0 17px #ffc13d88!important;color:#59300b!important}
+.brandmark svg{width:100%;height:100%;padding:5px;filter:drop-shadow(0 2px 2px #9b5000)}
+.quick{background:linear-gradient(145deg,#061b3a,#101a45)!important;border-color:#168cff!important;box-shadow:inset 0 0 16px #078bff24,0 0 12px #087bff44!important}
+.quick:nth-child(2n){border-color:#a64fff!important;box-shadow:inset 0 0 16px #a64fff22,0 0 12px #a64fff44!important}
+.quick:nth-child(3n){border-color:#16df91!important;box-shadow:inset 0 0 16px #16df9122,0 0 12px #16df9144!important}
+.game{border:1px solid #345b91!important;box-shadow:0 4px 12px #0008,inset 0 0 10px #54baff12}
+.game-art{height:clamp(95px,9vw,138px)!important;background:radial-gradient(circle at 50% 35%,#31a6ff,#173e79 54%,#09172e)!important}
+.game-art:before{width:118px;height:118px;border:2px solid #c4edff55;box-shadow:0 0 0 11px #ffffff12,0 0 0 23px #ffffff0c,0 0 35px #49bdff66}
+.game-art span{font-size:clamp(42px,4.5vw,65px)!important;filter:drop-shadow(0 7px 5px #000b) saturate(1.25)}
+.game:nth-child(6n+2) .game-art{background:radial-gradient(circle at 50% 35%,#d34d91,#58204d 55%,#1c1231)!important}
+.game:nth-child(6n+3) .game-art{background:radial-gradient(circle at 50% 35%,#9b67ff,#3b236d 55%,#160e36)!important}
+.game:nth-child(6n+4) .game-art{background:radial-gradient(circle at 50% 35%,#ef5962,#68233c 55%,#1d102a)!important}
+.game:nth-child(6n+5) .game-art{background:radial-gradient(circle at 50% 35%,#16a8bb,#124a66 55%,#0b1b30)!important}
+.game:nth-child(6n) .game-art{background:radial-gradient(circle at 50% 35%,#e1a12c,#714018 55%,#24172a)!important}
+.game-info{background:linear-gradient(180deg,#132b53,#08152c)!important}
+.game-info b{text-shadow:0 1px 5px #000}
+.daily{border-color:#9d52ff!important;background:linear-gradient(100deg,#35106c,#162e78 60%,#0e1c4c)!important;box-shadow:0 0 15px #8b42ff55}
+.rail-card{box-shadow:0 0 16px #00c69a28,inset 0 0 18px #00a77a0a}
+.bottom-promo{box-shadow:0 0 16px #7d45ff44}
+@media(max-width:720px){
+ .hero{min-height:235px!important}
+ .hero-copy{width:66%!important;margin-left:30%!important;text-align:left!important}
+ .hero-copy .kicker{white-space:normal;font-size:6px!important}
+ .hero-copy h1{font-size:34px!important}
+ .hero-copy p{font-size:9px!important;margin:0!important}
+ .hero-actions{justify-content:flex-start!important}
+ .hero-art{left:-8%!important;width:48%!important;height:90%!important;opacity:.8!important}
+ .hero-bonus{right:6px!important;top:auto!important;bottom:9px!important;width:31%!important;padding:5px 4px!important}
+ .hero-bonus small{font-size:6px!important}.hero-bonus b{font-size:19px!important}.hero-bonus strong{font-size:7px!important}.hero-bonus span{font-size:5px!important;margin-top:3px!important}
+ .hero-stamp{display:none!important}
+ .game-art{height:90px!important}
+ .game-art span{font-size:39px!important}
+}
+@media(max-width:390px){
+ .hero{min-height:218px!important}
+ .hero-copy{width:69%!important;margin-left:28%!important}
+ .hero-copy h1{font-size:30px!important}
+ .hero-art{width:46%!important;left:-9%!important}
+ .hero-bonus{width:33%!important}
+}
+
 </style></head><body><div class="wrap">
 <header><a class="brand" href="#"><div class="brandmark" aria-label="Garuda emblem"><svg viewBox="0 0 64 64" role="img" aria-hidden="true"><path d="M32 9 39 22 56 14 48 31 59 39 41 40 32 57 23 40 5 39 16 31 8 14 25 22Z" fill="currentColor"/><path d="M32 16 27 31 32 27 37 31Z" fill="#0b2030"/><circle cx="32" cy="35" r="4" fill="#0b2030"/></svg></div><div class="brandname">GARUDA PLAY<small>THE ENTERTAINMENT ARENA</small></div></a>
 <nav class="topnav"><a class="active" href="#home">Main</a><a href="#sports">Sports</a><a href="#casino">Casino</a><a href="#live">Live Games</a><a href="#bonuses">Bonuses</a></nav>
@@ -311,7 +369,27 @@ footer{border-color:#1c355e}
 <div class="layout" id="home"><aside class="sidebar"><div class="side-label">EXPLORE</div><nav>
 <a class="side-link active" href="#home"><span>⌂</span>Main</a><a class="side-link" href="#sports"><span>⚽</span>Sports</a><a class="side-link" href="#casino"><span>🎰</span>Casino</a><a class="side-link" href="#live"><span>♛</span>Live Games</a><a class="side-link" href="#bonuses"><span>🎁</span>Promotions</a><a class="side-link" href="#winners"><span>🏆</span>Winners</a></nav><hr class="side-rule"><div class="side-label">HELP & INFORMATION</div><a class="side-link" href="#responsible"><span>ⓘ</span>Responsible Play</a><a class="side-link" href="#responsible"><span>☏</span>Support</a><div class="side-foot">A showcase of entertainment, sports and game-inspired visuals. All features are sample-only.</div></aside>
 <main><div class="topline"><span>Welcome to <b>GARUDA PLAY</b> · Your entertainment destination</span><span class="demo-label">● DEMO PREVIEW</span></div>
-<section class="hero"><div class="hero-copy"><div class="kicker">✦ YOUR ULTIMATE ENTERTAINMENT DESTINATION ✦</div><h1>GARUDA<br><em>PLAY</em></h1><p>Play Bigger · Explore Bigger. Discover a spectacular entertainment arena with games, sports and premium experiences.</p><div class="hero-actions"><button class="primary" onclick="document.querySelector('#casino').scrollIntoView({behavior:'smooth'})">EXPLORE GAMES ↗</button><button class="secondary" onclick="showInfo('About Garuda Play')">HOW IT WORKS</button></div></div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 420 260"><defs><linearGradient id="wing" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff2b0"/><stop offset=".48" stop-color="#f4b84e"/><stop offset="1" stop-color="#a85c27"/></linearGradient><linearGradient id="body" x1="0" x2="1"><stop stop-color="#ffe9a0"/><stop offset="1" stop-color="#c77b30"/></linearGradient></defs><path d="M204 125C151 65 74 23 8 40c35 18 53 43 67 68-26-7-48-4-68 7 51 9 84 29 111 58 20-13 47-24 86-26Z" fill="url(#wing)" stroke="#ffe6a0" stroke-width="4"/><path d="M216 125c53-60 130-102 196-85-35 18-53 43-67 68 26-7 48-4 68 7-51 9-84 29-111 58-20-13-47-24-86-26Z" fill="url(#wing)" stroke="#ffe6a0" stroke-width="4"/><path d="m112 88 85 47-63-8 55 30-87-18 47 34-91-30 35-55Zm196 0-85 47 63-8-55 30 87-18-47 34 91-30-35-55Z" fill="#c77b30" opacity=".9"/><path d="M209 39c-31 0-50 29-43 59l18 67 25 45 25-45 18-67c7-30-12-59-43-59Z" fill="url(#body)" stroke="#ffe6a0" stroke-width="4"/><path d="M179 67c10-26 51-34 69-4l-17 20-27-8-25 12Z" fill="#fff0b0"/><path d="m242 86 36 11-33 12Z" fill="#54e0d0"/><circle cx="226" cy="79" r="5" fill="#10172b"/><path d="m186 154 23 13 23-13-10 42-13 21-13-21Z" fill="#b76b2c"/><path d="m188 218-18 25 36-9 13-16 13 16 36 9-18-25Z" fill="#f2c66d"/></svg></div><div class="hero-stamp">18+ CONCEPT · DEMO ONLY</div></section>
+<section class="hero"><div class="hero-copy"><div class="kicker">✦ YOUR ULTIMATE ENTERTAINMENT DESTINATION ✦</div><h1>GARUDA<br><em>PLAY</em></h1><p>Play Bigger · Explore Bigger. Discover a spectacular entertainment arena with games, sports and premium experiences.</p><div class="hero-actions"><button class="primary" onclick="document.querySelector('#casino').scrollIntoView({behavior:'smooth'})">EXPLORE GAMES ↗</button><button class="secondary" onclick="showInfo('About Garuda Play')">HOW IT WORKS</button></div></div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 420 300" role="img" aria-label="Golden Garuda eagle with wings spread">
+<defs>
+<linearGradient id="gold0" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff3ad"/><stop offset=".45" stop-color="#ffc83e"/><stop offset="1" stop-color="#a94d10"/></linearGradient>
+<linearGradient id="gold1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a0"/><stop offset=".55" stop-color="#e89a21"/><stop offset="1" stop-color="#8c370b"/></linearGradient>
+<linearGradient id="gold2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffdf6a"/><stop offset=".5" stop-color="#c85c18"/><stop offset="1" stop-color="#69240a"/></linearGradient>
+<linearGradient id="chest" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff2ae"/><stop offset=".5" stop-color="#f5b52d"/><stop offset="1" stop-color="#a84d12"/></linearGradient>
+<radialGradient id="head"><stop stop-color="#fff8cb"/><stop offset=".7" stop-color="#eeb33e"/><stop offset="1" stop-color="#a84b13"/></radialGradient>
+</defs>
+<g opacity=".98"><path d="M186 98 Q81 23 8 28 Q55 60 186 116Z" fill="url(#gold0)" stroke="#ffdf83" stroke-width="1.2"/><path d="M234 98 Q339 23 412 28 Q365 60 234 116Z" fill="url(#gold0)" stroke="#ffdf83" stroke-width="1.2"/><path d="M178 113 Q73 38 11 43 Q59 75 178 131Z" fill="url(#gold1)" stroke="#ffdf83" stroke-width="1.2"/><path d="M242 113 Q347 38 409 43 Q361 75 242 131Z" fill="url(#gold1)" stroke="#ffdf83" stroke-width="1.2"/><path d="M170 128 Q65 53 14 58 Q63 90 170 146Z" fill="url(#gold2)" stroke="#ffdf83" stroke-width="1.2"/><path d="M250 128 Q355 53 406 58 Q357 90 250 146Z" fill="url(#gold2)" stroke="#ffdf83" stroke-width="1.2"/><path d="M162 143 Q57 68 17 73 Q67 105 162 161Z" fill="url(#gold0)" stroke="#ffdf83" stroke-width="1.2"/><path d="M258 143 Q363 68 403 73 Q353 105 258 161Z" fill="url(#gold0)" stroke="#ffdf83" stroke-width="1.2"/><path d="M154 158 Q49 83 20 88 Q71 120 154 176Z" fill="url(#gold1)" stroke="#ffdf83" stroke-width="1.2"/><path d="M266 158 Q371 83 400 88 Q349 120 266 176Z" fill="url(#gold1)" stroke="#ffdf83" stroke-width="1.2"/><path d="M146 173 Q41 98 23 103 Q75 135 146 191Z" fill="url(#gold2)" stroke="#ffdf83" stroke-width="1.2"/><path d="M274 173 Q379 98 397 103 Q345 135 274 191Z" fill="url(#gold2)" stroke="#ffdf83" stroke-width="1.2"/><path d="M138 188 Q33 113 26 118 Q79 150 138 206Z" fill="url(#gold0)" stroke="#ffdf83" stroke-width="1.2"/><path d="M282 188 Q387 113 394 118 Q341 150 282 206Z" fill="url(#gold0)" stroke="#ffdf83" stroke-width="1.2"/><path d="M130 203 Q25 128 29 133 Q83 165 130 221Z" fill="url(#gold1)" stroke="#ffdf83" stroke-width="1.2"/><path d="M290 203 Q395 128 391 133 Q337 165 290 221Z" fill="url(#gold1)" stroke="#ffdf83" stroke-width="1.2"/><path d="M122 218 Q17 143 32 148 Q87 180 122 236Z" fill="url(#gold2)" stroke="#ffdf83" stroke-width="1.2"/><path d="M298 218 Q403 143 388 148 Q333 180 298 236Z" fill="url(#gold2)" stroke="#ffdf83" stroke-width="1.2"/></g>
+<path d="M210 78 C174 45 157 20 163 3 Q188 11 202 32 Q213 8 232 0 Q245 34 228 79Z" fill="url(#gold0)" stroke="#ffe28c" stroke-width="3"/>
+<path d="M202 87 C170 48 122 35 78 44 Q125 68 149 111 L193 145Z M218 87 C250 48 298 35 342 44 Q295 68 271 111 L227 145Z" fill="url(#gold1)" stroke="#ffdc75" stroke-width="3"/>
+<path d="M210 59 C177 56 163 83 170 121 L183 190 Q210 224 237 190 L250 121 C257 83 243 56 210 59Z" fill="url(#chest)" stroke="#ffe18a" stroke-width="3"/>
+<path d="M175 86 Q179 42 211 38 Q244 42 248 86 Q235 111 211 108 Q187 111 175 86Z" fill="url(#head)" stroke="#ffe7a2" stroke-width="3"/>
+<path d="M184 49 Q201 18 221 31 L238 53 L222 61 L200 54Z" fill="#ffdc52" stroke="#fff0a2" stroke-width="2"/>
+<path d="M239 69 Q272 70 285 86 Q266 99 238 91Z" fill="#ffb51e" stroke="#ffe78b" stroke-width="3"/>
+<path d="M277 85 L299 91 L278 101 L266 94Z" fill="#f36a16"/>
+<circle cx="232" cy="67" r="5" fill="#11182c"/><circle cx="233" cy="66" r="1.5" fill="#fff"/>
+<path d="M189 110 Q210 126 231 110 M185 126 Q210 147 235 126 M188 146 Q210 163 232 146 M191 165 Q210 181 229 165" fill="none" stroke="#a85a18" stroke-width="3" opacity=".8"/>
+<path d="M188 188 L175 233 L207 217 L210 253 L230 217 L245 233 L232 188Z" fill="#c66a19" stroke="#ffdf83" stroke-width="3"/>
+<path d="M185 238 L160 269 L205 258 L211 239 L219 258 L262 269 L237 238" fill="url(#gold0)" stroke="#ffe18a" stroke-width="3"/>
+</svg></div><div class="hero-bonus"><small>WELCOME BONUS</small><b>₹ 3,000</b><strong>+ 100% BONUS</strong><span>DEMO CONCEPT</span></div><div class="hero-stamp">18+ CONCEPT · DEMO ONLY</div></section>
 <div class="daily"><div class="daily-left"><div class="daily-icon">🎡</div><div><b>Spin the wheel daily</b><small>Play daily · collect demo stars</small></div></div><button data-item="Daily Star Wheel">EXPLORE DEMO</button></div>
 <div class="quicklinks">
 <div class="quick" data-item="JetX"><span>🚀</span>JetX</div><div class="quick" data-item="Sports"><span>⚽</span>Sports</div><div class="quick" data-item="Live Casino"><span>🎥</span>Live Casino</div><div class="quick" data-item="Free Money"><span>🎁</span>Free Money</div><div class="quick" data-item="Coin Volcano"><span>🌋</span>Coin Volcano</div><div class="quick" data-item="Aviator"><span>✈️</span>Aviator</div><div class="quick" data-item="VIP Club"><span>👑</span>VIP Club</div><div class="quick" data-item="FUNZONE"><span>🎯</span>FUNZONE</div>
