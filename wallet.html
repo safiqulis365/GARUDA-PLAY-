@@ -3,29 +3,29 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#11131d">
-<title>Virtual Wallet — GARUDA PLAY</title>
+<title>Wallet — GARUDA PLAY</title>
 <style>
 :root{--bg:#11131d;--panel:#1b1f2b;--panel2:#252b39;--line:#394153;--gold:#e9bd58;--purple:#6946b5;--muted:#a4adbf;--white:#f7f5ef}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:14px/1.5 Inter,system-ui,sans-serif}a{color:var(--gold);text-decoration:none}.wrap{max-width:980px;margin:auto;padding:20px}.head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 22px}.brand{font-weight:900;letter-spacing:2px;font-size:18px}.brand span{color:var(--gold)}.pill{font-size:10px;font-weight:900;letter-spacing:1px;color:#f5d98f;border:1px solid #705b35;border-radius:20px;padding:7px 10px}.notice{background:#302819;border:1px solid #806333;color:#f1d69a;padding:13px 15px;border-radius:9px;font-size:12px;margin-bottom:16px}.tabs{display:flex;gap:8px;margin:16px 0}.tabs button,.btn{border:1px solid var(--line);border-radius:7px;padding:11px 15px;background:var(--panel2);color:white;font-weight:800;cursor:pointer}.tabs button.active,.btn.primary{background:var(--gold);border-color:var(--gold);color:#171717}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:12px 0}.balance{font-size:34px;font-weight:950;color:var(--gold)}.muted,small{color:var(--muted)}label{display:block;font-weight:750;font-size:12px;margin:13px 0 6px}input,select,textarea{width:100%;padding:12px;border:1px solid #465064;border-radius:7px;background:#151a25;color:white;font:inherit}input[type=file]{padding:9px}button:disabled{opacity:.45;cursor:not-allowed}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.request{border:1px solid var(--line);border-radius:9px;padding:13px;margin:10px 0;background:#202634}.status{display:inline-block;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:900;background:#393d4a;color:#d6dbe5}.status.approved{background:#183c2d;color:#8de0b1}.status.rejected{background:#48252a;color:#ffabb2}.row{display:flex;justify-content:space-between;gap:10px;align-items:center}.hidden{display:none!important}.preview{max-width:180px;max-height:130px;display:block;margin-top:10px;border-radius:7px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.actions button{font-size:11px;padding:8px 10px}.empty{padding:22px;text-align:center;color:var(--muted)}footer{padding:22px 0;color:var(--muted);font-size:11px}@media(max-width:650px){.grid{grid-template-columns:1fr}.wrap{padding:14px}.card{padding:14px}.head{align-items:flex-start}}
 </style>
 </head>
 <body><div class="wrap">
-<header class="head"><a class="brand" href="/">GARUDA <span>PLAY</span></a><span class="pill">VIRTUAL DEMO WALLET</span></header>
-<div class="notice"><b>DEMO ONLY:</b> Is page par koi real payment, recharge, deposit ya cash balance nahi hai. Upload ki gayi image sirf isi browser mein demo preview ke liye rahegi. Coins virtual hain aur cash mein convert nahi ho sakte.</div>
-<div class="tabs"><button class="active" id="playerTab">Player Wallet</button><button id="adminTab">Demo Admin</button></div>
+<header class="head"><a class="brand" href="/">GARUDA <span>PLAY</span></a><span class="pill">VIRTUAL WALLET · NO CASH VALUE</span></header>
+<div class="notice"><b>VIRTUAL WALLET NOTICE:</b> Is wallet mein real payment, recharge, deposit ya cash balance nahi hai. Coins sirf virtual points hain; inki koi cash value ya withdrawal nahi hai. Uploaded image sirf local preview ke liye hai, payment proof ke roop mein use nahi hoti.</div>
+<div class="tabs"><button class="active" id="playerTab">Player Wallet</button><button id="adminTab">Admin Panel</button></div>
 <section id="playerView">
 <div class="card"><div class="muted">Your virtual coin balance</div><div class="balance" id="balance">0</div><small>VIRTUAL COINS · NO CASH VALUE</small></div>
-<div class="card"><h2>Send a virtual coin request</h2><p class="muted">Request review ke baad demo admin virtual coins add kar sakta hai.</p>
+<div class="card"><h2>Send a virtual coin request</h2><p class="muted">Request review ke baad admin virtual coins add kar sakta hai.</p>
 <form id="requestForm">
 <label for="playerName">Player nickname</label><input id="playerName" maxlength="24" required placeholder="Enter nickname">
 <label for="amount">Virtual coins requested</label><select id="amount"><option value="100">100 coins</option><option value="250">250 coins</option><option value="500">500 coins</option><option value="1000">1,000 coins</option></select>
-<label for="proof">Optional demo image upload (not a payment receipt)</label><input id="proof" type="file" accept="image/*"><img id="preview" class="preview hidden" alt="Local demo image preview">
-<button class="btn primary" type="submit" style="margin-top:16px">SUBMIT DEMO REQUEST</button>
+<label for="proof">Optional image upload (not a payment receipt)</label><input id="proof" type="file" accept="image/*"><img id="preview" class="preview hidden" alt="Local demo image preview">
+<button class="btn primary" type="submit" style="margin-top:16px">SUBMIT REQUEST</button>
 </form></div>
 <div class="card"><h3>Your requests</h3><div id="playerRequests" class="empty">No requests yet.</div></div>
 </section>
 <section id="adminView" class="hidden">
-<div class="card"><h2>Demo Admin Review</h2><p class="muted">Prototype control only. No secure admin authentication or shared server database is configured.</p><div id="adminRequests" class="empty">No pending requests.</div></div>
+<div class="card"><h2>Admin Review</h2><p class="muted">Local preview only. Secure admin authentication or shared server database is not configured.</p><div id="adminRequests" class="empty">No pending requests.</div></div>
 <div class="card"><h3>Virtual wallet ledger</h3><div id="ledger" class="empty">No virtual coin activity.</div></div>
 </section>
 <footer><a href="/">← Back to GARUDA PLAY</a><p>Prototype: requests and balances are stored only in this browser's local storage. They will not sync between friends' devices. Do not upload bank receipts or personal/payment information.</p></footer>
@@ -36,21 +36,21 @@ let db=JSON.parse(localStorage.getItem(KEY)||'{"requests":[],"balances":{},"ledg
 const $=id=>document.getElementById(id);
 function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
 function nickname(){return $('playerName').value.trim()}
-function currentName(){return sessionStorage.getItem('garuda_demo_nick')||''}
+function currentName(){return sessionStorage.getItem('garuda_wallet_nick')||''}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function render(){
  const n=currentName();$('balance').textContent=(db.balances[n]||0).toLocaleString('en-IN');
  const mine=db.requests.filter(r=>r.name===n);
  $('playerRequests').innerHTML=mine.length?mine.map(r=>'<div class="request"><div class="row"><b>'+esc(r.amount.toLocaleString('en-IN'))+' virtual coins</b><span class="status '+r.status+'">'+r.status.toUpperCase()+'</span></div><small>Request '+esc(r.id)+' · '+esc(r.date)+'</small>'+(r.note?'<p class="muted">'+esc(r.note)+'</p>':'')+'</div>').join(''):'<div class="empty">No requests yet.</div>';
  const pending=db.requests.filter(r=>r.status==='pending');
- $('adminRequests').innerHTML=pending.length?pending.map(r=>'<div class="request"><div class="row"><b>'+esc(r.name)+'</b><b>'+r.amount.toLocaleString('en-IN')+' coins</b></div><small>Request '+esc(r.id)+' · '+esc(r.date)+'</small>'+(r.image?'<p><small>Optional demo image was selected on the requestor\'s device; it is not shared in this local prototype.</small></p>':'')+'<div class="actions"><button class="btn primary" onclick="approve(\''+r.id+'\')">Approve & add virtual coins</button><button class="btn" onclick="reject(\''+r.id+'\')">Reject</button></div></div>').join(''):'<div class="empty">No pending requests in this browser.</div>';
+ $('adminRequests').innerHTML=pending.length?pending.map(r=>'<div class="request"><div class="row"><b>'+esc(r.name)+'</b><b>'+r.amount.toLocaleString('en-IN')+' coins</b></div><small>Request '+esc(r.id)+' · '+esc(r.date)+'</small>'+(r.image?'<p><small>An optional image was selected on the requestor's device; it is not shared in this local preview.</small></p>':'')+'<div class="actions"><button class="btn primary" onclick="approve(\''+r.id+'\')">Approve & add virtual coins</button><button class="btn" onclick="reject(\''+r.id+'\')">Reject</button></div></div>').join(''):'<div class="empty">No pending requests in this browser.</div>';
  $('ledger').innerHTML=db.ledger.length?db.ledger.slice().reverse().map(x=>'<div class="request row"><span>'+esc(x.name)+' · '+esc(x.action)+'</span><b>'+esc(x.amount)+' coins</b></div>').join(''):'<div class="empty">No virtual coin activity.</div>';
 }
-window.approve=id=>{const r=db.requests.find(x=>x.id===id);if(!r||r.status!=='pending')return;r.status='approved';db.balances[r.name]=(db.balances[r.name]||0)+r.amount;db.ledger.push({name:r.name,action:'Demo request approved',amount:'+'+r.amount});save()};
+window.approve=id=>{const r=db.requests.find(x=>x.id===id);if(!r||r.status!=='pending')return;r.status='approved';db.balances[r.name]=(db.balances[r.name]||0)+r.amount;db.ledger.push({name:r.name,action:'Virtual coin request approved',amount:'+'+r.amount});save()};
 window.reject=id=>{const r=db.requests.find(x=>x.id===id);if(!r||r.status!=='pending')return;r.status='rejected';save()};
 $('playerTab').onclick=()=>{$('playerView').classList.remove('hidden');$('adminView').classList.add('hidden');$('playerTab').classList.add('active');$('adminTab').classList.remove('active')};
 $('adminTab').onclick=()=>{$('adminView').classList.remove('hidden');$('playerView').classList.add('hidden');$('adminTab').classList.add('active');$('playerTab').classList.remove('active');render()};
-$('proof').onchange=e=>{const f=e.target.files[0];if(!f){$('preview').classList.add('hidden');return}if(!f.type.startsWith('image/')){alert('Please choose an image file.');e.target.value='';return}const reader=new FileReader();reader.onload=()=>{$('preview').src=reader.result;$('preview').classList.remove('hidden')};reader.readAsDataURL(f)};
-$('requestForm').onsubmit=e=>{e.preventDefault();const name=nickname();sessionStorage.setItem('garuda_demo_nick',name);const r={id:Date.now().toString(36),name,amount:Number($('amount').value),status:'pending',date:new Date().toLocaleString(),image:Boolean($('proof').files[0])};db.requests.push(r);$('proof').value='';$('preview').classList.add('hidden');save();alert('Demo request submitted in this browser only. No payment was made or received.');};
+$('proof').onchange=e=>{const f=e.target.files[0];if(!f){$('preview').classList.add('hidden');return}if(!f.type.startsWith('image/')){e.target.value='';$('preview').classList.add('hidden');return}const reader=new FileReader();reader.onload=()=>{$('preview').src=reader.result;$('preview').classList.remove('hidden')};reader.readAsDataURL(f)};
+$('requestForm').onsubmit=e=>{e.preventDefault();const name=nickname();sessionStorage.setItem('garuda_wallet_nick',name);const r={id:Date.now().toString(36),name,amount:Number($('amount').value),status:'pending',date:new Date().toLocaleString(),image:Boolean($('proof').files[0])};db.requests.push(r);$('proof').value='';$('preview').classList.add('hidden');save();};
 if(currentName())$('playerName').value=currentName();render();
 </script></body></html>
