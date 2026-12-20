@@ -25,7 +25,15 @@
 <div class="tabs wallet-actions"><button class="active" id="requestFormTab" type="button">REQUEST COINS</button><button id="reverseFormTab" type="button">REVERSE COINS</button></div>
 <section class="card" id="request"><h2>Request Coins</h2><p class="muted">Submit a virtual coin request for admin review. No money is involved.</p>
 <form id="requestForm"><label for="amount">Request Coins (100–10,000)</label><input id="amount" type="number" min="100" max="10000" step="1" required placeholder="Enter 100 to 10,000 coins"><label for="requestImage">Upload photo</label><input id="requestImage" type="file" accept="image/jpeg,image/png,image/webp"><small>Optional JPG, PNG or WebP photo · maximum 4 MB.</small><button class="btn primary" type="submit" style="margin-top:16px">SUBMIT REQUEST</button></form><p id="requestNote" class="muted" aria-live="polite"></p></section>
-<section class="card hidden" id="reverse"><h2>Reverse Coins</h2><p class="muted">Enter the number of your available virtual coins you want to reverse. This action reduces your virtual balance.</p><form id="reverseForm"><label for="reverseAmount">Coins to reverse</label><input id="reverseAmount" type="number" min="1" step="1" required placeholder="Enter coin amount"><button class="btn primary" id="reverseCoins" type="submit" style="margin-top:12px">REVERSE SELECTED COINS</button></form><p id="reverseNote" class="muted" aria-live="polite"></p></section>
+<section class="card hidden" id="reverse"><h2>Reverse Coins</h2><p class="muted">Enter the number of your available virtual coins you want to reverse. This action reduces your virtual balance.</p><form id="reverseForm"><label for="reverseAmount">Coins to reverse</label><input id="reverseAmount" type="number" min="1" step="1" required placeholder="Enter coin amount"><button class="btn primary" id="reverseCoins" type="submit" style="margin-top:12px">REVERSE SELECTED COINS</button></form><p id="reverseNote" class="muted" aria-live="polite"></p>
+<div class="request"><h3>Account Details</h3><p class="muted">Add or update your personal account details here.</p>
+<label for="accountHolder">Account Holder Name</label><input id="accountHolder" maxlength="100" autocomplete="name" placeholder="Name as on account">
+<label for="bankName">Bank Name</label><input id="bankName" maxlength="100" placeholder="Bank name">
+<label for="accountNumber">Account Number</label><input id="accountNumber" maxlength="34" inputmode="numeric" placeholder="Account number">
+<label for="ifscCode">IFSC Code</label><input id="ifscCode" maxlength="11" autocapitalize="characters" placeholder="e.g. SBIN0001234">
+<label for="upiId">UPI ID</label><input id="upiId" maxlength="100" placeholder="name@bank">
+<div class="actions"><button class="btn primary" id="saveAccount" type="button">SAVE ACCOUNT DETAILS</button><button class="btn" id="deleteAccount" type="button">DELETE DETAILS</button></div><p id="accountNote" class="muted" aria-live="polite"></p>
+</div></section>
 
 <div class="card"><h3>Your requests & rewards</h3><div id="playerRequests" class="empty">Loading…</div><div id="playerRewards"></div></div>
 </section>
@@ -91,6 +99,27 @@ async function loadApp(s){
  if(isAdmin){await loadAdmin();await loadAdminSelfies();await loadAdminPersonalAccounts();}
   await loadPersonalAccount();
 }
+async function loadPersonalAccount(){
+ const {data,error}=await supabase.from('personal_accounts').select('account_holder_name,bank_name,account_number,ifsc_code,upi_id').eq('user_id',session.user.id).maybeSingle();
+ if(error){say('accountNote','Could not load account details: '+error.message,'danger');return}
+ if(data){$('accountHolder').value=data.account_holder_name||'';$('bankName').value=data.bank_name||'';$('accountNumber').value=data.account_number||'';$('ifscCode').value=data.ifsc_code||'';$('upiId').value=data.upi_id||''}
+}
+$('saveAccount').onclick=async()=>{
+ const account_holder_name=$('accountHolder').value.trim(),bank_name=$('bankName').value.trim(),account_number=$('accountNumber').value.trim(),ifsc_code=$('ifscCode').value.trim().toUpperCase(),upi_id=$('upiId').value.trim();
+ const bankComplete=!!(bank_name&&account_number&&ifsc_code);
+ if(account_holder_name.length<2||(!bankComplete&&!upi_id)||(!!(bank_name||account_number||ifsc_code)&&!bankComplete)|| (ifsc_code&&!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(ifsc_code)) || (upi_id&&!/^[\\w.-]{2,}@[\\w.-]{2,}$/.test(upi_id))){say('accountNote','Enter account holder name and either complete bank details (Bank, Account Number, IFSC) or a valid UPI ID.','danger');return}
+ const button=$('saveAccount');button.disabled=true;
+ const {error}=await supabase.from('personal_accounts').upsert({user_id:session.user.id,account_holder_name,bank_name:bank_name||null,account_number:account_number||null,ifsc_code:ifsc_code||null,upi_id:upi_id||null},{onConflict:'user_id'});
+ if(error)say('accountNote','Save failed: '+error.message,'danger');else say('accountNote','Account details saved.','good');
+ button.disabled=false;
+};
+$('deleteAccount').onclick=async()=>{
+ if(!confirm('Delete your saved account details?'))return;
+ const button=$('deleteAccount');button.disabled=true;
+ const {error}=await supabase.from('personal_accounts').delete().eq('user_id',session.user.id);
+ if(error)say('accountNote','Delete failed: '+error.message,'danger');else{$('accountHolder').value='';$('bankName').value='';$('accountNumber').value='';$('ifscCode').value='';$('upiId').value='';say('accountNote','Account details deleted.','good')}
+ button.disabled=false;
+};
 async function loadPlayer(){
  const [ledger,requests,rewards]=await Promise.all([
   supabase.from('coin_ledger').select('amount').eq('user_id',session.user.id),
