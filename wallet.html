@@ -15,7 +15,7 @@
 <section id="authView" class="card">
 <h2>Player / Admin Login</h2><p class="muted">Use your email and password. Create an account if this is your first visit.</p>
 <div class="auth"><div><label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"></div><div><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters"></div></div>
-<div class="actions"><button class="btn primary" id="loginBtn">LOGIN</button><button class="btn" id="signupBtn">CREATE ACCOUNT</button></div><p id="authNote" class="muted" aria-live="polite"></p>
+<div class="actions"><button class="btn primary" id="loginBtn">LOGIN</button><button class="btn" id="signupBtn">CREATE ACCOUNT</button><button class="btn" id="resendBtn" type="button">RESEND CONFIRMATION EMAIL</button></div><p id="authNote" class="muted" aria-live="polite"></p>
 </section>
 <section id="appView" class="hidden">
 <div class="row"><p class="muted" id="welcome"></p><button class="btn" id="logoutBtn">LOG OUT</button></div>
@@ -49,7 +49,7 @@ async function authAction(kind){
  const email=$('email').value.trim(),password=$('password').value;
  if(!email||password.length<8){say('authNote','Enter a valid email and a password of at least 8 characters.','danger');return}
  say('authNote','Please wait…');
- const result=kind==='login'?await supabase.auth.signInWithPassword({email,password}):await supabase.auth.signUp({email,password});
+ const result=kind==='login'?await supabase.auth.signInWithPassword({email,password}):await supabase.auth.signUp({email,password,options:{emailRedirectTo:'https://garuda-play.vercel.app/wallet.html'}});
  if(result.error){say('authNote',result.error.message,'danger');return}
  if(kind==='signup'&&!result.data.session){say('authNote','Account created. Check your email to confirm, then log in.');return}
  say('authNote',kind==='signup'?'Account created.':'Login successful.','good');
@@ -57,6 +57,7 @@ async function authAction(kind){
 }
 $('loginBtn').onclick=()=>authAction('login');
 $('signupBtn').onclick=()=>authAction('signup');
+$('resendBtn').onclick=async()=>{const email=$('email').value.trim();if(!email||!/^\\S+@\\S+\\.\\S+$/.test(email)){say('authNote','Enter the same valid email address used when creating your account.','danger');return}const b=$('resendBtn');b.disabled=true;say('authNote','Sending confirmation email…');const {error}=await supabase.auth.resend({type:'signup',email,options:{emailRedirectTo:'https://garuda-play.vercel.app/wallet.html'}});if(error){say('authNote',error.message,'danger')}else{say('authNote','If this email has an unconfirmed account, a new confirmation email has been requested. Check Inbox and Spam.','good')}b.disabled=false};
 $('logoutBtn').onclick=async()=>{await supabase.auth.signOut();session=null;$('appView').classList.add('hidden');$('authView').classList.remove('hidden')};
 $('playerTab').onclick=()=>showTab('player');
 $('adminTab').onclick=()=>showTab('admin');
