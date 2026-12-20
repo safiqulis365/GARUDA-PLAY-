@@ -8,6 +8,12 @@
 .fortune-balance{background:#302b24;border:1px solid #76603b;border-radius:8px;padding:10px 14px;color:#f2d48f;font-weight:900}
 .fortune-machine{max-width:680px;margin:18px auto;padding:22px;border:1px solid #8a6c3c;border-radius:14px;background:radial-gradient(ellipse at 50% 0,#51402d,#252139 70%);text-align:center}
 .fortune-eagle{font-size:66px;filter:drop-shadow(0 0 16px #e9bd5870)}
+.fortune-wheel-wrap{position:relative;width:min( min(78vw,340px),340px);aspect-ratio:1;margin:8px auto 18px;filter:drop-shadow(0 10px 22px #0008)}
+.fortune-wheel{position:absolute;inset:0;border:8px solid #d5ad55;border-radius:50%;background:conic-gradient(#6b2e38 0deg 45deg,#253d57 45deg 90deg,#73522a 90deg 135deg,#315344 135deg 180deg,#6b2e38 180deg 225deg,#253d57 225deg 270deg,#73522a 270deg 315deg,#315344 315deg 360deg);box-shadow:inset 0 0 0 3px #f4d88e,0 0 0 3px #5a4325;transition:transform 3s cubic-bezier(.12,.72,.08,1);will-change:transform}
+.fortune-wheel:after{content:'GARUDA';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#f8df9c,#a9772e);border:5px solid #f7e1a5;color:#2a2030;font-size:12px;font-weight:1000;letter-spacing:1px;box-shadow:0 2px 12px #0009}
+.wheel-label{position:absolute;left:50%;top:50%;width:74px;margin-left:-37px;margin-top:-10px;text-align:center;font-size:11px;font-weight:950;color:#fff5d8;text-shadow:0 2px 4px #000;transform:rotate(var(--a)) translateY(-112px) rotate(calc(-1 * var(--a)));pointer-events:none}
+.fortune-pointer{position:absolute;z-index:2;left:50%;top:-8px;transform:translateX(-50%);width:0;height:0;border-left:17px solid transparent;border-right:17px solid transparent;border-top:35px solid #fff0b3;filter:drop-shadow(0 3px 3px #000);}
+.fortune-wheel.spinning{filter:brightness(1.12)}
 .fortune-result{margin:14px auto;min-height:62px;display:grid;place-items:center;border:1px solid #76603b;border-radius:10px;background:#171b27;color:#f5d78f;font-size:20px;font-weight:950;letter-spacing:1px;padding:12px}
 .fortune-spin{animation:fortunePulse .18s infinite alternate}
 @keyframes fortunePulse{from{transform:scale(.98);opacity:.75}to{transform:scale(1.02);opacity:1}}
@@ -20,7 +26,7 @@
 <header class="head"><div class="wrap headin"><a class="brand" href="/">GARUDA <span>PLAY</span></a><a class="back" href="/">← BACK TO LOBBY</a></div></header>
 <main class="wrap"><div class="crumb"><a href="/">Home</a> / Free Games / <span id="crumb">Game</span></div>
 <section class="hero"><div class="kicker">GARUDA PLAY · FREE ARCADE</div><h1 id="gameName">Free Game</h1><p id="gameDesc">Play a quick skill-based mini-game. No purchase or account required.</p><span class="tag">FREE PLAY · VIRTUAL ONLY</span></section>
-<section id="fortuneGame" class="fortune-wrap" hidden><div class="fortune-head"><div><div class="kicker">GARUDA ORIGINAL · VIRTUAL COINS</div><h2 style="margin:7px 0 2px">Fortune Garuda</h2><p class="muted" style="margin:0">Spin for a surprise virtual coin reward.</p></div><div class="fortune-balance">BALANCE: <span id="fortuneBalance">—</span> COINS</div></div><div class="fortune-machine"><div class="fortune-eagle">🦅</div><div id="fortuneResult" class="fortune-result">READY TO SPIN?</div><p class="muted" id="fortuneMessage">Each spin costs 10 virtual coins. Rewards are virtual points only.</p><button class="btn fortune-play" id="fortuneSpin">SPIN · 10 COINS</button><p class="note">A server-generated random result keeps the coin balance and reward history consistent. No cash value or withdrawal.</p><p id="fortuneAuth" class="note"></p></div><div class="fortune-history"><h2>Fortune Garuda History</h2><div id="fortuneHistory" class="muted">Sign in to view your play history.</div></div></section><div class="layout"><section class="card"><h2>Play now</h2><div class="playarea" id="playarea"><div class="bigicon" id="icon">🎮</div><div class="status" id="status">Ready when you are</div><div class="score" id="score">Score: 0</div><div class="controls" id="controls"><button class="btn" id="start">START GAME</button></div></div><p class="note">This is an original GARUDA PLAY mini-game made for entertainment. It is not an official JILI, Pragmatic Play or SPRIBE game and is not connected to any external provider.</p></section>
+<section id="fortuneGame" class="fortune-wrap" hidden><div class="fortune-head"><div><div class="kicker">GARUDA ORIGINAL · VIRTUAL COINS</div><h2 style="margin:7px 0 2px">Fortune Garuda</h2><p class="muted" style="margin:0">Spin for a surprise virtual coin reward.</p></div><div class="fortune-balance">BALANCE: <span id="fortuneBalance">—</span> COINS</div></div><div class="fortune-machine"><div class="fortune-wheel-wrap"><div class="fortune-pointer"></div><div id="fortuneWheel" class="fortune-wheel"><span class="wheel-label" style="--a:22.5deg">TRY AGAIN</span><span class="wheel-label" style="--a:67.5deg">+5</span><span class="wheel-label" style="--a:112.5deg">TRY AGAIN</span><span class="wheel-label" style="--a:157.5deg">+10</span><span class="wheel-label" style="--a:202.5deg">TRY AGAIN</span><span class="wheel-label" style="--a:247.5deg">+20</span><span class="wheel-label" style="--a:292.5deg">TRY AGAIN</span><span class="wheel-label" style="--a:337.5deg">+50</span></div></div><div id="fortuneResult" class="fortune-result">READY TO SPIN?</div><p class="muted" id="fortuneMessage">Each spin costs 10 virtual coins. Rewards are virtual points only.</p><button class="btn fortune-play" id="fortuneSpin">SPIN · 10 COINS</button><p class="note">A server-generated random result keeps the coin balance and reward history consistent. No cash value or withdrawal.</p><p id="fortuneAuth" class="note"></p></div><div class="fortune-history"><h2>Fortune Garuda History</h2><div id="fortuneHistory" class="muted">Sign in to view your play history.</div></div></section><div class="layout"><section class="card"><h2>Play now</h2><div class="playarea" id="playarea"><div class="bigicon" id="icon">🎮</div><div class="status" id="status">Ready when you are</div><div class="score" id="score">Score: 0</div><div class="controls" id="controls"><button class="btn" id="start">START GAME</button></div></div><p class="note">This is an original GARUDA PLAY mini-game made for entertainment. It is not an official JILI, Pragmatic Play or SPRIBE game and is not connected to any external provider.</p></section>
 <aside class="card"><h2>Game details</h2><p class="muted">Category: <strong id="category" style="color:#f0d28f">Arcade</strong></p><p class="muted">Mode: <strong style="color:#f0d28f">Free skill game</strong></p><p class="muted">Virtual balance: <strong style="color:#f0d28f">Not used</strong></p><div class="stats"><div class="stat"><b>₹0</b><span>Entry cost</span></div><div class="stat"><b>₹0</b><span>Cash prizes</span></div></div><p class="note">No bets, deposits, withdrawals, cash prizes, paid credits or wagering. Scores are local to this page and are not saved to an account.</p></aside></div>
 <section class="card"><h2>Discover more free games</h2><div class="related"><a href="/#popular">Popular</a><a href="/#flight-reflex">Flight & Reflex</a><a href="/#sports">Sports Skills</a><a href="/#memory-games">Memory & Cards</a><a href="/#puzzle-arcade">Puzzle Arcade</a><a href="/#exclusive">GARUDA Originals</a></div></section></main>
 <footer class="footer"><div class="wrap">© 2026 GARUDA PLAY · <a href="/">Home</a> · Free-to-play entertainment only.</div></footer>
@@ -46,6 +52,8 @@ if(fortuneName==='fortune garuda'){
   const client=createClient('https://zaeicgibrsrpdvvhevxa.supabase.co','sb_publishable_ZQ7SecZwHW7aGEWMMxJrTA_8v-kSjq6');
   const balanceEl=document.getElementById('fortuneBalance');
   const resultEl=document.getElementById('fortuneResult');
+  const wheelEl=document.getElementById('fortuneWheel');
+  let wheelRotation=0;
   const messageEl=document.getElementById('fortuneMessage');
   const spinBtn=document.getElementById('fortuneSpin');
   const authEl=document.getElementById('fortuneAuth');
@@ -73,12 +81,19 @@ if(fortuneName==='fortune garuda'){
   }
   spinBtn.addEventListener('click',async()=>{
     if(!player)return;
-    spinBtn.disabled=true;resultEl.classList.add('fortune-spin');resultEl.textContent='🦅 SPINNING…';messageEl.textContent='Checking your virtual coin balance…';
+    spinBtn.disabled=true;resultEl.classList.add('fortune-spin');resultEl.textContent='🦅 SPINNING…';messageEl.textContent='The GARUDA wheel is spinning…';wheelEl.classList.add('spinning');wheelEl.style.transition='transform 3s cubic-bezier(.12,.72,.08,1)';wheelRotation+=1800+Math.floor(Math.random()*720);wheelEl.style.transform='rotate('+wheelRotation+'deg)';
     const {data,error}=await client.rpc('play_fortune_garuda');
     resultEl.classList.remove('fortune-spin');
-    if(error){resultEl.textContent='NOT READY';messageEl.textContent=error.message;spinBtn.disabled=false;return}
+    if(error){wheelEl.classList.remove('spinning');resultEl.textContent='NOT READY';messageEl.textContent=error.message;spinBtn.disabled=false;return}
     const play=Array.isArray(data)?data[0]:data;
     if(!play){resultEl.textContent='PLEASE TRY AGAIN';messageEl.textContent='No game result was returned.';spinBtn.disabled=false;return}
+    const outcomeIndex=({'TRY AGAIN':0,'SMALL FEATHER':1,'LUCKY GARUDA':3,'GOLDEN WINGS':5,'FORTUNE JACKPOT':7})[String(play.outcome).toUpperCase()]??0;
+    const currentMod=((wheelRotation%360)+360)%360;
+    const targetMod=(360-(outcomeIndex*45+22.5)+360)%360;
+    wheelRotation+=((targetMod-currentMod+360)%360);
+    wheelEl.style.transform='rotate('+wheelRotation+'deg)';
+    await new Promise(resolve=>setTimeout(resolve,3100));
+    wheelEl.classList.remove('spinning');
     resultEl.textContent=play.outcome;
     messageEl.textContent=play.reward>0?'You received '+fmt(play.reward)+' virtual coins.':'No reward this time. Try another spin!';
     balanceEl.textContent=fmt(play.balance);
