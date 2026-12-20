@@ -57,7 +57,6 @@ async function authAction(kind){
  if(result.data.session){if(kind==='login'){location.href='/';return}await loadApp(result.data.session)}
 }
 $('loginBtn').onclick=()=>authAction('login');
-$('signupBtn').onclick=()=>{location.href='/register.html'};
 $('resendBtn').onclick=async()=>{const email=$('email').value.trim();if(!email||!/^\\S+@\\S+\\.\\S+$/.test(email)){say('authNote','Enter the same valid email address used when creating your account.','danger');return}const b=$('resendBtn');b.disabled=true;say('authNote','Sending confirmation email…');const {error}=await supabase.auth.resend({type:'signup',email,options:{emailRedirectTo:'https://garuda-play.vercel.app/wallet.html'}});if(error){say('authNote',error.message,'danger')}else{say('authNote','If this email has an unconfirmed account, a new confirmation email has been requested. Check Inbox and Spam.','good')}b.disabled=false};
 $('logoutBtn').onclick=async()=>{await supabase.auth.signOut();session=null;$('appView').classList.add('hidden');$('authView').classList.remove('hidden')};
 $('playerTab').onclick=()=>showTab('player');
