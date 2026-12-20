@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17111f"><title>GARUDA PLAY 500</title>
+<style>
+:root{--gold:#f5cf70;--deep:#17111f;--wine:#4b172e;--cream:#fff1c9;--muted:#c8b9a3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#70412c 0,#28192a 42%,#11131d 82%);color:#fff8e8;font:15px/1.5 system-ui,Arial,sans-serif;min-height:100vh}
+header{height:66px;border-bottom:1px solid #84613b;background:#17111fe8;display:flex;align-items:center;justify-content:space-between;padding:0 max(16px,calc((100vw - 1050px)/2))}
+.brand{font-weight:1000;letter-spacing:2px;color:#fff;text-decoration:none}.brand span{color:var(--gold)}.back{color:var(--gold);text-decoration:none;font-size:12px;font-weight:800}
+main{max-width:980px;margin:auto;padding:22px 15px 50px}.eyebrow{text-align:center;color:var(--gold);letter-spacing:4px;font-size:10px;font-weight:900}
+h1{text-align:center;font-family:Georgia,serif;font-size:clamp(34px,7vw,58px);line-height:1;margin:8px 0;color:#ffe5a3;text-shadow:0 3px 0 #5c2a1b,0 0 24px #f8c65c55}
+.sub{text-align:center;color:#d7c4a8;margin:0 0 18px}.wallet{margin:0 auto 18px;width:max-content;max-width:100%;border:1px solid #a77b3e;background:#241b24;border-radius:30px;padding:9px 18px;color:var(--gold);font-weight:900;letter-spacing:1px}
+.machine{position:relative;max-width:760px;margin:auto;border:3px solid #d5aa58;border-radius:24px;padding:clamp(12px,3vw,25px);background:linear-gradient(145deg,#6a2638,#321a32 48%,#20182a);box-shadow:0 0 0 5px #603d2d,0 18px 55px #0009,inset 0 0 30px #f5cf7020}
+.machine:before{content:"";position:absolute;inset:7px;border:1px solid #f7d88977;border-radius:16px;pointer-events:none}
+.eagle{text-align:center;font-size:clamp(32px,6vw,56px);filter:drop-shadow(0 0 12px #f8d27b88);margin:0 0 7px}
+.reels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(5px,1.6vw,12px);padding:12px;background:linear-gradient(#f8d98d,#8e5b27 10%,#412333 12%,#271c2b 88%,#8e5b27 90%,#f8d98d);border:2px solid #ffe7a6;border-radius:14px;box-shadow:inset 0 0 20px #000a,0 6px 14px #0007}
+.reel{height:clamp(82px,17vw,128px);display:grid;place-items:center;background:linear-gradient(180deg,#fff4d6,#e5c58a 48%,#fff0cc);border:2px solid #8e632d;border-radius:8px;color:#321b24;font-size:clamp(32px,7vw,54px);text-shadow:0 2px #fff;box-shadow:inset 0 0 12px #7d4b1d55;overflow:hidden}
+.reel.spinning{animation:shake .12s linear infinite alternate}
+@keyframes shake{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
+.winbar{min-height:53px;margin:16px auto 12px;padding:10px;border:1px solid #9e773f;border-radius:10px;background:#1b1522;text-align:center;color:#ffe2a0;font-weight:950;font-size:clamp(16px,3vw,22px);letter-spacing:1px}
+.controls{text-align:center}.spin{border:0;border-radius:40px;padding:15px 42px;background:linear-gradient(#ffe9a5,#d49a3e);color:#351c1c;font-weight:1000;letter-spacing:2px;font-size:17px;box-shadow:0 5px 0 #815324,0 8px 22px #0008;cursor:pointer}.spin:disabled{opacity:.5;cursor:not-allowed}
+.hint{color:#d5c4a9;font-size:12px;text-align:center;margin:12px 0 0}.message{text-align:center;min-height:25px;color:#ffe4a3;font-size:13px;margin-top:8px}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:760px;margin:18px auto}.panel{border:1px solid #594333;background:#211b27;border-radius:12px;padding:15px}.panel h2{font-size:14px;color:var(--gold);margin:0 0 10px}.panel p{margin:4px 0;color:#d5c7b2;font-size:12px}.history-row{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #473747;padding:8px 0;font-size:11px;color:#d8c8b1}.history-row b{color:var(--gold)}
+.disclaimer{text-align:center;color:#938a9b;font-size:10px;max-width:740px;margin:20px auto 0;line-height:1.7}
+@media(max-width:560px){main{padding:18px 10px 35px}.details{grid-template-columns:1fr}.machine{border-radius:17px}.reels{padding:7px}.reel{height:82px}.spin{width:85%;padding:14px}}
+</style></head><body>
+<header><a class="brand" href="/">GARUDA <span>PLAY</span></a><a class="back" href="/">← LOBBY</a></header>
+<main><div class="eyebrow">✦ GARUDA ORIGINAL SLOT ✦</div><h1>GARUDA PLAY 500</h1><p class="sub">Five reels. One spin. Your virtual coin adventure.</p>
+<div class="wallet">◈ WALLET BALANCE: <span id="balance">LOGIN</span> COINS</div>
+<section class="machine"><div class="eagle">🦅</div>
+<div class="reels" aria-label="Five slot reels"><div class="reel">🦅</div><div class="reel">💎</div><div class="reel">👑</div><div class="reel">🪙</div><div class="reel">🔥</div></div>
+<div class="winbar" id="result">READY TO PLAY</div>
+<div class="controls"><button class="spin" id="spin" disabled>SPIN · 5 COINS</button></div>
+<div class="message" id="message">Sign in to play with virtual coins.</div>
+<p class="hint">Each spin costs 5 virtual coins. Rewards are determined by the GARUDA PLAY game server.</p></section>
+<div class="details"><section class="panel"><h2>REWARD SYMBOLS</h2><p>🪶 SMALL FEATHER · 5 coins</p><p>🦅 LUCKY GARUDA · 10 coins</p><p>👑 GOLDEN WINGS · 20 coins</p><p>💰 FORTUNE JACKPOT · 50 coins</p><p>🍃 TRY AGAIN · no reward</p></section><section class="panel"><h2>RECENT SPINS</h2><div id="history">Log in to view your spin history.</div></section></div>
+<p class="disclaimer">GARUDA PLAY 500 is an original GARUDA PLAY virtual-coin entertainment game. Virtual coins have no cash value and cannot be withdrawn, transferred, or exchanged. No deposits, wagers, or cash prizes. 18+ only.</p>
+</main>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.89.0';
+const client=createClient('https://zaeicgibrsrpdvvhevxa.supabase.co','sb_publishable_ZQ7SecZwHW7aGEWMMxJrTA_8v-kSjq6');
+const $=id=>document.getElementById(id), reels=[...document.querySelectorAll('.reel')],symbols=['🦅','💎','👑','🪙','🔥','🪶','🍃','🌟'];
+const fmt=n=>Number(n||0).toLocaleString('en-IN');let player=null,busy=false,intervals=[];
+function showMessage(t){$('message').textContent=t}
+async function refresh(){
+ if(!player)return;
+ const {data:ledger,error}=await client.from('coin_ledger').select('amount').eq('user_id',player.id);
+ if(error){showMessage('Wallet could not be loaded.');return}
+ $('balance').textContent=fmt((ledger||[]).reduce((s,r)=>s+Number(r.amount||0),0));
+ const {data:rows}=await client.from('coin_ledger').select('amount,reason,created_at').eq('user_id',player.id).ilike('reason','Fortune Garuda%').order('created_at',{ascending:false}).limit(8);
+ $('history').innerHTML=rows?.length?rows.map(r=>'<div class="history-row"><span>'+new Date(r.created_at).toLocaleString()+'<br>'+String(r.reason).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'</span><b>'+(r.amount>0?'+':'')+fmt(r.amount)+'</b></div>').join(''):'<p>No spins yet.</p>';
+}
+const {data:{session}}=await client.auth.getSession();player=session?.user||null;
+if(player){$('spin').disabled=false;showMessage('Signed in. Good luck!');await refresh()}else{$('balance').textContent='LOGIN';showMessage('Please log in from the GARUDA PLAY wallet page.')}
+$('spin').addEventListener('click',async()=>{
+ if(!player||busy)return;busy=true;$('spin').disabled=true;$('result').textContent='🦅 SPINNING…';showMessage('Reels are spinning…');
+ reels.forEach((r,i)=>{r.classList.add('spinning');intervals[i]=setInterval(()=>r.textContent=symbols[Math.floor(Math.random()*symbols.length)],65+i*13)});
+ const {data,error}=await client.rpc('play_fortune_garuda');
+ if(error){intervals.forEach(clearInterval);reels.forEach(r=>r.classList.remove('spinning'));$('result').textContent='SPIN UNAVAILABLE';showMessage(error.message);$('spin').disabled=false;busy=false;return}
+ const play=Array.isArray(data)?data[0]:data;
+ if(!play){intervals.forEach(clearInterval);reels.forEach(r=>r.classList.remove('spinning'));$('result').textContent='PLEASE TRY AGAIN';showMessage('No result returned.');$('spin').disabled=false;busy=false;return}
+ const outcomes={
+ 'TRY AGAIN':{name:'TRY AGAIN',icons:['🍃','🍃','🪵','🍃','🌙']},
+ 'SMALL FEATHER':{name:'SMALL FEATHER · +5 COINS',icons:['🪶','🪶','🪶','🌟','🍃']},
+ 'LUCKY GARUDA':{name:'LUCKY GARUDA · +10 COINS',icons:['🦅','🦅','🦅','🦅','🌟']},
+ 'GOLDEN WINGS':{name:'GOLDEN WINGS · +20 COINS',icons:['👑','👑','👑','👑','👑']},
+ 'FORTUNE JACKPOT':{name:'FORTUNE JACKPOT · +50 COINS',icons:['💎','💎','💎','💎','💎']}
+ };
+ const key=String(play.outcome||'TRY AGAIN').toUpperCase(),out=outcomes[key]||outcomes['TRY AGAIN'];
+ await new Promise(resolve=>setTimeout(resolve,2600));intervals.forEach(clearInterval);
+ reels.forEach((r,i)=>{r.classList.remove('spinning');r.textContent=out.icons[i]});
+ $('result').textContent=out.name;$('balance').textContent=fmt(play.balance);
+ showMessage(play.reward>0?'You won '+fmt(play.reward)+' virtual coins!':'No reward this time. Try again!');
+ await refresh();$('spin').disabled=false;busy=false;
+});
+</script></body></html>
