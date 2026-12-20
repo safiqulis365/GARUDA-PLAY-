@@ -13,18 +13,18 @@
 <header class="head"><a class="brand" href="/">GARUDA <span>PLAY</span></a><span class="pill">VIRTUAL WALLET · NO CASH VALUE</span></header>
 <div class="notice"><b>VIRTUAL WALLET NOTICE:</b> Coins are virtual points only. They have no cash value and cannot be withdrawn, redeemed, or exchanged. This site does not accept deposits, wagers, or payments.</div>
 <section id="authView" class="card">
-<h2>Player / Admin Login</h2><p class="muted">Use your email and password. Create an account if this is your first visit.</p>
+<h2>Player / Admin Login</h2><p class="muted">Log in to return to the GARUDA PLAY home page. New here? Create a new user below.</p>
 <div class="auth"><div><label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"></div><div><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters"></div></div>
-<div class="actions"><button class="btn primary" id="loginBtn">LOGIN</button><button class="btn" id="signupBtn">CREATE ACCOUNT</button><button class="btn" id="resendBtn" type="button">RESEND CONFIRMATION EMAIL</button></div><p id="authNote" class="muted" aria-live="polite"></p>
+<div class="actions"><button class="btn primary" id="loginBtn">LOGIN</button><button class="btn" id="resendBtn" type="button">RESEND CONFIRMATION EMAIL</button></div><p style="text-align:center;margin:18px 0 4px" class="muted">New user? <a href="/register.html" style="font-weight:900">CREATE NEW USER</a></p><p id="authNote" class="muted" aria-live="polite"></p>
 </section>
 <section id="appView" class="hidden">
 <div class="row"><p class="muted" id="welcome"></p><button class="btn" id="logoutBtn">LOG OUT</button></div>
 <div class="tabs"><button class="active" id="playerTab">Player Wallet</button><button id="adminTab" class="hidden">Admin Panel</button></div>
 <section id="playerView">
 <div class="card"><div class="muted">Your virtual coin balance</div><div class="balance" id="balance">0</div><small>VIRTUAL COINS · NO CASH VALUE</small></div>
-<div class="card"><h2>Request virtual coins</h2><p class="muted">Submit a request for admin review. No money is involved.</p>
-<form id="requestForm"><label for="playerName">Player nickname</label><input id="playerName" maxlength="24" required placeholder="Enter nickname"><label for="amount">Virtual coins requested</label><select id="amount"><option value="100">100 coins</option><option value="250">250 coins</option><option value="500">500 coins</option><option value="1000">1,000 coins</option></select><label for="requestImage">Upload image</label><input id="requestImage" type="file" accept="image/jpeg,image/png,image/webp"><small>Optional JPG, PNG or WebP image · maximum 4 MB. Virtual coin requests do not involve payments.</small><button class="btn primary" type="submit" style="margin-top:16px">SUBMIT REQUEST</button></form><p id="requestNote" class="muted" aria-live="polite"></p></div>
-<div class="card"><h3>Coin Controls</h3><p class="muted">Reverse some or all of your available virtual coins.</p><label for="reverseAmount">Coins to reverse</label><input id="reverseAmount" type="number" min="1" step="1" placeholder="Enter coin amount"><button class="btn" id="reverseCoins" type="button" style="margin-top:12px">REVERSE SELECTED COINS</button><p id="reverseNote" class="muted" aria-live="polite"></p></div>
+<div class="card" id="request"><h2>Request Coins</h2><p class="muted">Submit a request for admin review. No money is involved.</p>
+<form id="requestForm"><label for="amount">Request Coins (100–10,000)</label><input id="amount" type="number" min="100" max="10000" step="1" required placeholder="Enter 100 to 10,000 coins"><label for="requestImage">Upload photo</label><input id="requestImage" type="file" accept="image/jpeg,image/png,image/webp"><small>Optional JPG, PNG or WebP photo · maximum 4 MB.</small><button class="btn primary" type="submit" style="margin-top:16px">SUBMIT REQUEST</button></form><p id="requestNote" class="muted" aria-live="polite"></p></div>
+<div class="card" id="reverse"><h3>Reverse Coins</h3><p class="muted">Reverse some or all of your available virtual coins.</p><label for="reverseAmount">Coins to reverse</label><input id="reverseAmount" type="number" min="1" step="1" placeholder="Enter coin amount"><button class="btn" id="reverseCoins" type="button" style="margin-top:12px">REVERSE SELECTED COINS</button><p id="reverseNote" class="muted" aria-live="polite"></p></div>
 <div class="card"><h3>Personal Account Details</h3><p class="muted">Secure account storage is not configured. This form is intentionally disabled; do not enter bank account, IFSC, or UPI information. No payout or withdrawal service is provided.</p><button class="btn" disabled>ACCOUNT STORAGE NOT AVAILABLE</button></div>
 <div class="card"><h3>Your requests & rewards</h3><div id="playerRequests" class="empty">Loading…</div><div id="playerRewards"></div></div>
 </section>
@@ -54,7 +54,7 @@ async function authAction(kind){
  if(result.error){say('authNote',result.error.message,'danger');return}
  if(kind==='signup'&&!result.data.session){say('authNote','Account created. Check your email to confirm, then log in.');return}
  say('authNote',kind==='signup'?'Account created.':'Login successful.','good');
- if(result.data.session) await loadApp(result.data.session);
+ if(result.data.session){if(kind==='login'){location.href='/';return}await loadApp(result.data.session)}
 }
 $('loginBtn').onclick=()=>authAction('login');
 $('signupBtn').onclick=()=>{location.href='/register.html'};
@@ -81,7 +81,7 @@ async function loadApp(s){
  }
  $('authView').classList.add('hidden');$('appView').classList.remove('hidden');
  $('welcome').textContent='Signed in as '+(profile.display_name||s.user.email)+(isAdmin?' · ADMIN':' · PLAYER');
- $('playerName').value=profile.display_name||'';
+
  $('adminTab').classList.toggle('hidden',!isAdmin);
  showTab('player');await loadPlayer();
  if(isAdmin){await loadAdmin();await loadAdminSelfies();}
@@ -133,13 +133,10 @@ async function loadAdmin(){
  $('adminRequests').querySelectorAll('[data-approve]').forEach(b=>b.onclick=async()=>{b.disabled=true;const {error}=await supabase.rpc('approve_coin_request',{p_request_id:b.dataset.approve});if(error)say('adminCoinNote',error.message,'danger');else{say('adminCoinNote','Virtual coin request approved.','good');await loadAdmin();await loadPlayer()}});
  $('adminRequests').querySelectorAll('[data-reject]').forEach(b=>b.onclick=async()=>{b.disabled=true;const {error}=await supabase.rpc('reject_coin_request',{p_request_id:b.dataset.reject,p_note:''});if(error)say('adminCoinNote',error.message,'danger');else{say('adminCoinNote','Request rejected.','good');await loadAdmin()}});
 }
-$('requestForm').onsubmit=async e=>{e.preventDefault();const name=$('playerName').value.trim();if(!name){say('requestNote','Enter a nickname.','danger');return}
- const {error:pe}=await supabase.from('profiles').update({display_name:name,updated_at:new Date().toISOString()}).eq('user_id',session.user.id);
- if(pe){say('requestNote',pe.message,'danger');return}
- const file=$('requestImage').files[0];if(file&&(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>4*1024*1024)){say('requestNote','Choose a JPG, PNG or WebP image up to 4 MB.','danger');return}
+$('requestForm').onsubmit=async e=>{e.preventDefault();const amount=Number($('amount').value);if(!Number.isSafeInteger(amount)||amount<100||amount>10000){say('requestNote','Enter a whole number from 100 to 10,000.','danger');return}const file=$('requestImage').files[0];if(file&&(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>4*1024*1024)){say('requestNote','Choose a JPG, PNG or WebP image up to 4 MB.','danger');return}
  const requestId=crypto.randomUUID();let attachmentPath=null;const submitButton=$('requestForm').querySelector('button[type=submit]');submitButton.disabled=true;say('requestNote','Submitting request…');
  if(file){const ext=file.type==='image/jpeg'?'jpg':file.type==='image/png'?'png':'webp';attachmentPath=session.user.id+'/'+requestId+'.'+ext;const {error:uploadError}=await supabase.storage.from('coin-request-attachments').upload(attachmentPath,file,{contentType:file.type,cacheControl:'3600',upsert:false});if(uploadError){submitButton.disabled=false;say('requestNote','Image upload failed: '+uploadError.message,'danger');return}}
- const {error}=await supabase.from('coin_requests').insert({id:requestId,user_id:session.user.id,amount:Number($('amount').value),note:'Player virtual coin request',attachment_path:attachmentPath});
+ const {error}=await supabase.from('coin_requests').insert({id:requestId,user_id:session.user.id,amount,note:'Player virtual coin request',attachment_path:attachmentPath});
  if(error){if(attachmentPath)await supabase.storage.from('coin-request-attachments').remove([attachmentPath]);say('requestNote',error.message,'danger')}else{$('requestImage').value='';say('requestNote','Request submitted for admin review.','good');await loadPlayer();if(isAdmin)await loadAdmin()}submitButton.disabled=false;
 };
 $('reverseCoins').onclick=async()=>{const amount=Number($('reverseAmount').value);if(!Number.isSafeInteger(amount)||amount<=0){say('reverseNote','Enter a valid whole number.','danger');return}
@@ -155,6 +152,6 @@ $('recordReward').onclick=async()=>{const user=$('rewardPlayer').value,title=$('
  if(error)say('rewardNote',error.message,'danger');else{say('rewardNote','Virtual reward recorded. No money is involved.','good');$('rewardTitle').value='';$('rewardDescription').value='';await loadAdmin();if(user===session.user.id)await loadPlayer()}
 };
 // Session is restored below; login and signup handlers load the session explicitly.
-const {data:{session:existing}}=await supabase.auth.getSession();if(existing)await loadApp(existing);
+const {data:{session:existing}}=await supabase.auth.getSession();if(existing){await loadApp(existing);if(location.hash==='#request'||location.hash==='#reverse')document.querySelector(location.hash)?.scrollIntoView({behavior:'smooth',block:'start'})}
 </script>
 </body></html>
