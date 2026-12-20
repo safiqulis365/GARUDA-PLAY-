@@ -26,7 +26,7 @@
 <section class="card" id="request"><h2>Request Coins</h2><p class="muted">Submit a virtual coin request for admin review. No money is involved.</p>
 <form id="requestForm"><label for="amount">Request Coins (100–10,000)</label><input id="amount" type="number" min="100" max="10000" step="1" required placeholder="Enter 100 to 10,000 coins"><label for="requestImage">Upload photo</label><input id="requestImage" type="file" accept="image/jpeg,image/png,image/webp"><small>Optional JPG, PNG or WebP photo · maximum 4 MB.</small><button class="btn primary" type="submit" style="margin-top:16px">SUBMIT REQUEST</button></form><p id="requestNote" class="muted" aria-live="polite"></p></section>
 <section class="card hidden" id="reverse"><h2>Reverse Coins</h2><p class="muted">Enter the number of your available virtual coins you want to reverse. This action reduces your virtual balance.</p><form id="reverseForm"><label for="reverseAmount">Coins to reverse</label><input id="reverseAmount" type="number" min="1" step="1" required placeholder="Enter coin amount"><button class="btn primary" id="reverseCoins" type="submit" style="margin-top:12px">REVERSE SELECTED COINS</button></form><p id="reverseNote" class="muted" aria-live="polite"></p></section>
-<div class="card" id="personalAccountCard"><h3>Personal Account Details</h3><p class="muted"></p><form id="personalAccountForm"><label for="accountHolder">Account holder name</label><input id="accountHolder" maxlength="100" autocomplete="name" required placeholder="Name on your account"><label for="bankName">Bank name (for bank transfer)</label><input id="bankName" maxlength="100" autocomplete="off" placeholder="Bank name"><label for="accountNumber">Bank account number</label><input id="accountNumber" maxlength="34" inputmode="numeric" autocomplete="off" placeholder="Enter account number"><label for="ifscCode">IFSC code</label><input id="ifscCode" maxlength="11" autocapitalize="characters" autocomplete="off" placeholder="e.g. SBIN0001234"><label for="upiId">UPI ID (optional alternative)</label><input id="upiId" maxlength="100" autocomplete="off" placeholder="name@bank"><small>Enter either a complete bank account (bank name + account number + IFSC) or a UPI ID. Only your account and the project-owner admin can access these details. Database access is restricted, but this is not end-to-end encrypted storage.</small><div class="actions"><button class="btn primary" type="submit">SAVE PERSONAL ACCOUNT</button><button class="btn" id="deletePersonalAccount" type="button">DELETE SAVED DETAILS</button></div></form><p id="personalAccountNote" class="muted" aria-live="polite"></p></div>
+
 <div class="card"><h3>Your requests & rewards</h3><div id="playerRequests" class="empty">Loading…</div><div id="playerRewards"></div></div>
 </section>
 <section id="adminView" class="hidden">
@@ -105,46 +105,6 @@ async function loadPlayer(){
 }
 
 
-async function loadPersonalAccount(){
- const {data,error}=await supabase.from('personal_accounts').select('account_holder_name,bank_name,account_number,ifsc_code,upi_id').eq('user_id',session.user.id).maybeSingle();
- if(error){say('personalAccountNote','Could not load saved details: '+error.message,'danger');return}
- if(!data)return;
- $('accountHolder').value=data.account_holder_name||'';
- $('bankName').value=data.bank_name||'';
- $('accountNumber').value=data.account_number||'';
- $('ifscCode').value=data.ifsc_code||'';
- $('upiId').value=data.upi_id||'';
- say('personalAccountNote','Your saved personal account details are loaded.','good');
-}
-$('personalAccountForm').onsubmit=async e=>{
- e.preventDefault();
- const account_holder_name=$('accountHolder').value.trim();
- const bank_name=$('bankName').value.trim();
- const account_number=$('accountNumber').value.trim();
- const ifsc_code=$('ifscCode').value.trim().toUpperCase();
- const upi_id=$('upiId').value.trim();
- const hasBank=!!(bank_name||account_number||ifsc_code);
- if(!account_holder_name){say('personalAccountNote','Enter the account holder name.','danger');return}
- if(hasBank&&(!bank_name||!account_number||!ifsc_code)){say('personalAccountNote','For bank transfer, enter bank name, account number and IFSC together.','danger');return}
- if(!hasBank&&!upi_id){say('personalAccountNote','Enter a complete bank account or a UPI ID.','danger');return}
- if(ifsc_code&&!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(ifsc_code)){say('personalAccountNote','Enter a valid IFSC code.','danger');return}
- if(upi_id&&!/^[A-Za-z0-9._-]{2,256}@[A-Za-z0-9.-]{2,64}$/.test(upi_id)){say('personalAccountNote','Enter a valid UPI ID.','danger');return}
- const btn=$('personalAccountForm').querySelector('button[type=submit]');btn.disabled=true;say('personalAccountNote','Saving securely…');
- const {error}=await supabase.from('personal_accounts').upsert({user_id:session.user.id,account_holder_name,bank_name:bank_name||null,account_number:account_number||null,ifsc_code:ifsc_code||null,upi_id:upi_id||null},{onConflict:'user_id'});
- btn.disabled=false;
- if(error){say('personalAccountNote','Could not save details: '+error.message,'danger');return}
- say('personalAccountNote','Personal account details saved. Only you and the project-owner admin can read them.','good');
- if(isAdmin)await loadAdminPersonalAccounts();
-};
-$('deletePersonalAccount').onclick=async()=>{
- if(!confirm('Delete your saved personal account details?'))return;
- const btn=$('deletePersonalAccount');btn.disabled=true;
- const {error}=await supabase.from('personal_accounts').delete().eq('user_id',session.user.id);
- btn.disabled=false;
- if(error){say('personalAccountNote','Could not delete details: '+error.message,'danger');return}
- $('personalAccountForm').reset();say('personalAccountNote','Saved personal account details deleted.','good');
- if(isAdmin)await loadAdminPersonalAccounts();
-};
 async function loadAdminPersonalAccounts(){
  const box=$('adminPersonalAccounts');
  const {data:rows,error}=await supabase.from('personal_accounts').select('user_id,account_holder_name,bank_name,account_number,ifsc_code,upi_id,updated_at').order('updated_at',{ascending: false}).limit(200);
