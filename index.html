@@ -90,6 +90,11 @@ footer b{color:#72e8db}
 .modal button{background:linear-gradient(120deg,#8af0df,#7cbbef);color:#091a26}
 .modal .close{background:#273a55;color:white}
 
+
+/* Search and navigation polish */
+#siteSearch:focus{border-color:#54e0d0!important;box-shadow:0 0 0 3px #54e0d022}
+#searchResults button:hover{border-color:#54e0d0!important;background:#203b50!important}
+@media(max-width:720px){.sidebar{scrollbar-width:thin}.side-link{white-space:nowrap}}
 </style></head><body><div class="wrap">
 <header><a class="brand" href="#"><div class="brandmark">✦</div><div class="brandname">GARUDA PLAY<small>THE ENTERTAINMENT ARENA</small></div></a>
 <nav class="topnav"><a class="active" href="#home">Main</a><a href="#sports">Sports</a><a href="#casino">Casino</a><a href="#live">Live Games</a><a href="#bonuses">Bonuses</a></nav>
@@ -140,9 +145,29 @@ footer b{color:#72e8db}
 const menu=document.getElementById('profileMenu'),modal=document.getElementById('modal');
 document.getElementById('profileBtn').addEventListener('click',()=>menu.classList.toggle('open'));
 document.getElementById('hamb').addEventListener('click',()=>document.querySelector('.sidebar').scrollIntoView({behavior:'smooth'}));
-function showInfo(name){document.getElementById('modal-title').textContent=name+' · Preview';document.getElementById('modal-copy').textContent='This '+name+' area is part of the GARUDA PLAY visual demo. It does not connect to real accounts, games, betting, payment, deposits or withdrawals.';modal.classList.add('open');menu.classList.remove('open')}
+function showInfo(name){
+ const title=document.getElementById('modal-title'),copy=document.getElementById('modal-copy');
+ title.textContent=name==='Search'?'Search GARUDA PLAY':' '+name+' · Preview';
+ if(name==='Search'){
+  copy.innerHTML='<input id="siteSearch" type="search" placeholder="Search games, sports and sections..." aria-label="Search site" style="width:100%;padding:12px;border-radius:9px;border:1px solid #45677c;background:#0c1729;color:#f4f7ff;outline:none;margin:4px 0 10px"><div id="searchResults" style="display:grid;gap:7px;max-height:230px;overflow:auto"></div><small style="display:block;margin-top:10px;color:#9eacc5">Search this demo catalogue. No real games or betting are available.</small>';
+  modal.classList.add('open');menu.classList.remove('open');
+  const input=document.getElementById('siteSearch'),results=document.getElementById('searchResults');
+  const entries=[...document.querySelectorAll('[data-item]')].filter(el=>!el.closest('.profile-menu'));
+  function render(){
+   const q=input.value.trim().toLowerCase();results.replaceChildren();
+   const matches=entries.filter(el=>(el.dataset.item||'').toLowerCase().includes(q)).slice(0,12);
+   if(!matches.length){const empty=document.createElement('p');empty.textContent=q?'No matching items found.':'Type to find games, sports and sections.';empty.style.color='#aebbd0';results.append(empty);return}
+   matches.forEach(el=>{const b=document.createElement('button');b.type='button';b.textContent=el.dataset.item;b.style.cssText='text-align:left;padding:10px 12px;border:1px solid #304965;border-radius:8px;background:#172943;color:#e7f5ff';b.onclick=()=>{closeModal();el.scrollIntoView({behavior:'smooth',block:'center'});if(el.classList.contains('game')||el.classList.contains('quick')||el.classList.contains('sport'))showInfo(el.dataset.item)};results.append(b)});
+  }
+  input.addEventListener('input',render);render();input.focus();return;
+ }
+ copy.textContent='This '+name+' area is part of the GARUDA PLAY visual demo. It does not connect to real accounts, games, betting, payment, deposits or withdrawals.';
+ modal.classList.add('open');menu.classList.remove('open');
+}
 document.querySelectorAll('[data-item]').forEach(el=>el.addEventListener('click',()=>showInfo(el.dataset.item)));
 document.querySelectorAll('.profile-menu button').forEach(el=>el.addEventListener('click',()=>showInfo(el.dataset.item)));
 function closeModal(){modal.classList.remove('open')}document.getElementById('close').onclick=closeModal;document.getElementById('ok').onclick=closeModal;modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
 document.addEventListener('click',e=>{if(!e.target.closest('.headright')&&!e.target.closest('.profile-menu'))menu.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();menu.classList.remove('open')}});
+document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',()=>{document.querySelectorAll('.side-link').forEach(x=>x.classList.toggle('active',x.getAttribute('href')===link.getAttribute('href')))}));
 </script></body></html>
