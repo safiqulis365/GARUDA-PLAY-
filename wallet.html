@@ -6,7 +6,7 @@
 <title>Wallet — GARUDA PLAY</title>
 <style>
 :root{--bg:#11131d;--panel:#1b1f2b;--panel2:#252b39;--line:#394153;--gold:#e9bd58;--muted:#a4adbf;--white:#f7f5ef}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:14px/1.5 Inter,system-ui,sans-serif}a{color:var(--gold);text-decoration:none}.wrap{max-width:980px;margin:auto;padding:20px}.head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 22px}.brand{font-weight:900;letter-spacing:2px;font-size:18px}.brand span{color:var(--gold)}.pill{font-size:10px;font-weight:900;letter-spacing:1px;color:#f5d98f;border:1px solid #705b35;border-radius:20px;padding:7px 10px}.notice{background:#302819;border:1px solid #806333;color:#f1d69a;padding:13px 15px;border-radius:9px;font-size:12px;margin-bottom:16px}.tabs{display:flex;gap:8px;margin:16px 0}.tabs button,.btn{border:1px solid var(--line);border-radius:7px;padding:11px 15px;background:var(--panel2);color:white;font-weight:800;cursor:pointer}.tabs button.active,.btn.primary{background:var(--gold);border-color:var(--gold);color:#171717}.wallet-actions{margin:16px 0 10px}.wallet-actions button{flex:1;min-height:44px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:12px 0}.balance{font-size:34px;font-weight:950;color:var(--gold)}.muted,small{color:var(--muted)}label{display:block;font-weight:750;font-size:12px;margin:13px 0 6px}input,select,textarea{width:100%;padding:12px;border:1px solid #465064;border-radius:7px;background:#151a25;color:white;font:inherit}button:disabled{opacity:.45;cursor:not-allowed}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.request{border:1px solid var(--line);border-radius:9px;padding:13px;margin:10px 0;background:#202634}.status{display:inline-block;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:900;background:#393d4a;color:#d6dbe5}.status.approved{background:#183c2d;color:#8de0b1}.status.rejected{background:#48252a;color:#ffabb2}.row{display:flex;justify-content:space-between;gap:10px;align-items:center}.hidden{display:none!important}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.actions button{font-size:11px;padding:8px 10px}.empty{padding:22px;text-align:center;color:var(--muted)}.auth{display:grid;grid-template-columns:1fr 1fr;gap:12px}footer{padding:22px 0;color:var(--muted);font-size:11px}.danger{color:#ffb1a8}.good{color:#8de0b1}@media(max-width:650px){.grid,.auth{grid-template-columns:1fr}.wrap{padding:14px}.card{padding:14px}.head{align-items:flex-start}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:14px/1.5 Inter,system-ui,sans-serif}a{color:var(--gold);text-decoration:none}.wrap{max-width:980px;margin:auto;padding:20px}.head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 22px}.brand{font-weight:900;letter-spacing:2px;font-size:18px}.brand span{color:var(--gold)}.pill{font-size:10px;font-weight:900;letter-spacing:1px;color:#f5d98f;border:1px solid #705b35;border-radius:20px;padding:7px 10px}.notice{background:#302819;border:1px solid #806333;color:#f1d69a;padding:13px 15px;border-radius:9px;font-size:12px;margin-bottom:16px}.tabs{display:flex;gap:8px;margin:16px 0}.tabs button,.btn{border:1px solid var(--line);border-radius:7px;padding:11px 15px;background:var(--panel2);color:white;font-weight:800;cursor:pointer}.tabs button.active,.btn.primary{background:var(--gold);border-color:var(--gold);color:#171717}.wallet-actions{margin:16px 0 10px}.wallet-actions button{flex:1;min-height:44px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:12px 0}.balance{font-size:34px;font-weight:950;color:var(--gold)}.muted,small{color:var(--muted)}label{display:block;font-weight:750;font-size:12px;margin:13px 0 6px}input,select,textarea{width:100%;padding:12px;border:1px solid #465064;border-radius:7px;background:#151a25;color:white;font:inherit}button:disabled{opacity:.45;cursor:not-allowed}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.request{border:1px solid var(--line);border-radius:9px;padding:13px;margin:10px 0;background:#202634}.status{display:inline-block;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:900;background:#393d4a;color:#d6dbe5}.status.approved{background:#183c2d;color:#8de0b1}.status.rejected{background:#48252a;color:#ffabb2}.row{display:flex;justify-content:space-between;gap:10px;align-items:center}.hidden{display:none!important}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.actions button{font-size:11px;padding:8px 10px}.empty{padding:22px;text-align:center;color:var(--muted)}.auth{display:grid;grid-template-columns:1fr 1fr;gap:12px}footer{padding:22px 0;color:var(--muted);font-size:11px}.danger{color:#ffb1a8}.good{color:#8de0b1}.player-card{background:#202634;border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}.player-photo{width:112px;height:112px;object-fit:cover;border-radius:9px;background:#11131d;border:1px solid var(--line)}.photo-strip{display:flex;gap:8px;overflow-x:auto;padding:8px 0}.photo-strip img{width:76px;height:76px;object-fit:cover;border-radius:7px;border:1px solid var(--line)}.player-controls{display:grid;grid-template-columns:minmax(0,1fr) 1fr 1fr;gap:8px;margin-top:10px}.player-controls input{min-width:0}.player-controls button{padding:9px 8px;font-size:11px}@media(max-width:650px){.grid,.auth{grid-template-columns:1fr}.wrap{padding:14px}.card{padding:14px}.head{align-items:flex-start}}
 </style>
 </head>
 <body><div class="wrap">
@@ -39,6 +39,7 @@
 </section>
 <section id="adminView" class="hidden">
 <div class="card"><h2>Admin Dashboard</h2><p class="muted">Manage registered players and virtual-only activity. Admin access is granted only by the project owner through Supabase Auth app metadata.</p><div class="grid"><div><div class="muted">Registered players</div><div class="balance" id="playerCount">0</div></div><div><div class="muted">Pending requests</div><div class="balance" id="pendingCount">0</div></div></div></div>
+<div class="card"><h3>Player Management</h3><p class="muted">Registered player directory, private registration selfie, recent uploaded request photos and virtual coin controls.</p><div id="adminPlayerList" class="empty">Loading player list…</div></div>
 <div class="card"><h3>Registration Selfies</h3><p class="muted">Private live selfies submitted during registration. Only Admins can view or delete them.</p><div id="adminSelfies" class="empty">Loading…</div></div>
 <div class="card"><h3>Coin Requests</h3><div id="adminRequests" class="empty">Loading…</div></div>
 <div class="card"><h3>Adjust Virtual Coins</h3><label for="targetPlayer">Player</label><select id="targetPlayer"></select><label for="coinAmount">Amount (+ add / − reverse)</label><input id="coinAmount" type="number" step="1" placeholder="e.g. 250 or -50"><label for="coinReason">Reason</label><input id="coinReason" maxlength="120" placeholder="Reason for adjustment"><button class="btn primary" id="adjustCoins">SAVE COIN ADJUSTMENT</button><p id="adminCoinNote" class="muted" aria-live="polite"></p></div>
@@ -96,7 +97,7 @@ async function loadApp(s){
 
  $('adminTab').classList.toggle('hidden',!isAdmin);
  showTab('player');await loadPlayer();
- if(isAdmin){await loadAdmin();await loadAdminSelfies();await loadAdminPersonalAccounts();}
+ if(isAdmin){await loadAdmin();await loadAdminPlayerList();await loadAdminSelfies();await loadAdminPersonalAccounts();}
   await loadPersonalAccount();
 }
 async function loadPersonalAccount(){
@@ -161,6 +162,39 @@ async function loadAdminSelfies(){
  box.innerHTML=cards.join('');
  box.querySelectorAll('[data-selfie-reviewed]').forEach(btn=>btn.onclick=async()=>{btn.disabled=true;const {error}=await supabase.from('selfie_submissions').update({status:'reviewed'}).eq('user_id',btn.dataset.selfieReviewed);if(error){btn.disabled=false;alert(error.message)}else await loadAdminSelfies()});
  box.querySelectorAll('[data-selfie-delete]').forEach(btn=>btn.onclick=async()=>{if(!confirm('Permanently delete this registration selfie?'))return;btn.disabled=true;const path=btn.dataset.selfiePath;const {error:storageError}=await supabase.storage.from('registration-selfies').remove([path]);if(storageError){btn.disabled=false;alert(storageError.message);return}const {error:rowError}=await supabase.from('selfie_submissions').delete().eq('user_id',btn.dataset.selfieDelete);if(rowError){btn.disabled=false;alert(rowError.message);return}await loadAdminSelfies()});
+}
+
+async function loadAdminPlayerList(){
+ const box=$('adminPlayerList');
+ const {data:rows,error}=await supabase.rpc('admin_list_players');
+ if(error){box.textContent='Could not load player list: '+error.message;return}
+ if(!rows?.length){box.innerHTML='<div class="empty">No registered players found.</div>';return}
+ const cards=await Promise.all(rows.map(async p=>{
+  let selfie='';
+  if(p.selfie_path){
+   const {data:signed}=await supabase.storage.from('registration-selfies').createSignedUrl(p.selfie_path,300);
+   if(signed?.signedUrl)selfie='<img class="player-photo" src="'+esc(signed.signedUrl)+'" alt="Registration selfie">';
+  }
+  const uploads=Array.isArray(p.recent_uploads)?p.recent_uploads:[];
+  const photoCards=await Promise.all(uploads.map(async u=>{
+   const {data:signed}=await supabase.storage.from('coin-request-attachments').createSignedUrl(u.path,300);
+   return signed?.signedUrl?'<a href="'+esc(signed.signedUrl)+'" target="_blank" rel="noopener"><img src="'+esc(signed.signedUrl)+'" alt="Recent player upload" title="'+esc(new Date(u.created_at).toLocaleString())+'"></a>':'';
+  }));
+  return '<article class="player-card" data-player-card="'+esc(p.user_id)+'"><div class="row" style="align-items:flex-start"><div style="min-width:0;flex:1"><b>'+esc(p.display_name||'Player')+'</b><p style="margin:4px 0;overflow-wrap:anywhere">'+esc(p.email||'No email')+'</p><small>Joined '+new Date(p.joined_at).toLocaleDateString()+'</small><p style="margin:8px 0 0"><span class="muted">Wallet balance</span> <b style="color:var(--gold)">'+Number(p.wallet_balance||0).toLocaleString('en-IN')+' coins</b></p></div>'+(selfie||'<div class="player-photo" style="display:grid;place-items:center;color:var(--muted);font-size:11px;text-align:center">No selfie</div>')+'</div><div class="muted" style="margin-top:10px">Recent upload photos</div><div class="photo-strip">'+(photoCards.filter(Boolean).join('')||'<small>No recent photos uploaded.</small>')+'</div><label>Coin amount</label><input type="number" min="1" max="1000000" step="1" data-amount placeholder="Enter coins"><label>Reason</label><input type="text" maxlength="120" data-reason placeholder="Reason for coin adjustment"><div class="player-controls"><button class="btn primary" type="button" data-adjust="add">ADD COINS</button><button class="btn" type="button" data-adjust="deduct">DEDUCT COINS</button><button class="btn" type="button" data-refresh-player>REFRESH</button></div><small class="muted" data-player-note aria-live="polite"></small></article>';
+ }));
+ box.innerHTML=cards.join('');
+ box.querySelectorAll('[data-adjust]').forEach(btn=>btn.onclick=async()=>{
+  const card=btn.closest('[data-player-card]'),amount=Number(card.querySelector('[data-amount]').value),reason=card.querySelector('[data-reason]').value.trim(),note=card.querySelector('[data-player-note]');
+  if(!Number.isSafeInteger(amount)||amount<1||amount>1000000||!reason){note.textContent='Enter a valid amount and reason.';note.className='danger';return}
+  const signedAmount=btn.dataset.adjust==='add'?amount:-amount;
+  card.querySelectorAll('button').forEach(b=>b.disabled=true);note.textContent='Updating virtual wallet…';note.className='muted';
+  const {error}=await supabase.rpc('adjust_virtual_coins',{p_user_id:card.dataset.playerCard,p_amount:signedAmount,p_reason:reason});
+  if(error){note.textContent=error.message;note.className='danger';card.querySelectorAll('button').forEach(b=>b.disabled=false);return}
+  note.textContent=(signedAmount>0?'Added ':'Deducted ')+amount.toLocaleString('en-IN')+' virtual coins.';note.className='good';
+  await loadAdminPlayerList();await loadAdmin();
+  if(card.dataset.playerCard===session.user.id)await loadPlayer();
+ });
+ box.querySelectorAll('[data-refresh-player]').forEach(btn=>btn.onclick=()=>loadAdminPlayerList());
 }
 
 async function loadAdmin(){
