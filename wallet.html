@@ -64,6 +64,11 @@ $('playerTab').onclick=()=>showTab('player');
 $('adminTab').onclick=()=>showTab('admin');
 function showTab(which){$('playerView').classList.toggle('hidden',which!=='player');$('adminView').classList.toggle('hidden',which!=='admin');$('playerTab').classList.toggle('active',which==='player');$('adminTab').classList.toggle('active',which==='admin')}
 async function loadApp(s){
+ // Refresh the JWT so newly assigned app_metadata admin claims are loaded.
+ const {data:refreshedData}=await supabase.auth.refreshSession();
+ if(refreshedData?.session) s=refreshedData.session;
+ const {data:verifiedData}=await supabase.auth.getUser();
+ if(verifiedData?.user) s={...s,user:verifiedData.user};
  session=s;profile=null;isAdmin=s.user.app_metadata?.role==='admin' && (s.user.email||'').toLowerCase()==='safiqulislame1@gmail.com';
  const {data:p,error}=await supabase.from('profiles').upsert({user_id:s.user.id,display_name:s.user.user_metadata?.display_name||s.user.email.split('@')[0]},{onConflict:'user_id'}).select().single();
  if(error){say('authNote','Profile setup failed: '+error.message,'danger');return}profile=p;
