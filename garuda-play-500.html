@@ -30,10 +30,10 @@ h1{text-align:center;font-family:Georgia,serif;font-size:clamp(34px,7vw,58px);li
 <section class="machine"><div class="eagle">🦅</div>
 <div class="reels" aria-label="Five reels and three paylines"><div class="payline top"></div><div class="payline middle"></div><div class="payline bottom"></div><div class="reel">🦅</div><div class="reel">💎</div><div class="reel">👑</div><div class="reel">🪙</div><div class="reel">🔥</div><div class="reel">🦅</div><div class="reel">💎</div><div class="reel">👑</div><div class="reel">🪙</div><div class="reel">🔥</div><div class="reel">🦅</div><div class="reel">💎</div><div class="reel">👑</div><div class="reel">🪙</div><div class="reel">🔥</div></div>
 <div class="winbar" id="result">READY TO PLAY</div>
-<div class="controls"><button class="spin" id="spin" disabled>SPIN · 5 COINS</button></div>
+<div class="controls"><button class="spin" id="spin" disabled>SPIN · 5 COINS</button><div class="hint" id="bonus">Free spins: 0 · Next 8 free spins after 50 or 100 paid spins.</div></div>
 <div class="message" id="message">Sign in to play with virtual coins.</div>
-<p class="hint">Each spin costs 5 virtual coins. Rewards are determined by the GARUDA PLAY game server.</p></section>
-<div class="details"><section class="panel"><h2>REWARD SYMBOLS</h2><p>🪶 SMALL FEATHER · 5 coins</p><p>🦅 LUCKY GARUDA · 10 coins</p><p>👑 GOLDEN WINGS · 20 coins</p><p>💰 FORTUNE JACKPOT · 50 coins</p><p>🍃 TRY AGAIN · no reward</p></section><section class="panel"><h2>RECENT SPINS</h2><div id="history">Log in to view your spin history.</div></section></div>
+<p class="hint">Normal spin: 5 coins · 20% win chance. Free spin: 30% win chance with higher virtual rewards.</p></section>
+<div class="details"><section class="panel"><h2>REWARD SYMBOLS</h2><p>Normal: 🪶 5 · 🦅 10 · 👑 20 · 💰 50 coins</p><p>Free spin: 🪶 10 · 🦅 20 · 👑 40 · 💰 100 coins</p><p>🍃 TRY AGAIN · no reward</p></section><section class="panel"><h2>RECENT SPINS</h2><div id="history">Log in to view your spin history.</div></section></div>
 <p class="disclaimer">GARUDA PLAY 500 is an original GARUDA PLAY virtual-coin entertainment game. Virtual coins have no cash value and cannot be withdrawn, transferred, or exchanged. No deposits, wagers, or cash prizes. 18+ only.</p>
 </main>
 <script type="module">
@@ -61,16 +61,16 @@ $('spin').addEventListener('click',async()=>{
  if(!play){intervals.forEach(clearInterval);reels.forEach(r=>r.classList.remove('spinning'));$('result').textContent='PLEASE TRY AGAIN';showMessage('No result returned.');$('spin').disabled=false;busy=false;return}
  const outcomes={
  'TRY AGAIN':{name:'TRY AGAIN',row:-1,symbol:'🍃'},
- 'SMALL FEATHER':{name:'SMALL FEATHER · +5 COINS',row:0,symbol:'🪶'},
- 'LUCKY GARUDA':{name:'LUCKY GARUDA · +10 COINS',row:1,symbol:'🦅'},
- 'GOLDEN WINGS':{name:'GOLDEN WINGS · +20 COINS',row:2,symbol:'👑'},
- 'FORTUNE JACKPOT':{name:'FORTUNE JACKPOT · +50 COINS',row:1,symbol:'💎',all:true}
+ 'SMALL FEATHER':{name:'SMALL FEATHER · +'+fmt(play.reward)+' COINS',row:0,symbol:'🪶'},
+ 'LUCKY GARUDA':{name:'LUCKY GARUDA · +'+fmt(play.reward)+' COINS',row:1,symbol:'🦅'},
+ 'GOLDEN WINGS':{name:'GOLDEN WINGS · +'+fmt(play.reward)+' COINS',row:2,symbol:'👑'},
+ 'FORTUNE JACKPOT':{name:'FORTUNE JACKPOT · +'+fmt(play.reward)+' COINS',row:1,symbol:'💎',all:true}
  };
  const key=String(play.outcome||'TRY AGAIN').toUpperCase(),out=outcomes[key]||outcomes['TRY AGAIN'];
  await new Promise(resolve=>setTimeout(resolve,2600));intervals.forEach(clearInterval);
  reels.forEach((r,i)=>{r.classList.remove('spinning');const row=Math.floor(i/5),col=i%5;r.textContent=out.all||row===out.row?out.symbol:symbols[(i*3+2)%symbols.length]});
  $('result').textContent=out.name;$('balance').textContent=fmt(play.balance);
- showMessage(play.reward>0?'You won '+fmt(play.reward)+' virtual coins!':'No reward this time. Try again!');
+ const freeLeft=Number(play.free_spins_remaining||0),awarded=Number(play.free_spins_awarded||0);\n $('bonus').textContent='Free spins remaining: '+freeLeft+' · Next bonus in '+Number(play.normal_spins_to_bonus||0)+' paid spins (target '+Number(play.next_bonus_at||50)+').';\n $('spin').textContent=freeLeft>0?'FREE SPIN · '+freeLeft+' LEFT':'SPIN · 5 COINS';\n showMessage((play.reward>0?'You won '+fmt(play.reward)+' virtual coins! ':'No reward this time. ')+(awarded===8?'8 FREE SPINS UNLOCKED!':(play.play_cost===0?'Free spin used.':'')));
  await refresh();$('spin').disabled=false;busy=false;
 });
 </script></body></html>
