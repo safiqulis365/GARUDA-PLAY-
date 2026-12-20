@@ -30,7 +30,7 @@
 </section>
 <section id="adminView" class="hidden">
 <div class="card"><h2>Admin Dashboard</h2><p class="muted">Manage registered players and virtual-only activity. Admin access is granted only by the project owner through Supabase Auth app metadata.</p><div class="grid"><div><div class="muted">Registered players</div><div class="balance" id="playerCount">0</div></div><div><div class="muted">Pending requests</div><div class="balance" id="pendingCount">0</div></div></div></div>
-<div class="card"><h3>Coin Requests</h3><div id="adminRequests" class="empty">Loading…</div></div>
+<div class="card"><h3>Registration Selfies</h3><p class="muted">Private live selfies submitted during registration. Only Admins can view or delete them.</p><div id="adminSelfies" class="empty">Loading…</div></div>\n<div class="card"><h3>Coin Requests</h3><div id="adminRequests" class="empty">Loading…</div></div>
 <div class="card"><h3>Adjust Virtual Coins</h3><label for="targetPlayer">Player</label><select id="targetPlayer"></select><label for="coinAmount">Amount (+ add / − reverse)</label><input id="coinAmount" type="number" step="1" placeholder="e.g. 250 or -50"><label for="coinReason">Reason</label><input id="coinReason" maxlength="120" placeholder="Reason for adjustment"><button class="btn primary" id="adjustCoins">SAVE COIN ADJUSTMENT</button><p id="adminCoinNote" class="muted" aria-live="polite"></p></div>
 <div class="card"><h3>Virtual Reward Points</h3><p class="muted">These are non-cash, non-redeemable appreciation points only.</p><label for="rewardPlayer">Player</label><select id="rewardPlayer"></select><label for="rewardTitle">Reward title</label><input id="rewardTitle" maxlength="80" placeholder="e.g. Community appreciation"><label for="rewardPoints">Bonus points</label><input id="rewardPoints" type="number" min="0" max="100000" value="0"><label for="rewardDescription">Description</label><input id="rewardDescription" maxlength="200" placeholder="Optional"><button class="btn primary" id="recordReward">RECORD VIRTUAL REWARD</button><p id="rewardNote" class="muted" aria-live="polite"></p></div>
 <div class="card"><h3>Virtual Coin Ledger</h3><div id="ledger" class="empty">Loading…</div></div>
@@ -56,7 +56,7 @@ async function authAction(kind){
  if(result.data.session) await loadApp(result.data.session);
 }
 $('loginBtn').onclick=()=>authAction('login');
-$('signupBtn').onclick=()=>authAction('signup');
+$('signupBtn').onclick=()=>{location.href='/register.html'};
 $('resendBtn').onclick=async()=>{const email=$('email').value.trim();if(!email||!/^\\S+@\\S+\\.\\S+$/.test(email)){say('authNote','Enter the same valid email address used when creating your account.','danger');return}const b=$('resendBtn');b.disabled=true;say('authNote','Sending confirmation email…');const {error}=await supabase.auth.resend({type:'signup',email,options:{emailRedirectTo:'https://garuda-play.vercel.app/wallet.html'}});if(error){say('authNote',error.message,'danger')}else{say('authNote','If this email has an unconfirmed account, a new confirmation email has been requested. Check Inbox and Spam.','good')}b.disabled=false};
 $('logoutBtn').onclick=async()=>{await supabase.auth.signOut();session=null;$('appView').classList.add('hidden');$('authView').classList.remove('hidden')};
 $('playerTab').onclick=()=>showTab('player');
@@ -71,7 +71,7 @@ async function loadApp(s){
  $('playerName').value=profile.display_name||'';
  $('adminTab').classList.toggle('hidden',!isAdmin);
  showTab('player');await loadPlayer();
- if(isAdmin) await loadAdmin();
+ if(isAdmin){await loadAdmin();await loadAdminSelfies();}
 }
 async function loadPlayer(){
  const [ledger,requests,rewards]=await Promise.all([
@@ -85,7 +85,25 @@ async function loadPlayer(){
  $('playerRequests').innerHTML=requests.data.length?requests.data.map(r=>'<div class="request"><div class="row"><b>'+r.amount.toLocaleString('en-IN')+' virtual coins</b><span class="status '+esc(r.status)+'">'+esc(r.status.toUpperCase())+'</span></div><small>'+new Date(r.created_at).toLocaleString()+'</small>'+(r.admin_note?'<p class="muted">'+esc(r.admin_note)+'</p>':'')+'</div>').join(''):'<div class="empty">No requests yet.</div>';
  $('playerRewards').innerHTML=rewards.data.length?'<h4>Virtual reward history</h4>'+rewards.data.map(r=>'<div class="request"><b>'+esc(r.title)+'</b> · '+r.points+' points<br><small>'+esc(r.description)+' · '+new Date(r.created_at).toLocaleString()+'</small></div>').join(''):'';
 }
-async function loadAdmin(){
+
+async function loadAdminSelfies(){
+ const box=$('adminSelfies');
+ const {data:rows,error}=await supabase.from('selfie_submissions').select('user_id,object_path,status,consent_at,created_at').order('created_at',{ascending:false}).limit(100);
+ if(error){box.textContent='Could not load registration selfies: '+error.message;return}
+ if(!rows||!rows.length){box.innerHTML='<div class="empty">No registration selfies submitted yet.</div>';return}
+ const ids=[...new Set(rows.map(x=>x.user_id))];
+ const {data:profiles}=await supabase.from('profiles').select('user_id,display_name').in('user_id',ids);
+ const names=new Map((profiles||[]).map(p=>[p.user_id,p.display_name||p.user_id]));
+ const cards=await Promise.all(rows.map(async r=>{
+  const {data:signed,error:sErr}=await supabase.storage.from('registration-selfies').createSignedUrl(r.object_path,300);
+  const photo=signed?.signedUrl;
+  return '<div class="request"><div class="row"><b>'+esc(names.get(r.user_id)||r.user_id)+'</b><span class="status '+(r.status==='reviewed'?'approved':'')+'">'+esc(r.status.toUpperCase())+'</span></div><small>'+new Date(r.created_at).toLocaleString()+'</small>'+(photo?'<img src="'+esc(photo)+'" alt="Private registration selfie" style="display:block;width:100%;max-width:300px;max-height:320px;object-fit:contain;background:#11131d;border-radius:8px;margin-top:12px">':'<p class="danger">Photo preview unavailable: '+esc(sErr?.message||'signed URL unavailable')+'</p>')+'<div class="actions">'+(r.status==='pending'?'<button class="btn primary" data-selfie-reviewed="'+esc(r.user_id)+'">MARK REVIEWED</button>':'')+'<button class="btn" data-selfie-delete="'+esc(r.user_id)+'" data-selfie-path="'+esc(r.object_path)+'">DELETE SELFIE</button></div></div>';
+ }));
+ box.innerHTML=cards.join('');
+ box.querySelectorAll('[data-selfie-reviewed]').forEach(btn=>btn.onclick=async()=>{btn.disabled=true;const {error}=await supabase.from('selfie_submissions').update({status:'reviewed'}).eq('user_id',btn.dataset.selfieReviewed);if(error){btn.disabled=false;alert(error.message)}else await loadAdminSelfies()});
+ box.querySelectorAll('[data-selfie-delete]').forEach(btn=>btn.onclick=async()=>{if(!confirm('Permanently delete this registration selfie?'))return;btn.disabled=true;const path=btn.dataset.selfiePath;const {error:storageError}=await supabase.storage.from('registration-selfies').remove([path]);if(storageError){btn.disabled=false;alert(storageError.message);return}const {error:rowError}=await supabase.from('selfie_submissions').delete().eq('user_id',btn.dataset.selfieDelete);if(rowError){btn.disabled=false;alert(rowError.message);return}await loadAdminSelfies()});
+}
+\nasync function loadAdmin(){
  const [pr,req,led]=await Promise.all([
   supabase.from('profiles').select('user_id,display_name,created_at').order('created_at',{ascending:false}),
   supabase.from('coin_requests').select('*,profiles(display_name)').order('created_at',{ascending:false}).limit(100),
