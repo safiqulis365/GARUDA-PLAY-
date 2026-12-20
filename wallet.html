@@ -107,10 +107,7 @@ $('requestForm').onsubmit=async e=>{e.preventDefault();const name=$('playerName'
  if(error)say('requestNote',error.message,'danger');else{say('requestNote','Request submitted for admin review.','good');await loadPlayer();if(isAdmin)await loadAdmin()}
 };
 $('reverseCoins').onclick=async()=>{const amount=Number($('reverseAmount').value);if(!Number.isSafeInteger(amount)||amount<=0){say('reverseNote','Enter a valid whole number.','danger');return}
- const {data,error}=await supabase.from('coin_ledger').select('amount').eq('user_id',session.user.id);
- if(error){say('reverseNote',error.message,'danger');return}
- const balance=data.reduce((n,x)=>n+x.amount,0);if(amount>balance){say('reverseNote','You can reverse up to '+balance+' coins.','danger');return}
- const {error:rpcError}=await supabase.rpc('adjust_virtual_coins',{p_user_id:session.user.id,p_amount:-amount,p_reason:'Player reversed virtual coins'});
+ const {error:rpcError}=await supabase.rpc('reverse_own_virtual_coins',{p_amount:amount});
  if(rpcError)say('reverseNote',rpcError.message,'danger');else{say('reverseNote',amount+' virtual coins reversed.','good');$('reverseAmount').value='';await loadPlayer()}
 };
 $('adjustCoins').onclick=async()=>{const user=$('targetPlayer').value,amount=Number($('coinAmount').value),reason=$('coinReason').value.trim();if(!user||!Number.isSafeInteger(amount)||amount===0||!reason){say('adminCoinNote','Select a player, enter a non-zero amount and reason.','danger');return}
