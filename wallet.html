@@ -166,19 +166,23 @@ async function loadAdminSelfies(){
 
 async function loadAdminPlayerList(){
  const box=$('adminPlayerList');
- const [playerResult,accountResult,requestResult]=await Promise.all([
+ const [playerResult,accountResult,requestResult,paymentResult]=await Promise.all([
   supabase.rpc('admin_list_players'),
   supabase.from('personal_accounts').select('user_id,account_holder_name,bank_name,account_number,ifsc_code,upi_id,updated_at'),
-  supabase.from('coin_requests').select('id,user_id,amount,status,note,admin_note,created_at,reviewed_at,attachment_path').order('created_at',{ascending:false}).limit(500)
+  supabase.from('coin_requests').select('id,user_id,amount,status,note,admin_note,created_at,reviewed_at,attachment_path').order('created_at',{ascending:false}).limit(500),
+  supabase.from('personal_reward_payments').select('id,user_id,amount,payment_method,reference_note,paid_at').order('paid_at',{ascending:false}).limit(1000)
  ]);
  const {data:rows,error}=playerResult;
  if(error){box.textContent='Could not load player list: '+error.message;return}
  if(accountResult.error){box.textContent='Could not load private player payment details: '+accountResult.error.message;return}
  if(requestResult.error){box.textContent='Could not load player coin requests: '+requestResult.error.message;return}
+ if(paymentResult.error){box.textContent='Could not load personal payment history: '+paymentResult.error.message;return}
  if(!rows?.length){box.innerHTML='<div class="empty">No registered players found.</div>';return}
  const accountMap=new Map((accountResult.data||[]).map(a=>[a.user_id,a]));
  const requestMap=new Map();
  for(const r of requestResult.data||[]){if(!requestMap.has(r.user_id))requestMap.set(r.user_id,[]);requestMap.get(r.user_id).push(r)}
+ const paymentMap=new Map();
+ for(const payment of paymentResult.data||[]){if(!paymentMap.has(payment.user_id))paymentMap.set(payment.user_id,[]);paymentMap.get(payment.user_id).push(payment)}
  const cards=await Promise.all(rows.map(async p=>{
   let selfie='';
   if(p.selfie_path){
@@ -192,11 +196,25 @@ async function loadAdminPlayerList(){
   }));
   const account=accountMap.get(p.user_id);
   const playerRequests=requestMap.get(p.user_id)||[];
+  const playerPayments=paymentMap.get(p.user_id)||[];
+  const paymentHtml=playerPayments.length?playerPayments.map(payment=>'<div class="request"><div class="row"><b>₹'+Number(payment.amount).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})+'</b><span class="status approved">PAID</span></div><small>'+new Date(payment.paid_at).toLocaleString()+'</small>'+(payment.payment_method?'<p class="muted">Method: '+esc(payment.payment_method)+'</p>':'')+(payment.reference_note?'<p class="muted">Reference / note: '+esc(payment.reference_note)+'</p>':'')+'</div>').join(''):'<div class="empty">No personal payments recorded for this player.</div>';
   const requestHtml=playerRequests.length?playerRequests.map(r=>'<div class="request"><div class="row"><b>'+Number(r.amount).toLocaleString('en-IN')+' virtual coins</b><span class="status '+esc(r.status)+'">'+esc(r.status.toUpperCase())+'</span></div><small>'+new Date(r.created_at).toLocaleString()+'</small>'+(r.note?'<p class="muted">'+esc(r.note)+'</p>':'')+(r.admin_note?'<p class="muted">Admin note: '+esc(r.admin_note)+'</p>':'')+(r.attachment_path?'<small>Photo attached — see recent uploads above.</small>':'')+'</div>').join(''):'<div class="empty">No coin requests submitted.</div>';
   const accountHtml=account?'<details class="request"><summary>View private personal payment details</summary><p>Account holder: '+esc(account.account_holder_name)+'</p>'+(account.bank_name?'<p>Bank: '+esc(account.bank_name)+'</p>':'')+(account.account_number?'<p>Account number: '+esc(account.account_number)+'</p>':'')+(account.ifsc_code?'<p>IFSC: '+esc(account.ifsc_code)+'</p>':'')+(account.upi_id?'<p>UPI ID: '+esc(account.upi_id)+'</p>':'')+'<small>Updated '+new Date(account.updated_at).toLocaleString()+'</small></details>':'<div class="request muted">Player has not added personal payment details.</div>';
-  return '<article class="player-card" data-player-card="'+esc(p.user_id)+'"><div class="row" style="align-items:flex-start"><div style="min-width:0;flex:1"><b>'+esc(p.display_name||'Player')+'</b><p style="margin:4px 0;overflow-wrap:anywhere">'+esc(p.email||'No email')+'</p><small>Joined '+new Date(p.joined_at).toLocaleDateString()+'</small><p style="margin:8px 0 0"><span class="muted">Wallet balance</span> <b style="color:var(--gold)">'+Number(p.wallet_balance||0).toLocaleString('en-IN')+' coins</b></p></div>'+(selfie||'<div class="player-photo" style="display:grid;place-items:center;color:var(--muted);font-size:11px;text-align:center">No selfie</div>')+'</div><div class="muted" style="margin-top:10px">Recent upload photos</div><div class="photo-strip">'+(photoCards.filter(Boolean).join('')||'<small>No recent photos uploaded.</small>')+'</div><h4>Coin request history ('+playerRequests.length+')</h4>'+requestHtml+'<h4>Personal payment details</h4>'+accountHtml+'<label>Coin amount</label><input type="number" min="1" max="1000000" step="1" data-amount placeholder="Enter coins"><label>Reason</label><input type="text" maxlength="120" data-reason placeholder="Reason for coin adjustment"><div class="player-controls"><button class="btn primary" type="button" data-adjust="add">ADD COINS</button><button class="btn" type="button" data-adjust="deduct">DEDUCT COINS</button><button class="btn" type="button" data-refresh-player>REFRESH</button></div><small class="muted" data-player-note aria-live="polite"></small></article>';
+  return '<article class="player-card" data-player-card="'+esc(p.user_id)+'"><div class="row" style="align-items:flex-start"><div style="min-width:0;flex:1"><b>'+esc(p.display_name||'Player')+'</b><p style="margin:4px 0;overflow-wrap:anywhere">'+esc(p.email||'No email')+'</p><small>Joined '+new Date(p.joined_at).toLocaleDateString()+'</small><p style="margin:8px 0 0"><span class="muted">Wallet balance</span> <b style="color:var(--gold)">'+Number(p.wallet_balance||0).toLocaleString('en-IN')+' coins</b></p></div>'+(selfie||'<div class="player-photo" style="display:grid;place-items:center;color:var(--muted);font-size:11px;text-align:center">No selfie</div>')+'</div><div class="muted" style="margin-top:10px">Recent upload photos</div><div class="photo-strip">'+(photoCards.filter(Boolean).join('')||'<small>No recent photos uploaded.</small>')+'</div><h4>Coin request history ('+playerRequests.length+')</h4>'+requestHtml+'<h4>Personal payment details</h4>'+accountHtml+'<h4>Personal payment history ('+playerPayments.length+')</h4><p class="muted">Separate personal rewards only — not game coins or game withdrawals.</p><div data-payment-history>'+paymentHtml+'</div><label>Record personal payment amount (₹)</label><input type="number" min="0.01" max="10000000" step="0.01" data-payment-amount placeholder="Enter amount paid"><label>Payment method (optional)</label><input type="text" maxlength="40" data-payment-method placeholder="UPI / Bank transfer / Other"><label>Reference or note (optional)</label><input type="text" maxlength="160" data-payment-note placeholder="Transaction reference or note"><button class="btn primary" type="button" data-record-payment style="margin-top:10px">RECORD PERSONAL PAYMENT</button><small class="muted" data-payment-feedback aria-live="polite"></small><label>Coin amount</label><input type="number" min="1" max="1000000" step="1" data-amount placeholder="Enter coins"><label>Reason</label><input type="text" maxlength="120" data-reason placeholder="Reason for coin adjustment"><div class="player-controls"><button class="btn primary" type="button" data-adjust="add">ADD COINS</button><button class="btn" type="button" data-adjust="deduct">DEDUCT COINS</button><button class="btn" type="button" data-refresh-player>REFRESH</button></div><small class="muted" data-player-note aria-live="polite"></small></article>';
  }));
  box.innerHTML=cards.join('');
+ box.querySelectorAll('[data-record-payment]').forEach(btn=>btn.onclick=async()=>{
+  const card=btn.closest('[data-player-card]');
+  const amount=Number(card.querySelector('[data-payment-amount]').value);
+  const method=card.querySelector('[data-payment-method]').value.trim();
+  const reference=card.querySelector('[data-payment-note]').value.trim();
+  const feedback=card.querySelector('[data-payment-feedback]');
+  if(!Number.isFinite(amount)||amount<=0||amount>10000000){feedback.textContent='Enter a valid payment amount greater than ₹0.';feedback.className='danger';return}
+  btn.disabled=true;feedback.textContent='Saving payment record…';feedback.className='muted';
+  const {error}=await supabase.from('personal_reward_payments').insert({user_id:card.dataset.playerCard,amount,payment_method:method||null,reference_note:reference||null});
+  if(error){feedback.textContent='Could not save: '+error.message;feedback.className='danger';btn.disabled=false;return}
+  await loadAdminPlayerList();
+ });
  box.querySelectorAll('[data-adjust]').forEach(btn=>btn.onclick=async()=>{
   const card=btn.closest('[data-player-card]'),amount=Number(card.querySelector('[data-amount]').value),reason=card.querySelector('[data-reason]').value.trim(),note=card.querySelector('[data-player-note]');
   if(!Number.isSafeInteger(amount)||amount<1||amount>1000000||!reason){note.textContent='Enter a valid amount and reason.';note.className='danger';return}
