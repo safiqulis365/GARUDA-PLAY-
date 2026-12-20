@@ -2,11 +2,25 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11131d"><title>Free Game — GARUDA PLAY</title>
 <style>
 :root{--bg:#11131d;--panel:#1b202c;--line:#343b4d;--gold:#e9bd58;--muted:#a4adbf;--white:#f7f5ef}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:14px/1.5 Inter,system-ui,sans-serif}.wrap{max-width:1080px;margin:auto;padding:0 18px}.head{background:#151822;border-bottom:1px solid var(--line)}.headin{height:66px;display:flex;align-items:center;justify-content:space-between}.brand{color:white;text-decoration:none;font-weight:950;letter-spacing:2px}.brand span{color:var(--gold)}.back{color:var(--gold);text-decoration:none;font-size:12px;font-weight:850}.crumb{margin:20px 0;color:#8f9aad;font-size:11px}.crumb a{color:var(--gold);text-decoration:none}.hero{position:relative;overflow:hidden;border:1px solid #5b492d;border-radius:12px;background:radial-gradient(ellipse at 80% 50%,#795936,#40304c 45%,#1b2130 80%);padding:27px 30px;min-height:175px}.kicker{color:var(--gold);font-size:10px;letter-spacing:3px;font-weight:900}.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:10px 0 7px}.hero p{color:#c3c9d5;margin:0;max-width:650px}.tag{display:inline-block;margin-top:12px;padding:5px 9px;border:1px solid #6b5735;border-radius:20px;color:#f0d28f;font-size:10px;font-weight:800;letter-spacing:.7px}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(230px,.8fr);gap:15px;margin:16px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}.card h2{font-size:16px;margin:0 0 10px}.muted{color:var(--muted)}.playarea{min-height:300px;background:radial-gradient(ellipse at 50% 0,#33314a,#171c28 75%);border:1px solid #3b4355;border-radius:9px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:13px}.bigicon{font-size:62px;line-height:1}.status{color:#f2d48f;font-weight:800;font-size:15px;min-height:24px}.btn{border:0;border-radius:6px;padding:11px 16px;background:var(--gold);color:#171717;font-weight:900;cursor:pointer}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.secondary{background:#2b3344;border:1px solid #4b566b;color:#f1d28c}.controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.choice{border:1px solid #4a5367;background:#242c3b;color:white;border-radius:7px;padding:12px 18px;min-width:68px;font-size:20px;cursor:pointer}.choice:disabled{opacity:.4}.score{font-size:12px;color:#c0c8d7}.note{font-size:11px;color:#8994a8;line-height:1.6;margin:12px 0 0}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:#252c3a;border-radius:7px;padding:11px}.stat b{display:block;color:var(--gold);font-size:18px}.stat span{font-size:10px;color:#aeb8c8}.related{display:flex;flex-wrap:wrap;gap:7px}.related a{padding:8px 10px;border:1px solid #3c465a;border-radius:6px;color:#e7d4a8;text-decoration:none;font-size:11px}.footer{border-top:1px solid var(--line);padding:22px 0 35px;color:#8e98aa;font-size:11px}.footer a{color:var(--gold);text-decoration:none}.tiles{display:grid;grid-template-columns:repeat(4,58px);gap:8px;justify-content:center}.tile{height:58px;border:1px solid #59647a;background:#2a3344;color:white;border-radius:7px;font-size:24px;cursor:pointer}.tile.revealed{background:#493a63;border-color:#a68ad8}.tile.matched{background:#27483e;border-color:#58a98a}@media(max-width:700px){.wrap{padding:0 12px}.layout{grid-template-columns:1fr}.hero{padding:22px 18px}.card{padding:13px}.playarea{min-height:280px}.headin{height:58px}}
+
+.fortune-wrap{margin:18px 0;background:linear-gradient(145deg,#25213b,#171d2a);border:1px solid #78603a;border-radius:12px;padding:18px}
+.fortune-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.fortune-balance{background:#302b24;border:1px solid #76603b;border-radius:8px;padding:10px 14px;color:#f2d48f;font-weight:900}
+.fortune-machine{max-width:680px;margin:18px auto;padding:22px;border:1px solid #8a6c3c;border-radius:14px;background:radial-gradient(ellipse at 50% 0,#51402d,#252139 70%);text-align:center}
+.fortune-eagle{font-size:66px;filter:drop-shadow(0 0 16px #e9bd5870)}
+.fortune-result{margin:14px auto;min-height:62px;display:grid;place-items:center;border:1px solid #76603b;border-radius:10px;background:#171b27;color:#f5d78f;font-size:20px;font-weight:950;letter-spacing:1px;padding:12px}
+.fortune-spin{animation:fortunePulse .18s infinite alternate}
+@keyframes fortunePulse{from{transform:scale(.98);opacity:.75}to{transform:scale(1.02);opacity:1}}
+.fortune-play{min-width:190px;font-size:13px}
+.fortune-history{max-width:680px;margin:18px auto 0}
+.fortune-history-row{display:flex;justify-content:space-between;gap:10px;padding:10px;border-bottom:1px solid #343b4d;font-size:12px}
+.fortune-history-row b{color:#f0d28f}
+@media(max-width:700px){.fortune-wrap{padding:12px}.fortune-machine{padding:16px}.fortune-result{font-size:17px}}
 </style></head><body>
 <header class="head"><div class="wrap headin"><a class="brand" href="/">GARUDA <span>PLAY</span></a><a class="back" href="/">← BACK TO LOBBY</a></div></header>
 <main class="wrap"><div class="crumb"><a href="/">Home</a> / Free Games / <span id="crumb">Game</span></div>
 <section class="hero"><div class="kicker">GARUDA PLAY · FREE ARCADE</div><h1 id="gameName">Free Game</h1><p id="gameDesc">Play a quick skill-based mini-game. No purchase or account required.</p><span class="tag">FREE PLAY · VIRTUAL ONLY</span></section>
-<div class="layout"><section class="card"><h2>Play now</h2><div class="playarea" id="playarea"><div class="bigicon" id="icon">🎮</div><div class="status" id="status">Ready when you are</div><div class="score" id="score">Score: 0</div><div class="controls" id="controls"><button class="btn" id="start">START GAME</button></div></div><p class="note">This is an original GARUDA PLAY mini-game made for entertainment. It is not an official JILI, Pragmatic Play or SPRIBE game and is not connected to any external provider.</p></section>
+<section id="fortuneGame" class="fortune-wrap" hidden><div class="fortune-head"><div><div class="kicker">GARUDA ORIGINAL · VIRTUAL COINS</div><h2 style="margin:7px 0 2px">Fortune Garuda</h2><p class="muted" style="margin:0">Spin for a surprise virtual coin reward.</p></div><div class="fortune-balance">BALANCE: <span id="fortuneBalance">—</span> COINS</div></div><div class="fortune-machine"><div class="fortune-eagle">🦅</div><div id="fortuneResult" class="fortune-result">READY TO SPIN?</div><p class="muted" id="fortuneMessage">Each spin costs 10 virtual coins. Rewards are virtual points only.</p><button class="btn fortune-play" id="fortuneSpin">SPIN · 10 COINS</button><p class="note">A server-generated random result keeps the coin balance and reward history consistent. No cash value or withdrawal.</p><p id="fortuneAuth" class="note"></p></div><div class="fortune-history"><h2>Fortune Garuda History</h2><div id="fortuneHistory" class="muted">Sign in to view your play history.</div></div></section><div class="layout"><section class="card"><h2>Play now</h2><div class="playarea" id="playarea"><div class="bigicon" id="icon">🎮</div><div class="status" id="status">Ready when you are</div><div class="score" id="score">Score: 0</div><div class="controls" id="controls"><button class="btn" id="start">START GAME</button></div></div><p class="note">This is an original GARUDA PLAY mini-game made for entertainment. It is not an official JILI, Pragmatic Play or SPRIBE game and is not connected to any external provider.</p></section>
 <aside class="card"><h2>Game details</h2><p class="muted">Category: <strong id="category" style="color:#f0d28f">Arcade</strong></p><p class="muted">Mode: <strong style="color:#f0d28f">Free skill game</strong></p><p class="muted">Virtual balance: <strong style="color:#f0d28f">Not used</strong></p><div class="stats"><div class="stat"><b>₹0</b><span>Entry cost</span></div><div class="stat"><b>₹0</b><span>Cash prizes</span></div></div><p class="note">No bets, deposits, withdrawals, cash prizes, paid credits or wagering. Scores are local to this page and are not saved to an account.</p></aside></div>
 <section class="card"><h2>Discover more free games</h2><div class="related"><a href="/#popular">Popular</a><a href="/#flight-reflex">Flight & Reflex</a><a href="/#sports">Sports Skills</a><a href="/#memory-games">Memory & Cards</a><a href="/#puzzle-arcade">Puzzle Arcade</a><a href="/#exclusive">GARUDA Originals</a></div></section></main>
 <footer class="footer"><div class="wrap">© 2026 GARUDA PLAY · <a href="/">Home</a> · Free-to-play entertainment only.</div></footer>
@@ -22,4 +36,54 @@ function memory(){reset();icon.textContent='🃏';setStatus('Find all matching p
 function pattern(){reset();icon.textContent='🧩';const symbols=['🔴','🔵','🟡','🟢'];let seq=[],step=0,accepting=false;setStatus('Watch the sequence, then repeat it');function renderChoices(){controls.innerHTML='';symbols.forEach((s,i)=>button(s,()=>pick(i),'choice'));accepting=true}function showSequence(){accepting=false;controls.innerHTML='';const display=document.createElement('div');display.style.fontSize='38px';display.style.minHeight='48px';controls.append(display);let i=0;setStatus('Memorise the sequence');function flash(){if(i>=seq.length){display.textContent='';setStatus('Repeat the sequence');renderChoices();return}display.textContent=symbols[seq[i]];setTimeout(()=>{display.textContent='•';i++;setTimeout(flash,250)},650)}flash()}function pick(i){if(!accepting)return;if(i!==seq[step]){accepting=false;setStatus('Sequence missed. Score: '+score);controls.innerHTML='';button('TRY AGAIN',pattern);return}step++;setScore(step);if(step===seq.length){accepting=false;if(seq.length>=8){setStatus('Puzzle complete!');controls.innerHTML='';button('PLAY AGAIN',pattern);return}seq.push(Math.floor(Math.random()*symbols.length));step=0;setStatus('Correct! Next round…');setTimeout(showSequence,550)}}button('START PUZZLE',()=>{seq=[Math.floor(Math.random()*symbols.length),Math.floor(Math.random()*symbols.length)];step=0;setScore(0);showSequence()})}
 function original(){reset();icon.textContent='🦅';setStatus('Tap the target as many times as you can in 10 seconds');let left=10;let b=button('TAP THE GARUDA 🦅',()=>{if(!started)return;setScore(score+1);b.textContent='NICE! TAP AGAIN'},'btn');button('START 10 SEC',()=>{if(started)return;started=true;left=10;setScore(0);setStatus('Go! 10 seconds');timer=setInterval(()=>{left--;setStatus('Time left: '+left+'s');if(left<=0){clearInterval(timer);started=false;setStatus('Time up! Your score: '+score);controls.innerHTML='';button('PLAY AGAIN',original)}},1000)},'btn secondary')}
 document.getElementById('start').onclick=()=>{if(cat==='crash')reaction();else if(cat==='sports')penalty();else if(cat==='live')memory();else if(cat==='slots')pattern();else original()};
+</script>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.89.0';
+const fortuneName=(new URLSearchParams(location.search).get('game')||'').trim().toLowerCase();
+if(fortuneName==='fortune garuda'){
+  document.getElementById('fortuneGame').hidden=false;
+  document.querySelector('.layout').style.display='none';
+  const client=createClient('https://zaeicgibrsrpdvvhevxa.supabase.co','sb_publishable_ZQ7SecZwHW7aGEWMMxJrTA_8v-kSjq6');
+  const balanceEl=document.getElementById('fortuneBalance');
+  const resultEl=document.getElementById('fortuneResult');
+  const messageEl=document.getElementById('fortuneMessage');
+  const spinBtn=document.getElementById('fortuneSpin');
+  const authEl=document.getElementById('fortuneAuth');
+  const historyEl=document.getElementById('fortuneHistory');
+  let player=null;
+  const fmt=n=>Number(n||0).toLocaleString('en-IN');
+  async function refresh(){
+    if(!player)return;
+    const {data:ledger,error}=await client.from('coin_ledger').select('amount').eq('user_id',player.id);
+    if(error){messageEl.textContent='Wallet could not be loaded: '+error.message;return}
+    balanceEl.textContent=fmt((ledger||[]).reduce((sum,row)=>sum+Number(row.amount||0),0));
+    const {data:rows,error:historyError}=await client.from('coin_ledger').select('amount,reason,created_at').eq('user_id',player.id).ilike('reason','Fortune Garuda%').order('created_at',{ascending:false}).limit(12);
+    if(historyError){historyEl.textContent='History could not be loaded.';return}
+    if(!rows?.length){historyEl.textContent='No spins yet. Your results will appear here.';return}
+    historyEl.innerHTML=rows.map(row=>'<div class="fortune-history-row"><span>'+new Date(row.created_at).toLocaleString()+'<br><span class="muted">'+row.reason.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'</span></span><b>'+(row.amount>0?'+':'')+fmt(row.amount)+'</b></div>').join('');
+  }
+  const {data:{session}}=await client.auth.getSession();
+  player=session?.user||null;
+  if(!player){
+    authEl.innerHTML='Please <a href="/wallet.html" style="color:#f0d28f">log in</a> to play with your virtual coins.';
+    spinBtn.disabled=true;balanceEl.textContent='LOGIN';historyEl.textContent='Log in to view your personal history.';
+  }else{
+    authEl.textContent='Signed in: '+(player.email||'player');
+    await refresh();
+  }
+  spinBtn.addEventListener('click',async()=>{
+    if(!player)return;
+    spinBtn.disabled=true;resultEl.classList.add('fortune-spin');resultEl.textContent='🦅 SPINNING…';messageEl.textContent='Checking your virtual coin balance…';
+    const {data,error}=await client.rpc('play_fortune_garuda');
+    resultEl.classList.remove('fortune-spin');
+    if(error){resultEl.textContent='NOT READY';messageEl.textContent=error.message;spinBtn.disabled=false;return}
+    const play=Array.isArray(data)?data[0]:data;
+    if(!play){resultEl.textContent='PLEASE TRY AGAIN';messageEl.textContent='No game result was returned.';spinBtn.disabled=false;return}
+    resultEl.textContent=play.outcome;
+    messageEl.textContent=play.reward>0?'You received '+fmt(play.reward)+' virtual coins.':'No reward this time. Try another spin!';
+    balanceEl.textContent=fmt(play.balance);
+    await refresh();
+    spinBtn.disabled=false;
+  });
+}
 </script></body></html>
