@@ -30,6 +30,66 @@ footer{border-top:1px solid #303a30;padding:22px 27px 30px;color:#82907e;font-si
 @media(max-width:1050px){.layout{grid-template-columns:185px minmax(0,1fr);gap:13px;padding:14px}.game-grid{grid-template-columns:repeat(4,1fr)}.quicklinks{grid-template-columns:repeat(4,1fr)}.topnav{gap:13px!important}}
 @media(max-width:720px){header{height:61px;padding:0 12px;gap:9px}.brand{min-width:0;flex:1}.brandname{font-size:14px}.topnav{display:none!important}.hamb{display:block}.balance{font-size:11px;padding:6px 8px}.profile{font-size:10px;padding:7px 8px}.layout{display:block;padding:12px}.sidebar{position:static;overflow:auto;padding:8px;margin-bottom:12px}.side-label,.side-rule,.side-foot{display:none}.sidebar nav{display:flex;width:max-content;gap:2px}.side-link{padding:8px 10px;font-size:10px}.hero{min-height:245px;padding:22px}.hero h1{font-size:40px}.hero-art{right:0;font-size:105px;opacity:.35}.hero-copy{z-index:3}.hero-stamp{font-size:7px}.quicklinks{grid-template-columns:repeat(4,1fr);gap:7px}.quick{padding:9px 3px;font-size:9px}.game-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.game-art{height:88px}.game-art span{font-size:37px}.game-info{padding:8px}.game-info b{font-size:10px}.sport-grid{grid-template-columns:repeat(4,1fr)}.winner-grid{grid-template-columns:repeat(2,1fr)}.bonus-grid{grid-template-columns:repeat(2,1fr)}.topline{font-size:9px}}
 @media(max-width:390px){.game-grid{grid-template-columns:repeat(2,1fr)}.bonus-grid{grid-template-columns:1fr 1fr}.profile{display:none}.hero h1{font-size:34px}.daily{padding:10px}.daily button{padding:8px}}
+
+/* GARUDA PLAY visual refresh: midnight blue + electric aqua + violet */
+:root{--bg:#080d1b;--surface:#111a2d;--surface2:#17233a;--line:#263653;--text:#f4f7ff;--muted:#9eacc5;--gold:#ffd27a;--lime:#54e0d0;--red:#ff788b}
+body{background:radial-gradient(ellipse at 12% -12%,#254e7355,transparent 34%),radial-gradient(ellipse at 92% 12%,#49367b33,transparent 30%),var(--bg)}
+header{background:#0c1425ed;border-color:#263653}
+.brandmark{background:linear-gradient(145deg,#b7fff1,#54e0d0 52%,#8175ed);color:#091522;box-shadow:0 5px 25px #54e0d044}
+.brandname small{color:#8da7c5}
+nav.topnav a:hover,nav.topnav a.active{color:#54e0d0}
+.balance{background:linear-gradient(135deg,#142b3a,#17223a);border-color:#326b78;color:#ffd27a}
+.profile{background:#18243a;border-color:#354b70}
+.hamb{background:#17243a;border-color:#354b70}
+.sidebar{background:linear-gradient(180deg,#111c31,#0e1729);border-color:#263653}
+.side-label{color:#7f97b8}
+.side-link{color:#b5c4dc}
+.side-link:hover,.side-link.active{background:linear-gradient(90deg,#173d4b,#202c4b);color:#9ff7e8}
+.side-rule{border-color:#263653}
+.topline b{color:#54e0d0}
+.demo-label{border-color:#347a7b;background:#112b35;color:#9cf5e8}
+.hero{border-color:#3a7185;background:linear-gradient(105deg,#101d35 0%,#173b53 48%,#302957 100%);box-shadow:0 18px 45px #02081788}
+.hero:before{background:radial-gradient(ellipse at 78% 48%,#54e0d044,transparent 34%),radial-gradient(ellipse at 88% 80%,#a18aff33,transparent 35%),linear-gradient(90deg,transparent,#080d1b55)}
+.hero:after{border-color:#9cf5e844;box-shadow:0 0 0 25px #54e0d012,0 0 0 55px #a18aff0d,0 0 0 90px #54e0d008}
+.kicker{color:#76f0df}
+.hero h1 em{color:#8deee4}
+.hero p{color:#c4d5e9}
+.primary{background:linear-gradient(120deg,#7af0df,#65c8e9);color:#071923;box-shadow:0 7px 22px #54e0d033}
+.secondary{background:#172b45;border-color:#397d8b;color:#d9f8f4}
+.hero-stamp{color:#a9f5e9;border-color:#397d8b;background:#14263a}
+.daily{border-color:#4c4b83;background:linear-gradient(100deg,#1a2845,#302c5d 58%,#202747)}
+.daily small{color:#c6c4f2}
+.daily button{background:linear-gradient(120deg,#b6a5ff,#7be8df);color:#10152b}
+.quick{background:linear-gradient(145deg,#142139,#101a2c);border-color:#293d5c;color:#e1edff}
+.quick:hover{background:linear-gradient(145deg,#1b3b4d,#282b50);border-color:#54e0d0;box-shadow:0 8px 22px #02081766}
+.more{color:#65e5d6}
+.game{background:linear-gradient(180deg,#17243a,#111a2d);border-color:#293d5c}
+.game:hover{border-color:#54e0d0;box-shadow:0 10px 28px #02081788}
+.game-art{background:radial-gradient(circle at 50% 42%,#4a7d91,#263653 58%,#111a2d)}
+.game:nth-child(4n+2) .game-art{background:radial-gradient(circle,#397f89,#1b3448 68%)}
+.game:nth-child(4n+3) .game-art{background:radial-gradient(circle,#685caa,#29284c 68%)}
+.game:nth-child(4n+4) .game-art{background:radial-gradient(circle,#a05b72,#3d263d 68%)}
+.game-info small{color:#9eacc5}
+.sport{border-color:#293d5c;background:linear-gradient(145deg,#17243a,#111a2d);color:#e1edff}
+.winner{background:linear-gradient(110deg,#17243a,#111a2d);border-color:#293d5c}
+.winner-icon{background:#203a50}
+.winner b{color:#7df0df}
+.bonus{border-color:#4a4b77;background:linear-gradient(115deg,#27314d,#242643 58%,#17243a)}
+.bonus small{color:#9cf0e5}
+.bonus p{color:#c2cbe0}
+.tag{border-color:#557d86;color:#b4f7ed}
+.notice{border-color:#416c75;background:#142a35;color:#d1e3e8}
+.notice strong{color:#80f0df}
+footer{border-color:#263653;color:#879ab7}
+footer b{color:#72e8db}
+.profile-menu{background:#111d31;border-color:#354b70}
+.profile-menu button{color:#e1edff}
+.profile-menu button:hover{background:#203750}
+.modal{border-color:#3d7180;background:#111e32}
+.modal p{color:#bdcce0}
+.modal button{background:linear-gradient(120deg,#8af0df,#7cbbef);color:#091a26}
+.modal .close{background:#273a55;color:white}
+
 </style></head><body><div class="wrap">
 <header><a class="brand" href="#"><div class="brandmark">✦</div><div class="brandname">GARUDA PLAY<small>THE ENTERTAINMENT ARENA</small></div></a>
 <nav class="topnav"><a class="active" href="#home">Main</a><a href="#sports">Sports</a><a href="#casino">Casino</a><a href="#live">Live Games</a><a href="#bonuses">Bonuses</a></nav>
