@@ -60,11 +60,11 @@ $('spin').addEventListener('click',async()=>{
  const play=Array.isArray(data)?data[0]:data;
  if(!play){intervals.forEach(clearInterval);reels.forEach(r=>r.classList.remove('spinning'));$('result').textContent='PLEASE TRY AGAIN';showMessage('No result returned.');$('spin').disabled=false;busy=false;return}
  const outcomes={
- 'TRY AGAIN':{name:'TRY AGAIN',icons:['🍃','🍃','🪵','🍃','🌙']},
- 'SMALL FEATHER':{name:'SMALL FEATHER · +5 COINS',icons:['🪶','🪶','🪶','🌟','🍃']},
- 'LUCKY GARUDA':{name:'LUCKY GARUDA · +10 COINS',icons:['🦅','🦅','🦅','🦅','🌟']},
- 'GOLDEN WINGS':{name:'GOLDEN WINGS · +20 COINS',icons:['👑','👑','👑','👑','👑']},
- 'FORTUNE JACKPOT':{name:'FORTUNE JACKPOT · +50 COINS',icons:['💎','💎','💎','💎','💎']}
+ 'TRY AGAIN':{name:'TRY AGAIN',row:-1,symbol:'🍃'},
+ 'SMALL FEATHER':{name:'SMALL FEATHER · +5 COINS',row:0,symbol:'🪶'},
+ 'LUCKY GARUDA':{name:'LUCKY GARUDA · +10 COINS',row:1,symbol:'🦅'},
+ 'GOLDEN WINGS':{name:'GOLDEN WINGS · +20 COINS',row:2,symbol:'👑'},
+ 'FORTUNE JACKPOT':{name:'FORTUNE JACKPOT · +50 COINS',row:1,symbol:'💎',all:true}
  };
  const key=String(play.outcome||'TRY AGAIN').toUpperCase(),out=outcomes[key]||outcomes['TRY AGAIN'];
  await new Promise(resolve=>setTimeout(resolve,2600));intervals.forEach(clearInterval);
