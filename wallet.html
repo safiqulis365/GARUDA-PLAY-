@@ -19,7 +19,7 @@
 <form id="requestForm">
 <label for="playerName">Player nickname</label><input id="playerName" maxlength="24" required placeholder="Enter nickname">
 <label for="amount">Virtual coins requested</label><select id="amount"><option value="100">100 coins</option><option value="250">250 coins</option><option value="500">500 coins</option><option value="1000">1,000 coins</option></select>
-<label for="proof">Optional image upload (not a payment receipt)</label><input id="proof" type="file" accept="image/*"><img id="preview" class="preview hidden" alt="Local demo image preview">
+<label for="proof">Upload Image</label><input id="proof" type="file" accept="image/*"><img id="preview" class="preview hidden" alt="Local demo image preview">
 <button class="btn primary" type="submit" style="margin-top:16px">SUBMIT REQUEST</button>
 </form></div>
 <div class="card"><h3>Coin Controls</h3><p class="muted">Choose how many of your available virtual coins you want to reverse.</p><label for="reverseAmount">Coins to reverse</label><input id="reverseAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter coin amount"><button class="btn" id="reverseCoins" type="button" style="margin-top:12px">REVERSE SELECTED COINS</button><p id="reverseNote" class="muted" aria-live="polite"></p></div>
