@@ -218,6 +218,91 @@ footer{border-color:#1c355e}
 @media(max-width:720px){header{height:64px;padding:0 9px}.brand{min-width:0}.brandmark{width:45px;height:45px}.brandname{font-size:16px}.layout{display:block;padding:8px}.sidebar{margin-bottom:8px}.hero{min-height:230px;padding:17px}.hero h1{font-size:37px}.hero-art{width:44%;right:-4%;opacity:.48}.quicklinks{grid-template-columns:repeat(4,minmax(0,1fr))}.game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ref-duo{grid-template-columns:1fr}.ref-duo .game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ref-duo #live .game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ref-sports .sport-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.right-rail{position:static;display:grid;grid-template-columns:1fr;margin-top:10px}.bottom-promos{grid-template-columns:1fr;margin:10px 8px}.notice{margin:10px 8px}.section{margin:8px 0;padding:7px}.game-art{height:85px}}
 @media(min-width:721px) and (max-width:1120px){.game-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.ref-duo .game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
+
+/* FINAL RESPONSIVE REFERENCE MATCH — keep after all previous styles */
+@media (min-width:1121px){
+ .layout{grid-template-columns:185px minmax(0,1fr) 300px!important;gap:12px!important;padding:8px 12px!important}
+ .sidebar{position:sticky;top:92px}
+ .game-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .ref-duo{display:grid;grid-template-columns:1.25fr 1fr;gap:8px}
+ .ref-duo .game-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .ref-duo #live .game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .right-rail{grid-column:auto;position:sticky;top:92px;display:grid;grid-template-columns:1fr;align-self:start}
+ .hero{min-height:285px}
+ .hero-art{width:min(42%,440px);right:3%;bottom:-6px;opacity:1}
+}
+@media (min-width:721px) and (max-width:1120px){
+ .layout{grid-template-columns:170px minmax(0,1fr)!important}
+ .right-rail{grid-column:2;position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .game-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .ref-duo{display:grid;grid-template-columns:1fr;gap:4px}
+ .ref-duo .game-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media (max-width:720px){
+ header{height:64px!important;padding:0 10px!important;gap:8px!important}
+ .brand{min-width:0!important;flex:1;gap:7px}
+ .brandmark{width:43px!important;height:43px!important;flex:none}
+ .brandname{font-size:14px!important;letter-spacing:1px!important}
+ .brandname small{font-size:7px!important;letter-spacing:1.4px!important}
+ nav.topnav{display:none!important}
+ #siteSearchTop{display:none!important}
+ .headright{gap:6px}
+ .balance{font-size:11px!important;padding:6px 8px!important}
+ .balance small{font-size:6px!important}
+ .profile{width:34px!important;height:34px!important;display:grid!important;place-items:center}
+ .hamb{display:block!important;padding:7px 9px}
+ .layout{display:flex!important;flex-direction:column!important;gap:9px!important;padding:8px!important;width:100%}
+ .sidebar{position:static!important;top:auto!important;width:100%;height:auto!important;margin:0!important;padding:7px!important;overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap;scrollbar-width:none}
+ .sidebar::-webkit-scrollbar{display:none}
+ .side-label,.side-rule,.side-foot{display:none!important}
+ .sidebar nav{display:flex!important;align-items:center;gap:4px;width:max-content}
+ .side-link{display:inline-flex!important;padding:8px 10px!important;margin:0!important;font-size:10px!important;white-space:nowrap}
+ .side-link span{font-size:14px!important;width:auto!important}
+ main{width:100%!important;min-width:0!important}
+ .topline{margin:0 1px 7px!important;font-size:8px!important}
+ .demo-label{font-size:7px!important;padding:4px 6px!important}
+ .hero{min-height:220px!important;padding:17px!important;border-radius:13px!important}
+ .hero-copy{max-width:75%;z-index:3}
+ .kicker{font-size:7px!important;letter-spacing:1.1px!important}
+ .hero h1{font-size:38px!important;line-height:.96!important;margin:9px 0!important}
+ .hero p{font-size:10px!important;max-width:250px!important}
+ .hero-actions{margin-top:13px!important;gap:6px!important}
+ .primary,.secondary{font-size:8px!important;padding:9px 10px!important}
+ .hero-art{width:48%!important;right:-5%!important;bottom:0!important;opacity:.58!important}
+ .hero-stamp{right:8px!important;bottom:8px!important;font-size:6px!important;padding:4px 5px!important}
+ .daily{margin:8px 0!important;padding:9px 10px!important;gap:6px!important}
+ .daily-icon{font-size:23px!important}.daily b{font-size:10px!important}.daily small{font-size:8px!important}.daily button{font-size:7px!important;padding:7px 8px!important}
+ .quicklinks{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;margin:8px 0 10px!important}
+ .quick{padding:8px 3px!important;font-size:8px!important;border-radius:9px!important}
+ .quick span{font-size:21px!important;margin-bottom:3px!important}
+ .section{width:100%!important;margin:8px 0!important;padding:8px!important;border-radius:11px!important}
+ .section-head{margin-bottom:7px!important}.section-head h2{font-size:14px!important}.section-head p{font-size:8px!important}.more{font-size:8px!important}
+ .game-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+ .game-art{height:84px!important}.game-art span{font-size:36px!important}
+ .game-info{padding:6px 7px!important}.game-info b{font-size:9px!important}
+ .ref-duo{display:flex!important;flex-direction:column!important;gap:2px!important;width:100%}
+ .ref-duo .section{width:100%!important}
+ .ref-duo .game-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .ref-duo #live .game-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .sport-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+ .sport{padding:9px 4px!important;font-size:9px!important}.sport span{font-size:20px!important}
+ .right-rail{display:grid!important;grid-template-columns:1fr!important;position:static!important;width:100%!important;gap:8px!important;margin:0!important}
+ .rail-card{padding:9px!important}.rail-title{font-size:13px!important}
+ .live-row{padding:7px 1px!important}.live-row b{font-size:10px!important}.live-row small{font-size:8px!important}
+ .rail-winner{padding:6px 1px!important}.rail-winner b{font-size:9px!important}.rail-winner small{font-size:8px!important}.rail-winner strong{font-size:10px!important}
+ .bottom-promos{grid-template-columns:1fr!important;gap:7px!important;margin:8px!important}
+ .bottom-promo{min-height:70px!important;padding:10px!important}.bottom-promo span{font-size:27px!important}.bottom-promo b{font-size:11px!important}.bottom-promo small{font-size:8px!important}
+ .notice{margin:8px!important;font-size:8px!important;padding:9px!important}
+ footer{padding:15px!important;font-size:8px!important}
+ .winner-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .bonus-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:390px){
+ .hero{min-height:205px!important}.hero h1{font-size:33px!important}.hero-copy{max-width:80%}
+ .game-grid,.ref-duo .game-grid,.ref-duo #live .game-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .quicklinks{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+
 </style></head><body><div class="wrap">
 <header><a class="brand" href="#"><div class="brandmark" aria-label="Garuda emblem"><svg viewBox="0 0 64 64" role="img" aria-hidden="true"><path d="M32 9 39 22 56 14 48 31 59 39 41 40 32 57 23 40 5 39 16 31 8 14 25 22Z" fill="currentColor"/><path d="M32 16 27 31 32 27 37 31Z" fill="#0b2030"/><circle cx="32" cy="35" r="4" fill="#0b2030"/></svg></div><div class="brandname">GARUDA PLAY<small>THE ENTERTAINMENT ARENA</small></div></a>
 <nav class="topnav"><a class="active" href="#home">Main</a><a href="#sports">Sports</a><a href="#casino">Casino</a><a href="#live">Live Games</a><a href="#bonuses">Bonuses</a></nav>
