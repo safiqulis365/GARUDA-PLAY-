@@ -22,17 +22,21 @@
 <label for="proof">Optional image upload (not a payment receipt)</label><input id="proof" type="file" accept="image/*"><img id="preview" class="preview hidden" alt="Local demo image preview">
 <button class="btn primary" type="submit" style="margin-top:16px">SUBMIT REQUEST</button>
 </form></div>
-<div class="card"><h3>Your requests</h3><div id="playerRequests" class="empty">No requests yet.</div></div>
+<div class="card"><h3>Coin Controls</h3><p class="muted">Reverse your available virtual coins.</p><button class="btn" id="reverseCoins" type="button">REVERSE ALL AVAILABLE COINS</button><p id="reverseNote" class="muted" aria-live="polite"></p></div>
+<div class="card"><h3>Personal Reward Account</h3><p class="muted">Secure account setup will be available after server authentication is configured.</p><button class="btn primary" id="addAccount" type="button">ADD ACCOUNT</button><p id="accountNote" class="muted" aria-live="polite"></p></div>
+<div class="card"><h3>Your requests & rewards</h3><div id="playerRequests" class="empty">No requests yet.</div><div id="playerRewards"></div></div>
 </section>
 <section id="adminView" class="hidden">
 <div class="card"><h2>Admin Review</h2><p class="muted">Local preview only. Secure admin authentication or shared server database is not configured.</p><div id="adminRequests" class="empty">No pending requests.</div></div>
-<div class="card"><h3>Virtual wallet ledger</h3><div id="ledger" class="empty">No virtual coin activity.</div></div>
+<div class="card"><h3>Admin Coin & Reward Control</h3><p class="muted">Record voluntary rewards from project income. This prototype does not transfer money.</p><label for="rewardPlayer">Player nickname</label><input id="rewardPlayer" maxlength="24" placeholder="Player nickname"><label for="rewardAmount">Reward amount (₹)</label><input id="rewardAmount" type="number" min="1" max="100000" placeholder="Enter amount"><label for="rewardReason">Reason</label><input id="rewardReason" maxlength="100" placeholder="Optional reason"><button class="btn primary" id="recordReward" type="button">RECORD REWARD</button><p id="rewardNote" class="muted" aria-live="polite"></p></div>
+<div class="card"><h3>Virtual wallet ledger</h3><div id="ledger" class="empty">No virtual coin activity.</div></div><div class="card"><h3>Reward Records</h3><div id="rewardLedger" class="empty">No reward records.</div></div>
 </section>
 <footer><a href="/">← Back to GARUDA PLAY</a><p>Prototype: requests and balances are stored only in this browser's local storage. They will not sync between friends' devices. Do not upload bank receipts or personal/payment information.</p></footer>
 </div>
 <script>
 const KEY='garuda_virtual_wallet_v1';
 let db=JSON.parse(localStorage.getItem(KEY)||'{"requests":[],"balances":{},"ledger":[]}');
+db.rewards=db.rewards||[];
 const $=id=>document.getElementById(id);
 function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
 function nickname(){return $('playerName').value.trim()}
@@ -40,6 +44,8 @@ function currentName(){return sessionStorage.getItem('garuda_wallet_nick')||''}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function render(){
  const n=currentName();$('balance').textContent=(db.balances[n]||0).toLocaleString('en-IN');
+ $('playerRewards').innerHTML=db.rewards.filter(x=>x.name===n).map(x=>'<div class="request"><b>₹'+esc(x.amount)+'</b> · '+esc(x.reason||'Personal reward')+'<br><small>'+esc(x.date)+' · Record only; payment not processed here.</small></div>').join('')||'<p class="empty">No reward records yet.</p>';
+ $('rewardLedger').innerHTML=db.rewards.length?db.rewards.slice().reverse().map(x=>'<div class="request"><b>'+esc(x.name)+'</b> · ₹'+esc(x.amount)+'<br><small>'+esc(x.reason||'Personal reward')+' · '+esc(x.date)+'</small></div>').join(''):'<div class="empty">No reward records.</div>';
  const mine=db.requests.filter(r=>r.name===n);
  $('playerRequests').innerHTML=mine.length?mine.map(r=>'<div class="request"><div class="row"><b>'+esc(r.amount.toLocaleString('en-IN'))+' virtual coins</b><span class="status '+r.status+'">'+r.status.toUpperCase()+'</span></div><small>Request '+esc(r.id)+' · '+esc(r.date)+'</small>'+(r.note?'<p class="muted">'+esc(r.note)+'</p>':'')+'</div>').join(''):'<div class="empty">No requests yet.</div>';
  const pending=db.requests.filter(r=>r.status==='pending');
@@ -48,6 +54,9 @@ function render(){
 }
 window.approve=id=>{const r=db.requests.find(x=>x.id===id);if(!r||r.status!=='pending')return;r.status='approved';db.balances[r.name]=(db.balances[r.name]||0)+r.amount;db.ledger.push({name:r.name,action:'Virtual coin request approved',amount:'+'+r.amount});save()};
 window.reject=id=>{const r=db.requests.find(x=>x.id===id);if(!r||r.status!=='pending')return;r.status='rejected';save()};
+$('reverseCoins').onclick=()=>{const n=currentName();const amount=db.balances[n]||0;if(!n||amount<=0){$('reverseNote').textContent='No available coins to reverse.';return}db.balances[n]=0;db.ledger.push({name:n,action:'Player reversed coins',amount:'-'+amount});$('reverseNote').textContent=amount.toLocaleString('en-IN')+' virtual coins reversed.';save()};
+$('addAccount').onclick=()=>$('accountNote').textContent='Secure account setup is not connected yet. Do not enter bank or UPI details on this prototype.';
+$('recordReward').onclick=()=>{const name=$('rewardPlayer').value.trim(),amount=Number($('rewardAmount').value),reason=$('rewardReason').value.trim();if(!name||!Number.isFinite(amount)||amount<=0){$('rewardNote').textContent='Enter a player nickname and valid reward amount.';return}db.rewards.push({name,amount,reason,date:new Date().toLocaleString()});$('rewardNote').textContent='Reward record added locally. No money has been transferred.';$('rewardAmount').value='';$('rewardReason').value='';save()};
 $('playerTab').onclick=()=>{$('playerView').classList.remove('hidden');$('adminView').classList.add('hidden');$('playerTab').classList.add('active');$('adminTab').classList.remove('active')};
 $('adminTab').onclick=()=>{$('adminView').classList.remove('hidden');$('playerView').classList.add('hidden');$('adminTab').classList.add('active');$('playerTab').classList.remove('active');render()};
 $('proof').onchange=e=>{const f=e.target.files[0];if(!f){$('preview').classList.add('hidden');return}if(!f.type.startsWith('image/')){e.target.value='';$('preview').classList.add('hidden');return}const reader=new FileReader();reader.onload=()=>{$('preview').src=reader.result;$('preview').classList.remove('hidden')};reader.readAsDataURL(f)};
