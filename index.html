@@ -383,9 +383,36 @@ footer{border-color:#1c355e}
 }
 @media(min-width:721px) and (max-width:1150px){.app-download{padding:8px 5px}.app-download span{font-size:8px}}
 
+
+/* Reference-matched full homepage layout and sections */
+.layout{grid-template-columns:184px minmax(0,1fr) 286px!important;gap:12px!important;padding:10px 14px!important}
+.ref-popular .game-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+.continue-grid,.exclusive-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.ref-crash .game-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.ref-duo{grid-template-columns:1.05fr 1.15fr!important;gap:10px!important}
+.ref-duo #live .game-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.ref-duo #slots .game-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.game-art{height:96px!important}
+.continue-section,.exclusive-section,.bonus-section{margin-top:17px}
+.continue-section .game-art,.exclusive-section .game-art{height:84px!important}
+.bonus-section .bonus{min-height:118px}
+.site-footer{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:18px;padding:24px 26px 16px;background:#071126;border-top:1px solid #24466e}
+.site-footer .footer-brand b{display:block;color:#ffd45d;font-size:17px;letter-spacing:1px}
+.site-footer .footer-brand small{display:block;color:#75e8dd;font-size:8px;letter-spacing:2px}
+.site-footer .footer-brand p{max-width:300px;color:#a8bad2;font-size:10px;line-height:1.7}
+.site-footer .footer-links{display:flex;flex-direction:column;gap:7px;font-size:10px;color:#a8bad2}
+.site-footer .footer-links b{color:#7ef1df;font-size:10px;letter-spacing:1px;margin-bottom:4px}
+.site-footer .footer-links a{color:#b7c9e0;text-decoration:none}
+.site-footer .footer-links a:hover{color:#ffd45d}
+.site-footer .footer-bottom{grid-column:1/-1;border-top:1px solid #1d3457;padding-top:12px;color:#8297b5;font-size:9px}
+.game-art span{font-size:clamp(38px,3.4vw,54px)!important}
+@media(max-width:1120px){.layout{grid-template-columns:165px minmax(0,1fr)!important}.right-rail{grid-column:2;grid-template-columns:repeat(2,minmax(0,1fr))}.ref-popular .game-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:720px){.layout{display:block!important}.right-rail{grid-template-columns:1fr!important}.ref-popular .game-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.ref-crash .game-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.ref-duo{grid-template-columns:1fr!important}.ref-duo #live .game-grid,.ref-duo #slots .game-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.continue-grid,.exclusive-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.site-footer{grid-template-columns:repeat(2,minmax(0,1fr));padding:18px 14px}.site-footer .footer-bottom{grid-column:1/-1}.game-art{height:86px!important}}
+@media(max-width:390px){.ref-popular .game-grid,.ref-crash .game-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.continue-grid,.exclusive-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
 </style></head><body><div class="wrap">
 <header><a class="brand" href="#"><div class="brandmark" aria-label="Garuda emblem"><svg viewBox="0 0 64 64" role="img" aria-hidden="true"><path d="M32 9 39 22 56 14 48 31 59 39 41 40 32 57 23 40 5 39 16 31 8 14 25 22Z" fill="currentColor"/><path d="M32 16 27 31 32 27 37 31Z" fill="#0b2030"/><circle cx="32" cy="35" r="4" fill="#0b2030"/></svg></div><div class="brandname">GARUDA PLAY<small>THE ENTERTAINMENT ARENA</small></div></a>
-<nav class="topnav"><a class="active" href="#home">⌂ Home</a><a href="#sports">⚽ Sports</a><a href="#casino">♠ Casino</a><a href="#live">♛ Live Dealers</a><a href="#crash">✈ Aviator</a><a href="#bonuses">🎁 Bonuses</a></nav>
+<nav class="topnav"><a class="active" href="#home">⌂ Home</a><a href="#sports">⚽ Sports</a><a href="#live">♛ Live Games</a><a href="#slots">🎰 Slots</a><a href="#casino">🔥 Popular</a><a href="#bonuses">🎁 Bonuses</a></nav>
 <div class="headright"><input id="siteSearchTop" type="search" placeholder="⌕  Search games..." onclick="showInfo('Search')" readonly aria-label="Search games"><div class="balance">₹ 0.32<small>DEMO BALANCE · INR</small></div><button class="profile" id="profileBtn">Profile ▾</button><button class="hamb" id="hamb">☰</button></div>
 <div class="profile-menu" id="profileMenu"><button data-item="Profile">Profile</button><button data-item="Payment History">Payment History</button><button data-item="Bet History">Bet History</button><button data-item="Support">Support</button><button data-item="Search">Search</button></div></header>
 <div class="layout" id="home"><aside class="sidebar"><div class="side-label">EXPLORE</div><nav>
@@ -414,9 +441,31 @@ footer{border-color:#1c355e}
 </svg></div><div class="hero-bonus"><small>WELCOME BONUS</small><b>₹ 3,000</b><strong>+ 100% BONUS</strong><span>DEMO CONCEPT</span></div><div class="hero-stamp">18+ CONCEPT · DEMO ONLY</div></section>
 <div class="daily"><div class="daily-left"><div class="daily-icon">🎡</div><div><b>Spin the wheel daily</b><small>Play daily · collect demo stars</small></div></div><button data-item="Daily Star Wheel">EXPLORE DEMO</button></div>
 <div class="quicklinks">
-<div class="quick" data-item="JetX"><span>🚀</span>JetX</div><div class="quick" data-item="Sports"><span>⚽</span>Sports</div><div class="quick" data-item="Live Casino"><span>🎥</span>Live Casino</div><div class="quick" data-item="Free Money"><span>🎁</span>Free Money</div><div class="quick" data-item="Coin Volcano"><span>🌋</span>Coin Volcano</div><div class="quick" data-item="Aviator"><span>✈️</span>Aviator</div><div class="quick" data-item="VIP Club"><span>👑</span>VIP Club</div><div class="quick" data-item="FUNZONE"><span>🎯</span>FUNZONE</div>
-</div>
-
+<div class="quick" data-item="JetX"><span>🚀</span>JetX</div>
+<section class="section continue-section" id="continue"><div class="section-head"><div><h2>▶ Continue Playing</h2><p>Recently explored demo games</p></div><button class="more" data-item="Continue Playing">View All →</button></div><div class="game-grid continue-grid">
+<div class="game" data-item="Aviator"><div class="game-art"><span>✈️</span></div><div class="game-info"><b>Aviator</b><small>Continue demo</small></div></div>
+<div class="game" data-item="JetX"><div class="game-art"><span>🚀</span></div><div class="game-info"><b>JetX</b><small>Continue demo</small></div></div>
+<div class="game" data-item="Fortune Gems"><div class="game-art"><span>💎</span></div><div class="game-info"><b>Fortune Gems</b><small>Continue demo</small></div></div>
+<div class="game" data-item="Sweet Bonanza"><div class="game-art"><span>🍬</span></div><div class="game-info"><b>Sweet Bonanza</b><small>Continue demo</small></div></div>
+</div></section>
+<section class="section ref-crash" id="crash"><div class="section-head"><div><h2>🚀 Top Crash</h2></div><button class="more" data-item="Crash games">More Games →</button></div><div class="game-grid">
+<div class="game" data-item="JetX"><div class="game-art"><span>🚀</span></div><div class="game-info"><b>JetX</b></div></div><div class="game" data-item="Aviator"><div class="game-art"><span>✈️</span></div><div class="game-info"><b>Aviator</b></div></div><div class="game" data-item="Tower Rush"><div class="game-art"><span>🗼</span></div><div class="game-info"><b>Tower Rush</b></div></div><div class="game" data-item="CosmoX"><div class="game-art"><span>🌌</span></div><div class="game-info"><b>CosmoX</b></div></div><div class="game" data-item="Maestro"><div class="game-art"><span>🎼</span></div><div class="game-info"><b>Maestro</b></div></div>
+</div></section>
+<section class="section ref-sports" id="sports"><div class="section-head"><div><h2>⚽ Sports</h2><p>Sports entertainment preview</p></div><button class="more" data-item="Sports calendar">More Events →</button></div><div class="sport-grid">
+<div class="sport" data-item="Cricket"><span>🏏</span>Cricket</div><div class="sport" data-item="Football"><span>⚽</span>Football</div><div class="sport" data-item="Tennis"><span>🎾</span>Tennis</div><div class="sport" data-item="Basketball"><span>🏀</span>Basketball</div><div class="sport" data-item="Volleyball"><span>🏐</span>Volleyball</div><div class="sport" data-item="MMA"><span>🥊</span>MMA</div>
+</div></section>
+<div class="ref-duo"><section class="section" id="live"><div class="section-head"><div><h2>🎥 Live Casino</h2></div><button class="more" data-item="Live games">More Games →</button></div><div class="game-grid">
+<div class="game" data-item="Crazy Time"><div class="game-art"><span>🎡</span></div><div class="game-info"><b>Crazy Time</b></div></div>
+<div class="game" data-item="Mega Wheel"><div class="game-art"><span>🎯</span></div><div class="game-info"><b>Mega Wheel</b></div></div>
+<div class="game" data-item="Dragon Tiger"><div class="game-art"><span>🐉</span></div><div class="game-info"><b>Dragon Tiger</b></div></div>
+</div></section>
+<section class="section" id="slots"><div class="section-head"><div><h2>💎 Slots</h2></div><button class="more" data-item="Slot collection">More Slots →</button></div><div class="game-grid">
+<div class="game" data-item="777 Coins"><div class="game-art"><span>🎰</span></div><div class="game-info"><b>777 Coins</b></div></div>
+<div class="game" data-item="36 Coins"><div class="game-art"><span>🪙</span></div><div class="game-info"><b>36 Coins</b></div></div>
+<div class="game" data-item="Joker Cashpot"><div class="game-art"><span>🃏</span></div><div class="game-info"><b>Joker Cashpot</b></div></div>
+<div class="game" data-item="Piggy Bank"><div class="game-art"><span>🐷</span></div><div class="game-info"><b>Piggy Bank</b></div></div>
+<div class="game" data-item="Thunder Coins XXL"><div class="game-art"><span>⚡</span></div><div class="game-info"><b>Thunder Coins XXL</b></div></div>
+</div></section></div>
 <section class="section ref-popular" id="casino"><div class="section-head"><div><h2>🔥 Popular Games</h2></div><button class="more" data-item="All games">More Games →</button></div><div class="game-grid">
 <div class="game" data-item="Fortune Gems"><div class="game-art"><span>💎</span></div><div class="game-info"><b>Fortune Gems</b></div></div>
 <div class="game" data-item="Lucky Coming"><div class="game-art"><span>🐱</span></div><div class="game-info"><b>Lucky Coming</b></div></div>
@@ -425,24 +474,16 @@ footer{border-color:#1c355e}
 <div class="game" data-item="Sweet Bonanza"><div class="game-art"><span>🍬</span></div><div class="game-info"><b>Sweet Bonanza</b></div></div>
 <div class="game" data-item="Coin Volcano 2"><div class="game-art"><span>🌋</span></div><div class="game-info"><b>Coin Volcano 2</b></div></div>
 </div></section>
-<div class="ref-duo">
-<section class="section" id="slots"><div class="section-head"><div><h2>💎 Slots</h2></div><button class="more" data-item="Slot collection">More Slots →</button></div><div class="game-grid">
-<div class="game" data-item="777 Coins"><div class="game-art"><span>🎰</span></div><div class="game-info"><b>777 Coins</b></div></div>
-<div class="game" data-item="36 Coins"><div class="game-art"><span>🪙</span></div><div class="game-info"><b>36 Coins</b></div></div>
-<div class="game" data-item="Joker Cashpot"><div class="game-art"><span>🃏</span></div><div class="game-info"><b>Joker Cashpot</b></div></div>
-<div class="game" data-item="Piggy Bank"><div class="game-art"><span>🐷</span></div><div class="game-info"><b>Piggy Bank</b></div></div>
-<div class="game" data-item="Thunder Coins XXL"><div class="game-art"><span>⚡</span></div><div class="game-info"><b>Thunder Coins XXL</b></div></div>
+<section class="section exclusive-section" id="exclusives"><div class="section-head"><div><h2>✦ GARUDA PLAY Exclusives</h2><p>Featured entertainment collection</p></div><button class="more" data-item="Exclusives">Explore All →</button></div><div class="game-grid exclusive-grid">
+<div class="game" data-item="Garuda Gold"><div class="game-art"><span>🦅</span></div><div class="game-info"><b>Garuda Gold</b><small>Exclusive demo</small></div></div>
+<div class="game" data-item="Royal Fortune"><div class="game-art"><span>👑</span></div><div class="game-info"><b>Royal Fortune</b><small>Exclusive demo</small></div></div>
+<div class="game" data-item="Neon Rush"><div class="game-art"><span>⚡</span></div><div class="game-info"><b>Neon Rush</b><small>Exclusive demo</small></div></div>
+<div class="game" data-item="Treasure Quest"><div class="game-art"><span>💰</span></div><div class="game-info"><b>Treasure Quest</b><small>Exclusive demo</small></div></div>
 </div></section>
-<section class="section" id="live"><div class="section-head"><div><h2>🎥 Live Casino</h2></div><button class="more" data-item="Live games">More Games →</button></div><div class="game-grid">
-<div class="game" data-item="Crazy Time"><div class="game-art"><span>🎡</span></div><div class="game-info"><b>Crazy Time</b></div></div>
-<div class="game" data-item="Mega Wheel"><div class="game-art"><span>🎯</span></div><div class="game-info"><b>Mega Wheel</b></div></div>
-<div class="game" data-item="Dragon Tiger"><div class="game-art"><span>🐉</span></div><div class="game-info"><b>Dragon Tiger</b></div></div>
-</div></section></div>
-<section class="section ref-sports" id="sports"><div class="section-head"><div><h2>⚽ Sports</h2><p>Sports entertainment preview</p></div><button class="more" data-item="Sports calendar">More Events →</button></div><div class="sport-grid">
-<div class="sport" data-item="Cricket"><span>🏏</span>Cricket</div><div class="sport" data-item="Football"><span>⚽</span>Football</div><div class="sport" data-item="Tennis"><span>🎾</span>Tennis</div><div class="sport" data-item="Basketball"><span>🏀</span>Basketball</div><div class="sport" data-item="Volleyball"><span>🏐</span>Volleyball</div><div class="sport" data-item="MMA"><span>🥊</span>MMA</div>
-</div></section>
-<section class="section ref-crash" id="crash"><div class="section-head"><div><h2>🚀 Top Crash</h2></div><button class="more" data-item="Crash games">More Games →</button></div><div class="game-grid">
-<div class="game" data-item="JetX"><div class="game-art"><span>🚀</span></div><div class="game-info"><b>JetX</b></div></div><div class="game" data-item="Aviator"><div class="game-art"><span>✈️</span></div><div class="game-info"><b>Aviator</b></div></div><div class="game" data-item="Tower Rush"><div class="game-art"><span>🗼</span></div><div class="game-info"><b>Tower Rush</b></div></div><div class="game" data-item="CosmoX"><div class="game-art"><span>🌌</span></div><div class="game-info"><b>CosmoX</b></div></div><div class="game" data-item="Maestro"><div class="game-art"><span>🎼</span></div><div class="game-info"><b>Maestro</b></div></div>
+<section class="section bonus-section" id="bonus-hub"><div class="section-head"><div><h2>🎁 Bonuses & Promotions</h2><p>Promotional showcase · sample values only</p></div><button class="more" data-item="All Bonuses">All Bonuses →</button></div><div class="bonus-grid">
+<div class="bonus"><small>WELCOME OFFER · DEMO</small><b>Welcome Bonus</b><p>Sample promotional banner for new visitors.</p><span class="tag">VIEW DEMO</span></div>
+<div class="bonus"><small>DAILY FEATURE · DEMO</small><b>Daily Spin</b><p>Explore the daily wheel preview and sample stars.</p><span class="tag">EXPLORE</span></div>
+<div class="bonus"><small>MEMBERSHIP · DEMO</small><b>VIP Club</b><p>Discover the premium membership design preview.</p><span class="tag">DISCOVER</span></div>
 </div></section>
 <div class="notice" id="responsible"><strong>DEMO NOTICE:</strong> GARUDA PLAY is a visual-only website prototype. The ₹0.32 balance, game names, bonus amounts, winner names and records are fictional sample content. Profile, payment history and bet history are demo menu items only. No games can be played for money; no bets, deposits, withdrawals, payments or cash prizes are supported. 18+ concept · Play responsibly.</div>
 </main><aside class="right-rail" aria-label="Live sports and sample winners">
@@ -456,9 +497,36 @@ footer{border-color:#1c355e}
 <div class="rail-winner"><span class="avatar">👨🏽</span><div><b>s***@gmail.com</b><small>Teen Patti · Fictional</small></div><strong>₹ 5,216</strong></div>
 <div class="rail-winner"><span class="avatar">👩🏽</span><div><b>v***@gmail.com</b><small>Fortune Gems · Fictional</small></div><strong>₹ 27,532</strong></div></section></aside></div>
 <div class="bottom-promos" id="bonuses"><div class="bottom-promo"><span>🎁</span><div><b>DAILY BONUSES</b><small>Claim Now → · Demo feature</small></div></div><div class="bottom-promo"><span>🎡</span><div><b>SPIN THE WHEEL</b><small>Explore sample rewards →</small></div></div><div class="bottom-promo"><span>👑</span><div><b>VIP CLUB</b><small>Exclusive design preview →</small></div></div></div>
-<footer><b>GARUDA PLAY</b> · THE ENTERTAINMENT ARENA<br>Main · Sports · Online Casino Concept · Live Games · Promotions · Gaming Policy · Responsible Play · Support<br>© 2026 GARUDA PLAY. Visual demo prototype only.</footer></div>
+<footer class="site-footer"><div class="footer-brand"><b>GARUDA PLAY</b><small>THE ENTERTAINMENT ARENA</small><p>Sports and casino-style entertainment showcase. All balances, names, game previews and promotional values are fictional demo content.</p></div><div class="footer-links"><b>EXPLORE</b><a href="#home">Home</a><a href="#sports">Sports</a><a href="#live">Live Games</a><a href="#slots">Slots</a><a href="#casino">Popular Games</a><a href="#exclusives">Exclusives</a></div><div class="footer-links"><b>INFORMATION</b><a href="#bonus-hub">Bonuses</a><a href="#responsible">Responsible Play</a><a href="#responsible" data-item="Gaming Policy">Gaming Policy</a><a href="#responsible" data-item="Support">Support</a><a href="#responsible" data-item="Language">Language: English</a></div><div class="footer-links"><b>GET THE APP</b><span>App Store · Demo</span><span>Google Play · Demo</span><span>18+ · Play responsibly</span></div><div class="footer-bottom">© 2026 GARUDA PLAY. Visual demo prototype only. No real-money play, deposits, withdrawals or cash prizes.</div></footer></div>
 <div class="modal-bg" id="modal"><div class="modal"><button class="close" id="close">CLOSE</button><h3 id="modal-title">Demo Preview</h3><p id="modal-copy">This is a visual-only prototype.</p><button id="ok">GOT IT</button></div></div>
 <script>
+
+function gameArtSvg(name){
+ const k=(name||'').toLowerCase();
+ const paths=[
+  [/fortune|gems|diamond|treasure/, '<path d="M50 8 83 35 50 91 17 35Z" fill="url(#g)"/><path d="M17 35h66M50 8 38 35l12 56 12-56Z" fill="none" stroke="#fff7d2" stroke-width="3"/>'],
+  [/lucky|cat/, '<path d="M22 40 16 13 39 28Q50 24 61 28L84 13 78 40Q88 73 50 83 12 73 22 40Z" fill="url(#g)"/><circle cx="38" cy="50" r="4" fill="#14223c"/><circle cx="62" cy="50" r="4" fill="#14223c"/><path d="M45 62q5 6 10 0M30 60h12m16 0h12" stroke="#fff" stroke-width="3" fill="none"/>'],
+  [/olympus|thunder|lightning|neon/, '<path d="M57 8 26 53h21l-6 34 31-49H51Z" fill="url(#g)" stroke="#fff0a6" stroke-width="3"/>'],
+  [/aviator|jetx|plane|crash/, '<path d="M12 55 88 30 61 57 54 82 42 64Z" fill="url(#g)" stroke="#fff1c2" stroke-width="3"/><path d="m42 64-17 10 6-18M54 57l19 8" stroke="#fff" stroke-width="3" fill="none"/>'],
+  [/sweet|candy/, '<circle cx="50" cy="50" r="27" fill="url(#g)"/><path d="m24 40-14-12 2 23-12 9 20 7m54-27 14-12-2 23 12 9-20 7" fill="#fff0b4"/><path d="M37 31q20 18 26 38" stroke="#fff" stroke-width="7" opacity=".7"/>'],
+  [/volcano/, '<path d="M12 82 33 38 42 53 56 19 88 82Z" fill="url(#g)" stroke="#ffe6a5" stroke-width="3"/><path d="M43 20q-12-15 3-17m9 20q14-13 5-22" stroke="#fff2b2" stroke-width="5" fill="none"/>'],
+  [/777|slot|coins|cashpot/, '<rect x="22" y="13" width="56" height="74" rx="9" fill="url(#g)" stroke="#fff0b1" stroke-width="3"/><rect x="30" y="25" width="40" height="27" rx="4" fill="#111c3a"/><text x="50" y="46" text-anchor="middle" font-size="20" font-weight="900" fill="#ffe17a">777</text><circle cx="50" cy="68" r="7" fill="#fff0b1"/>'],
+  [/pig/, '<ellipse cx="50" cy="55" rx="33" ry="25" fill="url(#g)"/><path d="m24 38-8-17 25 9m23 0 20-10-8 24" fill="#f4b6c8"/><ellipse cx="50" cy="62" rx="13" ry="9" fill="#fff0d8"/><circle cx="44" cy="62" r="2" fill="#40233b"/><circle cx="56" cy="62" r="2" fill="#40233b"/><circle cx="37" cy="47" r="3" fill="#241b35"/>'],
+  [/crazy|wheel|spin/, '<circle cx="50" cy="50" r="37" fill="url(#g)" stroke="#fff0a6" stroke-width="4"/><circle cx="50" cy="50" r="10" fill="#fff2b2"/><path d="M50 13v27M87 50H60M50 87V60M13 50h27M24 24l19 19m33-19L57 43m0 14 19 19M43 57 24 76" stroke="#fff4c4" stroke-width="4"/>'],
+  [/dragon/, '<path d="M20 75q-8-38 26-49 30-10 36 15-12 18-29 8 17 21-5 33-14 8-28-7Z" fill="url(#g)" stroke="#ffe6a5" stroke-width="3"/><path d="m68 34 18-10-7 21" fill="#ffe5a3"/>'],
+  [/tower/, '<path d="M25 86V31h50v55ZM20 31h60L50 10Z" fill="url(#g)" stroke="#fff0b1" stroke-width="3"/><path d="M37 44h9v12h-9m17-12h9v12h-9M43 86V68h14v18" stroke="#fff" stroke-width="3" fill="none"/>'],
+  [/cosmo|galaxy/, '<circle cx="50" cy="50" r="33" fill="url(#g)"/><ellipse cx="50" cy="50" rx="45" ry="15" fill="none" stroke="#fff0b1" stroke-width="5" transform="rotate(-28 50 50)"/><circle cx="70" cy="28" r="5" fill="#fff"/>'],
+  [/maestro|music/, '<path d="M58 18v51q-6 13-23 7-12-7 0-17 9-6 18-2V30l30-8v40q-6 13-22 7-12-7 0-17 9-6 18-2V18Z" fill="url(#g)"/>'],
+  [/sports|cricket|football|tennis/, '<circle cx="50" cy="50" r="34" fill="url(#g)" stroke="#fff1b1" stroke-width="3"/><path d="m50 16 11 18 21 5-14 17 2 21-20-10-20 10 2-21-14-17 21-5Z" fill="none" stroke="#fff" stroke-width="3"/>'],
+  [/garuda|eagle|royal|vip/, '<path d="M50 20Q28 2 9 16l22 30L8 42l26 15 16 25 16-25 26-15-23 4 22-30Q72 2 50 20Z" fill="url(#g)" stroke="#fff1b1" stroke-width="3"/><path d="m50 25-9 23 9-6 9 6Z" fill="#fff1b1"/>']
+ ];
+ const found=paths.find(([re])=>re.test(k));
+ const shape=found?found[1]:'<circle cx="50" cy="50" r="34" fill="url(#g)" stroke="#fff1b1" stroke-width="3"/><path d="M30 55 50 25l20 30-20 20Z" fill="none" stroke="#fff" stroke-width="4"/>';
+ return '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1a7"/><stop offset=".48" stop-color="#ffbd36"/><stop offset="1" stop-color="#a74419"/></linearGradient></defs>'+shape+'</svg>';
+}
+document.querySelectorAll('.game').forEach(card=>{const art=card.querySelector('.game-art');if(art)art.innerHTML=gameArtSvg(card.dataset.item||card.querySelector('b')?.textContent||'game')});
+document.querySelectorAll('.quick span,.sport span,.bottom-promo>span').forEach(el=>{el.style.filter='drop-shadow(0 3px 5px #0009)'});
+
 const menu=document.getElementById('profileMenu'),modal=document.getElementById('modal');
 document.getElementById('profileBtn').addEventListener('click',()=>menu.classList.toggle('open'));
 document.getElementById('hamb').addEventListener('click',()=>document.querySelector('.sidebar').scrollIntoView({behavior:'smooth'}));
