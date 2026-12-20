@@ -109,7 +109,7 @@ $('requestForm').onsubmit=async e=>{e.preventDefault();const name=$('playerName'
 $('reverseCoins').onclick=async()=>{const amount=Number($('reverseAmount').value);if(!Number.isSafeInteger(amount)||amount<=0){say('reverseNote','Enter a valid whole number.','danger');return}
  const {data,error}=await supabase.from('coin_ledger').select('amount').eq('user_id',session.user.id);
  if(error){say('reverseNote',error.message,'danger');return}
- const balance=data.reduce((n,x)=>n+x.amount,0);if(amount>balance){say('reverseNote,'+'You can reverse up to '+balance+' coins.','danger');return}
+ const balance=data.reduce((n,x)=>n+x.amount,0);if(amount>balance){say('reverseNote','You can reverse up to '+balance+' coins.','danger');return}
  const {error:rpcError}=await supabase.rpc('adjust_virtual_coins',{p_user_id:session.user.id,p_amount:-amount,p_reason:'Player reversed virtual coins'});
  if(rpcError)say('reverseNote',rpcError.message,'danger');else{say('reverseNote',amount+' virtual coins reversed.','good');$('reverseAmount').value='';await loadPlayer()}
 };
@@ -121,7 +121,7 @@ $('recordReward').onclick=async()=>{const user=$('rewardPlayer').value,title=$('
  const {error}=await supabase.rpc('record_virtual_reward',{p_user_id:user,p_title:title,p_description:description,p_points:points});
  if(error)say('rewardNote',error.message,'danger');else{say('rewardNote','Virtual reward recorded. No money is involved.','good');$('rewardTitle').value='';$('rewardDescription').value='';await loadAdmin();if(user===session.user.id)await loadPlayer()}
 };
-supabase.auth.onAuthStateChange((_event,s)=>{if(s&&!session)loadApp(s)});
+// Session is restored below; login and signup handlers load the session explicitly.
 const {data:{session:existing}}=await supabase.auth.getSession();if(existing)await loadApp(existing);
 </script>
 </body></html>
