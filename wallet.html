@@ -23,7 +23,17 @@
 <button class="btn primary" type="submit" style="margin-top:16px">SUBMIT REQUEST</button>
 </form></div>
 <div class="card"><h3>Coin Controls</h3><p class="muted">Choose how many of your available virtual coins you want to reverse.</p><label for="reverseAmount">Coins to reverse</label><input id="reverseAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter coin amount"><button class="btn" id="reverseCoins" type="button" style="margin-top:12px">REVERSE SELECTED COINS</button><p id="reverseNote" class="muted" aria-live="polite"></p></div>
-<div class="card"><h3>Personal Reward Account</h3><p class="muted">Secure account setup will be available after server authentication is configured.</p><button class="btn primary" id="addAccount" type="button">ADD ACCOUNT</button><p id="accountNote" class="muted" aria-live="polite"></p></div>
+<div class="card"><h3>Personal Reward Account</h3><p class="muted">Add your preferred payout account details. Secure server saving is not connected yet, so do not enter real banking details on this page.</p>
+<label for="accountType">Account type</label><select id="accountType"><option value="bank">Bank Account</option><option value="upi">UPI</option></select>
+<div id="bankFields">
+<label for="accountHolder">Account holder name</label><input id="accountHolder" maxlength="80" autocomplete="off" placeholder="Name as per bank account">
+<label for="bankName">Bank name</label><input id="bankName" maxlength="80" autocomplete="off" placeholder="Enter bank name">
+<label for="accountNumber">Account number</label><input id="accountNumber" inputmode="numeric" maxlength="30" autocomplete="off" placeholder="Enter account number">
+<label for="ifsc">IFSC code</label><input id="ifsc" maxlength="11" autocapitalize="characters" autocomplete="off" placeholder="e.g. ABCD0123456">
+<label for="branch">Branch name</label><input id="branch" maxlength="100" autocomplete="off" placeholder="Enter branch name">
+</div>
+<div id="upiFields" class="hidden"><label for="upiId">UPI ID</label><input id="upiId" maxlength="100" autocomplete="off" placeholder="name@bank"></div>
+<button class="btn primary" id="addAccount" type="button" style="margin-top:14px">SAVE ACCOUNT DETAILS</button><p id="accountNote" class="muted" aria-live="polite"></p></div>
 <div class="card"><h3>Your requests & rewards</h3><div id="playerRequests" class="empty">No requests yet.</div><div id="playerRewards"></div></div>
 </section>
 <section id="adminView" class="hidden">
@@ -55,7 +65,8 @@ function render(){
 window.approve=id=>{const r=db.requests.find(x=>x.id===id);if(!r||r.status!=='pending')return;r.status='approved';db.balances[r.name]=(db.balances[r.name]||0)+r.amount;db.ledger.push({name:r.name,action:'Virtual coin request approved',amount:'+'+r.amount});save()};
 window.reject=id=>{const r=db.requests.find(x=>x.id===id);if(!r||r.status!=='pending')return;r.status='rejected';save()};
 $('reverseCoins').onclick=()=>{const n=currentName();const balance=db.balances[n]||0;const amount=Number($('reverseAmount').value);if(!n||balance<=0){$('reverseNote').textContent='No available coins to reverse.';return}if(!Number.isSafeInteger(amount)||amount<=0){$('reverseNote').textContent='Enter a valid whole number of coins.';return}if(amount>balance){$('reverseNote').textContent='You can reverse up to '+balance.toLocaleString('en-IN')+' coins.';return}db.balances[n]=balance-amount;db.ledger.push({name:n,action:'Player reversed coins',amount:'-'+amount});$('reverseAmount').value='';$('reverseNote').textContent=amount.toLocaleString('en-IN')+' virtual coins reversed.';save()};
-$('addAccount').onclick=()=>$('accountNote').textContent='Secure account setup is not connected yet. Do not enter bank or UPI details on this prototype.';
+$('accountType').onchange=()=>{const bank=$('accountType').value==='bank';$('bankFields').classList.toggle('hidden',!bank);$('upiFields').classList.toggle('hidden',bank)};
+$('addAccount').onclick=()=>{$('accountNote').textContent='Account form is ready, but secure saving is not connected. No details were sent or stored. Do not enter real account information until secure account storage is enabled.'};
 $('recordReward').onclick=()=>{const name=$('rewardPlayer').value.trim(),amount=Number($('rewardAmount').value),reason=$('rewardReason').value.trim();if(!name||!Number.isFinite(amount)||amount<=0){$('rewardNote').textContent='Enter a player nickname and valid reward amount.';return}db.rewards.push({name,amount,reason,date:new Date().toLocaleString()});$('rewardNote').textContent='Reward record added locally. No money has been transferred.';$('rewardAmount').value='';$('rewardReason').value='';save()};
 $('playerTab').onclick=()=>{$('playerView').classList.remove('hidden');$('adminView').classList.add('hidden');$('playerTab').classList.add('active');$('adminTab').classList.remove('active')};
 $('adminTab').onclick=()=>{$('adminView').classList.remove('hidden');$('playerView').classList.add('hidden');$('adminTab').classList.add('active');$('playerTab').classList.remove('active');render()};
